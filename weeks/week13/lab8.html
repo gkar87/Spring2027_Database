@@ -165,16 +165,15 @@
   <p>One session will wait, but no deadlock can happen. Record which step waited and the final <code>taken</code> of both sections.</p></li>
   <li id="t9"><p><strong>T9. Write skew.</strong> Setup again. The rule: at least one teaching assistant is on duty. Ari and Bea each check that the other is still on duty, then go off duty. Repeatable Read.</p>
 <ol class="tx-steps">
-  <li class="tx-sa"><span class="tx-l">A:</span> <code>BEGIN ISOLATION LEVEL SERIALIZABLE;</code></li>
-  <li class="tx-sb"><span class="tx-l">B:</span> <code>BEGIN ISOLATION LEVEL SERIALIZABLE;</code></li>
+  <li class="tx-sa"><span class="tx-l">A:</span> <code>BEGIN ISOLATION LEVEL REPEATABLE READ;</code></li>
+  <li class="tx-sb"><span class="tx-l">B:</span> <code>BEGIN ISOLATION LEVEL REPEATABLE READ;</code></li>
   <li class="tx-sa"><span class="tx-l">A:</span> <code>SELECT count(*) FROM lab8_duty WHERE on_duty;</code></li>
   <li class="tx-sb"><span class="tx-l">B:</span> <code>SELECT count(*) FROM lab8_duty WHERE on_duty;</code></li>
-  <li class="tx-sa"><span class="tx-l">A:</span> <code>SELECT locktype, relation::regclass AS relation, page, tuple, mode FROM pg_locks WHERE mode = 'SIReadLock';</code></li>
   <li class="tx-sa"><span class="tx-l">A:</span> <code>UPDATE lab8_duty SET on_duty = false WHERE ta = 'Ari';</code></li>
   <li class="tx-sb"><span class="tx-l">B:</span> <code>UPDATE lab8_duty SET on_duty = false WHERE ta = 'Bea';</code></li>
   <li class="tx-sa"><span class="tx-l">A:</span> <code>COMMIT;</code></li>
   <li class="tx-sb"><span class="tx-l">B:</span> <code>COMMIT;</code></li>
-  <li class="tx-sa"><span class="tx-l">A:</span> <code>SELECT ta, on_duty FROM lab8_duty ORDER BY ta;</code></li>
+  <li class="tx-sa"><span class="tx-l">A:</span> <code>SELECT count(*) FROM lab8_duty WHERE on_duty;</code></li>
 </ol>
   <p>Record the last count. Did either transaction fail?</p></li>
   <li id="t10"><p><strong>T10. Write skew, caught.</strong> Setup again. T9 again, in Serializable transactions.</p>

@@ -173,7 +173,7 @@
 
 <section id="big" aria-labelledby="big-h">
   <h2 id="big-h">The big tables, and two ways to read a plan</h2>
-  <p>This week uses last week's generated tables: <code>big_student</code> (10,000 rows on 76 pages) and <code>big_takes</code> (100,000 rows on 736 pages), each with only its primary key indexed. Every student has exactly 10 enrollments, and each department has 1,000 students.</p>
+  <p>This week uses last week's generated tables: <code>big_student</code> (10,000 rows on 76 pages) and <code>big_takes</code> (100,000 rows on 736 pages), each with only its primary key indexed. Every student has exactly 10 enrollments. Music, Physics and most other departments have 1,000 students each; Computer Science has 3,000 and Mathematics 2,000.</p>
   <p>Two functions turn a plan into rows. <code>plan_steps(query)</code> shows the plan without running the query. <code>plan_actual(query)</code> runs it, like <code>EXPLAIN ANALYZE</code>, and adds, for each step, the rows it produced over all its runs, how many times it ran (<code>loops</code>), the pages it and the steps below it touched, and how it sorted. To try them at home in psql, run <a href="university.sql">university.sql</a> and then <a href="big_tables.sql">big_tables.sql</a>.</p>
   <div class="cell" data-cell data-label="Example 0.1">
     <div class="cell-head"><label for="c01">Example 0.1 · the same plan, three ways</label></div>

@@ -507,7 +507,7 @@ GROUP BY building;</code></pre></details>
 
   <div class="cell cell--ex" data-cell data-ex="w4e7" data-label="Exercise 7">
     <div class="cell-head"><label for="e7">Exercise 7</label><span class="solved-badge"></span></div>
-    <div class="cell-prompt"><p>For each student who took at least one course: the <strong>name</strong>, the <strong>number of enrollments</strong>, and the student's <strong>rank</strong> by that number, most enrollments ranked 1, with ties sharing a rank.</p></div>
+    <div class="cell-prompt"><p>For each student who took at least one course: the <strong>name</strong>, the <strong>number of enrollments</strong>, and the student's <strong>rank</strong> by that number, most enrollments ranked 1, with ties sharing a rank and the next rank skipped, as <code>rank()</code> does (Example 4.2).</p></div>
     <textarea id="e7"></textarea>
     <script type="text/plain" class="solution">SELECT s.name, count(*), rank() OVER (ORDER BY count(*) DESC) FROM student s JOIN takes t ON t.id = s.id GROUP BY s.id, s.name;</script>
     <details><summary>Hint</summary><p>Group by student, then rank over the count: <code>rank() OVER (ORDER BY count(*) DESC)</code>. The window runs after GROUP BY, so it can use the aggregate.</p></details>
