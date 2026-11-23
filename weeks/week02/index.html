@@ -231,17 +231,17 @@
 <rect class="dg-box" x="680" y="140" width="320" height="96"/>
 <rect class="dg-box-m" x="680" y="140" width="320" height="32"/>
 <text class="dg-xs" font-weight="700" x="686" y="161">id</text>
-<text class="dg-xs" font-weight="700" x="746" y="161">name</text>
-<text class="dg-xs" font-weight="700" x="854" y="161">dept_name</text>
-<text class="dg-xs" font-weight="700" x="958" y="161">salary</text>
+<text class="dg-xs" font-weight="700" x="742" y="161">name</text>
+<text class="dg-xs" font-weight="700" x="846" y="161">dept_name</text>
+<text class="dg-xs" font-weight="700" x="940" y="161">salary</text>
 <text class="dg-xs" x="686" y="193">22222</text>
-<text class="dg-xs" x="746" y="193">Sam Okafor</text>
-<text class="dg-xs" x="854" y="193">Physics</text>
-<text class="dg-xs" x="958" y="193">95000</text>
+<text class="dg-xs" x="742" y="193">Sam Okafor</text>
+<text class="dg-xs" x="846" y="193">Physics</text>
+<text class="dg-xs" x="940" y="193">95000</text>
 <text class="dg-xs" x="686" y="225">33456</text>
-<text class="dg-xs" x="746" y="225">Kofi Mensah</text>
-<text class="dg-xs" x="854" y="225">Physics</text>
-<text class="dg-xs" x="958" y="225">87000</text>
+<text class="dg-xs" x="742" y="225">Kofi Mensah</text>
+<text class="dg-xs" x="846" y="225">Physics</text>
+<text class="dg-xs" x="940" y="225">87000</text>
 </g>
 <text class="dg-txt-s v-in" style="--d:2.8s" x="680" y="290">Rows are tested one at a time.</text>
 <text class="dg-txt-s v-in" style="--d:2.8s" x="680" y="314">The columns are untouched.</text>
@@ -413,7 +413,7 @@
 <section class="slide" id="s12">
   <h2>Union, intersection and difference work on whole tuples</h2>
   <div class="slide-main">
-    <p class="formula">F = π<sub>course_id</sub>(σ<sub>semester = 'Fall' ∧ year = 2025</sub>(takes)) &nbsp;&nbsp; S = the same for Spring 2026</p>
+    <p class="formula">F = π<sub>course_id</sub>(σ<sub>semester = 'Fall' ∧ year = 2025</sub>(takes)) &nbsp;&nbsp; S = the same for Spring&nbsp;2026</p>
     <figure class="fig">
 <svg style="--dg-k:1" viewBox="0 0 1130 330" role="img" aria-labelledby="vn vnd">
 <title id="vn">Union, intersection and difference of two course sets</title>
@@ -887,7 +887,7 @@ enrolls ← phys ⋈ takes
 <span class="k">JOIN</span>   takes t  <span class="k">ON</span> s.id = t.id       <span class="c">-- ⋈θ</span>
 <span class="k">JOIN</span>   course c <span class="k">ON</span> t.course_id = c.course_id
 <span class="k">WHERE</span>  s.dept_name = <span class="s">'Physics'</span>;     <span class="c">-- σ</span></pre>
-        <p style="margin-top:14px">π<sub>name, title</sub>(σ<sub>dept_name = 'Physics'</sub>(student ⋈ takes ⋈ π<sub>course_id, title</sub>(course)))</p>
+        <p style="margin-top:14px">π<sub>name, title</sub>(σ<sub>dept_name = 'Physics'</sub>(student ⋈ takes ⋈ <span style="white-space: nowrap">π<sub>course_id, title</sub>(course)))</span></p>
       </div>
       <div class="fill" style="gap:16px">
         <table class="tbl tbl--compact">
@@ -970,7 +970,7 @@ enrolls ← phys ⋈ takes
     </ul>
     <div class="callout" style="margin-top:20px">
       <span class="mark" aria-hidden="true">→</span>
-      <p>Stuck on Lab 1? Office hours are Tuesday and Wednesday 12:00–3:00 p.m., MIC room D159, or email me.</p>
+      <p>Stuck on Lab 1? Office hours are Tuesday and Wednesday <span style="white-space: nowrap">12:00–3:00 p.m.</span>, MIC room D159, or email me.</p>
     </div>
   </div>
   

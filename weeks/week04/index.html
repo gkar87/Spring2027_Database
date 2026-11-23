@@ -248,7 +248,7 @@
 <path class="dg-line v-draw" pathLength="1" style="--d:3.00s" d="M386 307 h8 V353 h-8"/>
 <path class="dg-line-t v-draw" pathLength="1" style="--d:3.15s" d="M396 330.0 H594" marker-end="url(#gba)"/>
 <g class="v-in" style="--d:3.30s"><rect class="dg-box" x="600" y="317.0" width="340" height="26"/><text class="dg-xs" x="608" y="335.0">Physics</text><text class="dg-xs dg-mono" x="738" y="335.0">2</text><text class="dg-xs dg-mono" x="828" y="335.0">91,000</text></g>
-<text class="dg-xs dg-txt-warn v-in" style="--d:3.60s" x="600" y="382">Mathematics: avg skips the NULL, count(*) still counts it</text>
+<text class="dg-xs dg-txt-warn v-in" style="--d:3.60s" x="940" y="382" text-anchor="end">Mathematics: avg skips the NULL, count(*) still counts it</text>
 <text class="dg-txt-s v-in" style="--d:3.90s" x="20" y="420">One output row per group. Every SELECT column is either grouped (dept_name) or aggregated (count, avg).</text>
 </svg>
       <figcaption><strong>Figure 4.1.</strong> <code>SELECT dept_name, count(*), avg(salary) FROM instructor GROUP BY dept_name;</code> Rows with the same dept_name form one group, and each group becomes one output row. <a class="try" href="playground.html#agg">Run it, playground example 1.3</a></figcaption>
@@ -902,15 +902,15 @@
   <div class="slide-main">
     <div class="cols-2-1">
       <figure class="fig">
-<svg style="--dg-k:1" viewBox="0 0 960 340" role="img" aria-labelledby="rtt rtd">
+<svg style="--dg-k:1" viewBox="0 0 800 340" role="img" aria-labelledby="rtt rtd">
 <title id="rtt">Enrollments per term, with a running total</title>
 <desc id="rtd">Bars show the enrollments in each term: Fall 2025, 10; Spring 2026, 9; Spring 2027, 3. A line with labelled points shows the running total from sum(count(*)) OVER (ORDER BY year, semester): 10, then 19, then 22. Each point adds that term&#x27;s bar to everything before it.</desc>
-<path class="dg-line" d="M100 280 H900"/>
+<path class="dg-line" d="M100 280 H790"/>
 <text class="dg-xs" x="90" y="285" text-anchor="end">0</text>
 <text class="dg-xs" x="90" y="185" text-anchor="end">10</text>
-<path class="dg-line-q" d="M100 180 H900"/>
+<path class="dg-line-q" d="M100 180 H790"/>
 <text class="dg-xs" x="90" y="85" text-anchor="end">20</text>
-<path class="dg-line-q" d="M100 80 H900"/>
+<path class="dg-line-q" d="M100 80 H790"/>
 <rect class="dg-bar v-in" style="--d:0.30s" x="180" y="180" width="100" height="100"/>
 <text class="dg-xs v-in" style="--d:0.60s" x="230" y="322" text-anchor="middle" font-weight="700">10 enrolled</text>
 <text class="dg-xs" x="230" y="302" text-anchor="middle">Fall 2025</text>
@@ -921,9 +921,9 @@
 <text class="dg-xs v-in" style="--d:1.40s" x="730" y="322" text-anchor="middle" font-weight="700">3 enrolled</text>
 <text class="dg-xs" x="730" y="302" text-anchor="middle">Spring 2027</text>
 <path class="dg-line-a v-draw" pathLength="1" style="--d:1.80s" d="M230 180 L480 90 L730 60" fill="none" stroke-width="3"/>
-<g class="v-in" style="--d:2.00s"><circle class="dg-box-a" cx="230" cy="180" r="7"/><text class="dg-xs dg-txt-b" x="244" y="172">running 10</text></g>
-<g class="v-in" style="--d:2.40s"><circle class="dg-box-a" cx="480" cy="90" r="7"/><text class="dg-xs dg-txt-b" x="494" y="82">running 19</text></g>
-<g class="v-in" style="--d:2.80s"><circle class="dg-box-a" cx="730" cy="60" r="7"/><text class="dg-xs dg-txt-b" x="744" y="52">running 22</text></g>
+<g class="v-in" style="--d:2.00s"><circle class="dg-box-a" cx="230" cy="180" r="7"/><text class="dg-xs dg-txt-b" x="218" y="168" text-anchor="end">running 10</text></g>
+<g class="v-in" style="--d:2.40s"><circle class="dg-box-a" cx="480" cy="90" r="7"/><text class="dg-xs dg-txt-b" x="494" y="112">running 19</text></g>
+<g class="v-in" style="--d:2.80s"><circle class="dg-box-a" cx="730" cy="60" r="7"/><text class="dg-xs dg-txt-b" x="718" y="48" text-anchor="end">running 22</text></g>
 <text class="dg-lbl" x="100" y="22">enrollments (bars) and running total (line)</text>
 </svg>
         <figcaption><strong>Figure 4.6.</strong> Enrollments per term, and the running total that adds each term to the ones before it.</figcaption>
@@ -1008,7 +1008,7 @@
     </ul>
     <div class="callout" style="margin-top:20px">
       <span class="mark" aria-hidden="true">→</span>
-      <p>Stuck on Lab 3? Office hours are Tuesday and Wednesday 12:00–3:00 p.m., MIC room D159, or email me.</p>
+      <p>Stuck on Lab 3? Office hours are Tuesday and Wednesday <span style="white-space: nowrap">12:00–3:00 p.m.</span>, MIC room D159, or email me.</p>
     </div>
   </div>
   

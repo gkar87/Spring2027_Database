@@ -503,7 +503,7 @@ q = sql.SQL(<span class="s">"SELECT count(*) FROM {}"</span>).format(
         <p><code>conn.cursor(name="big")</code> keeps the result on the server and fetches it in batches, so a million rows never sit in your program's memory at once. Lab 6, P8 (CS 5200).</p>
       </div>
     </div>
-    <p>And the simplest saving of all: select only the columns and rows you need. <code>SELECT *</code> then filtering in Python moves every row across the network for nothing.</p>
+    <p>And the simplest saving of all: select only the columns and rows you need. <code>SELECT&nbsp;*</code> then filtering in Python moves every row across the network for nothing.</p>
   </div>
   
 </section>
@@ -669,7 +669,7 @@ q = sql.SQL(<span class="s">"SELECT count(*) FROM {}"</span>).format(
     </ul>
     <div class="callout" style="margin-top:20px">
       <span class="mark" aria-hidden="true">→</span>
-      <p>Stuck installing psycopg? Bring your laptop to office hours, Tuesday and Wednesday 12:00–3:00 p.m., MIC room D159, or email me.</p>
+      <p>Stuck installing psycopg? Bring your laptop to office hours, Tuesday and Wednesday <span style="white-space: nowrap">12:00–3:00 p.m.</span>, MIC room D159, or email me.</p>
     </div>
   </div>
   

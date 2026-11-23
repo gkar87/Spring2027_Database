@@ -662,3 +662,10 @@
   .logviz .inj-presets, .logviz select { display: none; }
   .lg-rec.lg-cur { outline: none; }
 }
+
+/* --- title slide --------------------------------------------------------- */
+/* The longest titles (weeks 5 and 7) ran past the foot of the title slide,
+   so it is set a little smaller, and 12em caps the title short of the art
+   on the right. */
+.slide--title h1 { font-size: 58px; max-width: min(20ch, 12em); }
+.slide--title .subtitle { font-size: 20px; margin-bottom: var(--s5); }

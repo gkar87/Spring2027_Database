@@ -167,7 +167,7 @@
 <g class="v-in" style="--d:0.90s"><rect class="dg-box-t" x="244" y="128" width="46" height="44" rx="4"/><text class="dg-sm-b" x="267" y="156" text-anchor="middle">3</text></g>
 <g class="v-in" style="--d:1.05s"><rect class="dg-box-t" x="296" y="128" width="46" height="44" rx="4"/><text class="dg-sm-b" x="319" y="156" text-anchor="middle">4</text></g>
 <g class="v-in" style="--d:1.30s"><text class="dg-xs" x="140" y="118">item pointers, 4 bytes each →</text></g>
-<g class="v-in" style="--d:1.40s"><text class="dg-sm" x="500" y="156" text-anchor="middle">free space</text></g>
+<g class="v-in" style="--d:1.40s"><text class="dg-sm" x="404" y="156" text-anchor="middle">free space</text></g>
 <g class="v-in" style="--d:1.60s"><rect class="dg-box-a" x="834" y="104" width="142" height="92" rx="4"/><text class="dg-sm" x="905.0" y="156" text-anchor="middle">row 1</text></g>
 <g class="v-in" style="--d:1.85s"><rect class="dg-box-a" x="714" y="104" width="112" height="92" rx="4"/><text class="dg-sm" x="770.0" y="156" text-anchor="middle">row 2</text></g>
 <g class="v-in" style="--d:2.10s"><rect class="dg-box-a" x="574" y="104" width="132" height="92" rx="4"/><text class="dg-sm" x="640.0" y="156" text-anchor="middle">row 3</text></g>
@@ -551,7 +551,7 @@ Seq Scan on big_takes
       </div>
       <div class="panel">
         <h3>It may go unused</h3>
-        <p>With an index on <code>year</code>, <code>year &gt; 2020</code> uses it; <code>year &gt; 2010</code> keeps 63% of the rows, and the planner reads the whole table instead.</p>
+        <p>With an index on <code>year</code>, <code>year&nbsp;&gt;&nbsp;2020</code> uses it; <code>year&nbsp;&gt;&nbsp;2010</code> keeps 63% of the rows, and the planner reads the whole table instead.</p>
       </div>
     </div>
     <p>Index what your queries search, join and sort by. Then check the plan, not your hopes. <a class="try" href="playground.html#indexes">Playground examples 4.4 and 4.5</a></p>

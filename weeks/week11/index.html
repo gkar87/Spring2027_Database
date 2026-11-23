@@ -449,19 +449,19 @@ Sort Method: top-N heapsort</pre>
 <text class="dg-xs" x="250" y="312">pages read (each line is ten times the last)</text>
 <g class="v-in" style="--d:0.20s"><text class="dg-sm-b" x="10" y="55">nested loop</text><text class="dg-xs" x="10" y="74">n(r) × b(s) + b(r)</text></g>
 <rect class="dg-bar-a v-grow" style="--d:0.30s" x="250" y="42" width="549" height="26" rx="2"/>
-<g class="v-in" style="--d:0.60s"><text class="dg-xs" x="807.3505839101543" y="61">7,360,076 (formula)</text></g>
+<g class="v-in" style="--d:0.60s"><text class="dg-xs" x="807.3505839101543" y="61" style="paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round">7,360,076 (formula)</text></g>
 <g class="v-in" style="--d:0.60s"><text class="dg-sm-b" x="10" y="100">indexed nested loop</text><text class="dg-xs" x="10" y="119">b(s) + n(s) × 3</text></g>
 <rect class="dg-bar v-grow" style="--d:0.70s" x="250" y="87" width="438" height="26" rx="2"/>
-<g class="v-in" style="--d:1.00s"><text class="dg-xs" x="696.2548335205471" y="106">300,736 (measured)</text></g>
+<g class="v-in" style="--d:1.00s"><text class="dg-xs" x="696.2548335205471" y="106" style="paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round">300,736 (measured)</text></g>
 <g class="v-in" style="--d:1.00s"><text class="dg-sm-b" x="10" y="145">block nested loop</text><text class="dg-xs" x="10" y="164">b(r) × b(s) + b(r)</text></g>
 <rect class="dg-bar-a v-grow" style="--d:1.10s" x="250" y="132" width="380" height="26" rx="2"/>
-<g class="v-in" style="--d:1.40s"><text class="dg-xs" x="637.8624864111874" y="151">56,012 (formula)</text></g>
+<g class="v-in" style="--d:1.40s"><text class="dg-xs" x="637.8624864111874" y="151" style="paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round">56,012 (formula)</text></g>
 <g class="v-in" style="--d:1.40s"><text class="dg-sm-b" x="10" y="190">merge join</text><text class="dg-xs" x="10" y="209">b(r) + b(s), plus two sorts</text></g>
 <rect class="dg-bar v-grow" style="--d:1.50s" x="250" y="177" width="233" height="26" rx="2"/>
-<g class="v-in" style="--d:1.80s"><text class="dg-xs" x="490.764482339294" y="196">812 (measured)</text></g>
+<g class="v-in" style="--d:1.80s"><text class="dg-xs" x="490.764482339294" y="196" style="paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round">812 (measured)</text></g>
 <g class="v-in" style="--d:1.80s"><text class="dg-sm-b" x="10" y="235">hash join</text><text class="dg-xs" x="10" y="254">b(r) + b(s)</text></g>
 <rect class="dg-bar v-grow" style="--d:1.90s" x="250" y="222" width="233" height="26" rx="2"/>
-<g class="v-in" style="--d:2.20s"><text class="dg-xs" x="490.764482339294" y="241">812 (measured)</text></g>
+<g class="v-in" style="--d:2.20s"><text class="dg-xs" x="490.764482339294" y="241" style="paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round">812 (measured)</text></g>
 </svg>
       <figcaption><strong>Figure 11.4.</strong> Pages to join all of <code>big_student</code> with all of <code>big_takes</code>. Teal bars were measured in the playground; cardinal bars come from the formulas.</figcaption>
     </figure>
@@ -582,7 +582,7 @@ Hash Join (actual rows=10000 loops=1)
   -> Seq Scan on big_takes t (rows=100000)
        Buffers: shared hit=736
   -> Hash (rows=1000)
-       Buckets: 1024  Batches: 1  Memory Usage: 46kB
+       Buckets: 1024 Batches: 1 Memory Usage: 46kB
        -> Seq Scan on big_student s (rows=1000)
             Filter: (dept_name = 'Music')
             Rows Removed by Filter: 9000

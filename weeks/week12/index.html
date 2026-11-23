@@ -89,22 +89,22 @@
 <svg style="--dg-k:1" viewBox="0 0 1000 400" role="img" aria-labelledby="tpt tpd">
 <title id="tpt">Two join orders for the same query, and the rows each join produces</title>
 <desc id="tpd">Two plan trees for the query that lists the courses taken by students in the department housed in Kirk. Both are left-deep: each join takes the result so far and one more table. Left, the order PostgreSQL chose: department, filtered to the one Kirk department, joined with big_student gives 1,000 rows; joined with big_takes, 10,000 rows; joined with course, 10,000 rows. The joins produce 21,000 rows in all. Right, the order the query was written in, forced with join_collapse_limit set to 1: big_takes joined with course gives 100,000 rows; joined with big_student, 100,000 rows; joined with department, 10,000 rows. The joins produce 210,000 rows in all, ten times as many, for the same 10,000-row answer.</desc>
-<g class="v-in" style="--d:0.10s"><text class="dg-sm-b" x="220" y="24" text-anchor="middle">PostgreSQL&#x27;s order</text></g>
-<g class="v-in" style="--d:0.20s"><rect class="dg-box" x="-15.0" y="340" width="150" height="34" rx="4"/><text class="dg-xs" x="60" y="362" text-anchor="middle">department (Kirk)</text></g>
-<g class="v-in" style="--d:0.30s"><rect class="dg-box" x="145.0" y="340" width="150" height="34" rx="4"/><text class="dg-xs" x="220" y="362" text-anchor="middle">big_student</text></g>
-<g class="v-in" style="--d:0.50s"><rect class="dg-box-t" x="100.0" y="260" width="80" height="34" rx="4"/><text class="dg-xs" x="140" y="282" text-anchor="middle">⋈</text></g>
-<g class="v-in" style="--d:1.00s"><rect class="dg-box-t" x="180.0" y="170" width="80" height="34" rx="4"/><text class="dg-xs" x="220" y="192" text-anchor="middle">⋈</text></g>
-<g class="v-in" style="--d:0.90s"><rect class="dg-box" x="225.0" y="260" width="150" height="34" rx="4"/><text class="dg-xs" x="300" y="282" text-anchor="middle">big_takes</text></g>
-<g class="v-in" style="--d:1.50s"><rect class="dg-box-t" x="260.0" y="80" width="80" height="34" rx="4"/><text class="dg-xs" x="300" y="102" text-anchor="middle">⋈</text></g>
-<g class="v-in" style="--d:1.40s"><rect class="dg-box" x="305.0" y="170" width="150" height="34" rx="4"/><text class="dg-xs" x="380" y="192" text-anchor="middle">course</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:0.60s" d="M60 340 L120 294"/>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:0.60s" d="M220 340 L160 294"/>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.20s" d="M140 260 L200 204"/><g class="v-in" style="--d:1.30s"><text class="dg-xs dg-val" x="28" y="252">1,000 rows</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.20s" d="M300 260 L240 204"/>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.70s" d="M220 170 L280 114"/><g class="v-in" style="--d:1.80s"><text class="dg-xs dg-val" x="108" y="162">10,000 rows</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.70s" d="M380 170 L320 114"/>
-<g class="v-in" style="--d:2.00s"><text class="dg-xs dg-val" x="300" y="68" text-anchor="middle">10,000 rows</text></g>
-<g class="v-in" style="--d:2.20s"><text class="dg-sm-b" x="220" y="394" text-anchor="middle">joins produce 21,000 rows</text></g>
+<g class="v-in" style="--d:0.10s"><text class="dg-sm-b" x="236" y="24" text-anchor="middle">PostgreSQL&#x27;s order</text></g>
+<g class="v-in" style="--d:0.20s"><rect class="dg-box" x="1.0" y="340" width="150" height="34" rx="4"/><text class="dg-xs" x="76" y="362" text-anchor="middle">department (Kirk)</text></g>
+<g class="v-in" style="--d:0.30s"><rect class="dg-box" x="161.0" y="340" width="150" height="34" rx="4"/><text class="dg-xs" x="236" y="362" text-anchor="middle">big_student</text></g>
+<g class="v-in" style="--d:0.50s"><rect class="dg-box-t" x="116.0" y="260" width="80" height="34" rx="4"/><text class="dg-xs" x="156" y="282" text-anchor="middle">⋈</text></g>
+<g class="v-in" style="--d:1.00s"><rect class="dg-box-t" x="196.0" y="170" width="80" height="34" rx="4"/><text class="dg-xs" x="236" y="192" text-anchor="middle">⋈</text></g>
+<g class="v-in" style="--d:0.90s"><rect class="dg-box" x="241.0" y="260" width="150" height="34" rx="4"/><text class="dg-xs" x="316" y="282" text-anchor="middle">big_takes</text></g>
+<g class="v-in" style="--d:1.50s"><rect class="dg-box-t" x="276.0" y="80" width="80" height="34" rx="4"/><text class="dg-xs" x="316" y="102" text-anchor="middle">⋈</text></g>
+<g class="v-in" style="--d:1.40s"><rect class="dg-box" x="321.0" y="170" width="150" height="34" rx="4"/><text class="dg-xs" x="396" y="192" text-anchor="middle">course</text></g>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:0.60s" d="M76 340 L136 294"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:0.60s" d="M236 340 L176 294"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.20s" d="M156 260 L216 204"/><g class="v-in" style="--d:1.30s"><text class="dg-xs dg-val" x="44" y="252">1,000 rows</text></g>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.20s" d="M316 260 L256 204"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.70s" d="M236 170 L296 114"/><g class="v-in" style="--d:1.80s"><text class="dg-xs dg-val" x="124" y="162">10,000 rows</text></g>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.70s" d="M396 170 L336 114"/>
+<g class="v-in" style="--d:2.00s"><text class="dg-xs dg-val" x="316" y="68" text-anchor="middle">10,000 rows</text></g>
+<g class="v-in" style="--d:2.20s"><text class="dg-sm-b" x="236" y="394" text-anchor="middle">joins produce 21,000 rows</text></g>
 <path class="dg-line-q" d="M500 40 V380"/>
 <g class="v-in" style="--d:2.40s"><text class="dg-sm-b" x="760" y="24" text-anchor="middle">The written order, forced</text></g>
 <g class="v-in" style="--d:2.50s"><rect class="dg-box" x="525.0" y="340" width="150" height="34" rx="4"/><text class="dg-xs" x="600" y="362" text-anchor="middle">big_takes</text></g>

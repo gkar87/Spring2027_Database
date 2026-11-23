@@ -493,12 +493,12 @@ SAVEPOINT after_physics;
                 cur = conn.execute(HALE_SUM)
                 total = cur.fetchone()[0]
                 <span class="k">if</span> total - amount &lt; 200000:
-                    <span class="k">raise</span> ValueError(<span class="s">"below 200,000"</span>)
+                    <span class="k">raise</span> ValueError(<span class="s">"too low"</span>)
                 conn.execute(CUT, (amount, dept))
             <span class="k">return</span>
         <span class="k">except</span> RETRY:
             <span class="k">continue</span>  <span class="c"># rolled back: run it again</span>
-    <span class="k">raise</span> RuntimeError(<span class="s">"gave up after 5 tries"</span>)</pre>
+    <span class="k">raise</span> RuntimeError(<span class="s">"5 tries failed"</span>)</pre>
       <ul>
         <li>The connection's isolation level is set once, to Serializable. <code>HALE_SUM</code> and <code>CUT</code> hold the SELECT and the UPDATE.</li>
         <li>A serialization failure or a deadlock is not a bug: it is the database asking you to try again.</li>
@@ -523,23 +523,23 @@ SAVEPOINT after_physics;
   <h2>Locks and two-phase locking</h2>
   <div class="slide-main">
     <figure class="fig" style="max-width:1000px">
-<svg style="--dg-k:1" viewBox="0 0 1000 330" role="img" aria-labelledby="tpt tpd">
+<svg style="--dg-k:1" viewBox="0 0 1000 224" role="img" aria-labelledby="tpt tpd">
 <title id="tpt">Locks held over time under two-phase locking and strict two-phase locking</title>
 <desc id="tpd">Two step charts of the number of locks a transaction holds over time. Left, two-phase locking: the count climbs as the transaction acquires locks, the growing phase, reaches a peak, the lock point, and then falls as it releases them, the shrinking phase; once it has released a lock it never acquires another. Right, strict two-phase locking, which PostgreSQL uses for writes: the count climbs the same way, but the transaction keeps every lock until it commits or rolls back, and then releases them all at once, so no other transaction can read or overwrite its uncommitted changes.</desc>
-<g class="v-in" style="--d:0.10s"><text class="dg-sm-b" x="270" y="24" text-anchor="middle">Two-phase locking</text></g>
-<path class="dg-line" d="M70 60 V260 H470"/>
-<g class="v-in" style="--d:0.10s"><text class="dg-xs" x="470" y="282" text-anchor="end">time</text><text class="dg-xs" x="62" y="70" text-anchor="end">locks</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:0.40s" d="M70 260 H110 V226 H160 V192 H210 V158 H260 V124 H310 V158 H360 V192 H400 V226 H440 V260"/>
-<g class="v-in" style="--d:1.50s"><text class="dg-xs" x="165" y="300" text-anchor="middle">growing</text></g>
-<g class="v-in" style="--d:1.50s"><text class="dg-xs" x="370" y="300" text-anchor="middle">shrinking</text></g>
-<g class="v-in" style="--d:1.50s"><text class="dg-xs" x="260" y="108" text-anchor="middle">lock point</text></g>
-<g class="v-in" style="--d:2.20s"><text class="dg-sm-b" x="770" y="24" text-anchor="middle">Strict two-phase locking</text></g>
-<path class="dg-line" d="M570 60 V260 H970"/>
-<g class="v-in" style="--d:2.20s"><text class="dg-xs" x="970" y="282" text-anchor="end">time</text><text class="dg-xs" x="562" y="70" text-anchor="end">locks</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:2.50s" d="M570 260 H610 V226 H660 V192 H710 V158 H760 V124 H900 V260"/>
-<g class="v-in" style="--d:3.60s"><text class="dg-xs" x="665" y="300" text-anchor="middle">growing</text></g>
-<g class="v-in" style="--d:3.60s"><text class="dg-xs" x="900" y="300" text-anchor="middle">COMMIT: release all</text></g>
-<g class="v-in" style="--d:3.60s"><text class="dg-xs" x="830" y="108" text-anchor="middle">hold until the end</text></g>
+<g class="v-in" style="--d:0.10s"><text class="dg-sm-b" x="270" y="20" text-anchor="middle">Two-phase locking</text></g>
+<path class="dg-line" d="M70 40 V180 H470"/>
+<g class="v-in" style="--d:0.10s"><text class="dg-xs" x="470" y="196" text-anchor="end">time</text><text class="dg-xs" x="62" y="50" text-anchor="end">locks</text></g>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:0.40s" d="M70 180 H110 V150 H160 V120 H210 V90 H260 V60 H310 V90 H360 V120 H400 V150 H440 V180"/>
+<g class="v-in" style="--d:1.50s"><text class="dg-xs" x="165" y="214" text-anchor="middle">growing</text></g>
+<g class="v-in" style="--d:1.50s"><text class="dg-xs" x="370" y="214" text-anchor="middle">shrinking</text></g>
+<g class="v-in" style="--d:1.50s"><text class="dg-xs" x="260" y="50" text-anchor="middle">lock point</text></g>
+<g class="v-in" style="--d:2.20s"><text class="dg-sm-b" x="770" y="20" text-anchor="middle">Strict two-phase locking</text></g>
+<path class="dg-line" d="M570 40 V180 H970"/>
+<g class="v-in" style="--d:2.20s"><text class="dg-xs" x="970" y="196" text-anchor="end">time</text><text class="dg-xs" x="562" y="50" text-anchor="end">locks</text></g>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.50s" d="M570 180 H610 V150 H660 V120 H710 V90 H760 V60 H900 V180"/>
+<g class="v-in" style="--d:3.60s"><text class="dg-xs" x="665" y="214" text-anchor="middle">growing</text></g>
+<g class="v-in" style="--d:3.60s"><text class="dg-xs" x="900" y="214" text-anchor="middle">COMMIT: release all</text></g>
+<g class="v-in" style="--d:3.60s"><text class="dg-xs" x="830" y="50" text-anchor="middle">hold until the end</text></g>
 </svg>
       <figcaption><strong>Figure 13.4.</strong> Two-phase locking: no lock is acquired after the first is released. Every schedule it allows is conflict serializable; the strict form is also cascadeless.</figcaption>
     </figure>

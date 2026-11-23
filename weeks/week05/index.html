@@ -216,11 +216,11 @@
 <rect class="dg-bar" x="248" y="128" width="62" height="202"/>
 <text class="dg-xs" x="279.0" y="350" text-anchor="middle">Diego</text>
 <rect class="dg-bar-a v-in" style="--d:2.10s" x="248" y="118" width="62" height="10.1"/>
-<text class="dg-xs v-in" style="--d:2.20s" x="279.0" y="110" text-anchor="middle" font-weight="700">75.60k</text>
+<text class="dg-xs v-in" style="--d:2.20s" x="279.0" y="97" text-anchor="middle" font-weight="700">75.60k</text>
 <rect class="dg-bar" x="332" y="120" width="62" height="210"/>
 <text class="dg-xs" x="363.0" y="350" text-anchor="middle">Priya</text>
 <rect class="dg-bar-a v-in" style="--d:2.35s" x="332" y="110" width="62" height="10.5"/>
-<text class="dg-xs v-in" style="--d:2.45s" x="363.0" y="102" text-anchor="middle" font-weight="700">78.75k</text>
+<text class="dg-xs v-in" style="--d:2.45s" x="363.0" y="97" text-anchor="middle" font-weight="700">78.75k</text>
 <rect class="dg-bar" x="416" y="106" width="62" height="224"/>
 <text class="dg-xs" x="447.0" y="350" text-anchor="middle">Hana</text>
 <rect class="dg-bar-a v-in" style="--d:2.60s" x="416" y="95" width="62" height="11.2"/>
@@ -236,7 +236,7 @@
 <rect class="dg-bar" x="836" y="56" width="62" height="274"/>
 <text class="dg-xs" x="867.0" y="350" text-anchor="middle">Avery</text>
 <path class="dg-dash v-draw" pathLength="1" style="--d:0.50s" d="M60 103 H930" stroke-width="2.4"/>
-<text class="dg-xs v-in" style="--d:0.90s" x="74" y="95" font-weight="700">average, computed before: 80,900</text>
+<text class="dg-xs v-in" style="--d:0.90s" x="74" y="77" font-weight="700">average, computed before: 80,900</text>
 <text class="dg-lbl" x="60" y="24">salary, with the 5% raise in red</text>
 <text class="dg-txt-s v-in" style="--d:3.40s" x="60" y="380">5 rows updated. The average is now 82,650, but the WHERE used 80,900 for every row.</text>
 </svg>
@@ -519,7 +519,7 @@
   <h2>A view is a stored query, not stored rows</h2>
   <div class="slide-main">
     <figure class="fig" style="max-width:960px">
-<svg style="--dg-k:1" viewBox="0 0 960 330" role="img" aria-labelledby="vwt vwd">
+<svg style="--dg-k:1" viewBox="0 0 992 330" role="img" aria-labelledby="vwt vwd">
 <title id="vwt">A view stores a query, not rows</title>
 <desc id="vwd">Left, the instructor table with four columns: id, name, dept_name and salary. Middle, the view faculty, defined as SELECT id, name, dept_name FROM instructor; it is stored as that query only. Right, the result of SELECT * FROM faculty: the same rows with three columns, salary left out. Each time the view is read, PostgreSQL runs the stored query again on the current rows, so a new instructor appears in the view at once.</desc>
 <defs><marker id="vwa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
@@ -823,7 +823,7 @@
 <span class="k">AFTER</span> <span class="k">UPDATE</span> OF grade <span class="k">ON</span> takes
 FOR <span class="k">EACH</span> <span class="k">ROW</span>
 <span class="k">WHEN</span> ((OLD.grade <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> OLD.grade = <span class="s">'F'</span>)
-      <span class="k">AND</span> NEW.grade <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">AND</span> NEW.grade &lt;&gt; <span class="s">'F'</span>)
+    <span class="k">AND</span> NEW.grade <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">AND</span> NEW.grade &lt;&gt; <span class="s">'F'</span>)
 <span class="k">EXECUTE</span> <span class="k">FUNCTION</span> credits_earned();</pre>
       </div>
       <div class="fill" style="gap:12px">
@@ -969,7 +969,7 @@ RESET <span class="k">ROLE</span>;                 <span class="c">-- back to th
     </ul>
     <div class="callout" style="margin-top:20px">
       <span class="mark" aria-hidden="true">→</span>
-      <p>Stuck on Lab 4? Office hours are Tuesday and Wednesday 12:00–3:00 p.m., MIC room D159, or email me.</p>
+      <p>Stuck on Lab 4? Office hours are Tuesday and Wednesday <span style="white-space: nowrap">12:00–3:00 p.m.</span>, MIC room D159, or email me.</p>
     </div>
   </div>
   
