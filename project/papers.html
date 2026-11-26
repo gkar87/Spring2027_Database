@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper Critique · CS 5200</title>
-<meta name="description" content="CS 5200 paper critique: choose one of sixteen database research papers and write a two-page critique, due with project milestone 4.">
+<meta name="description" content="CS 5200 paper critique: choose one of sixteen database research papers and write a two-page critique, due April 18 as part of project milestone 4.">
 <link rel="stylesheet" href="../assets/course.css">
 <link rel="stylesheet" href="../assets/db.css">
 </head>
@@ -21,7 +21,7 @@
 <dl class="facts">
   <div><dt>Who</dt><dd>CS 5200 students, and any team with a CS 5200 student in it</dd></div>
   <div><dt>Choose by</dt><dd>Sunday, April 4, with milestone 3</dd></div>
-  <div><dt>Due</dt><dd>Sunday, April 25, 11:59 p.m. CT, in the milestone 4 zip</dd></div>
+  <div><dt>Due</dt><dd>Sunday, April 18, 11:59 p.m. CT, in its own Brightspace assignment</dd></div>
   <div><dt>Worth</dt><dd>2 of milestone 4's 8 points</dd></div>
 </dl>
 
@@ -40,42 +40,42 @@
 
 <section id="list" aria-labelledby="list-h">
   <h2 id="list-h">The papers</h2>
-  <p>They are grouped by the week of the course they belong to, so you can read yours while the topic is fresh. Search for the title in the library's article search or on the web; most of them are also on the authors' or publishers' own pages. If you want a paper that is not here, email me its title by April 4 and say why.</p>
+  <p>They are grouped by the week of the course they belong to, so you can read yours while the topic is fresh. Each title links to the publisher's page or a free copy from the authors. Two are paywalled and one is not online; get those through the library's article search or ask the library. If you want a paper that is not here, email me its title by April 4 and say why.</p>
 
   <h3>The model and the language (weeks 1 to 4)</h3>
   <ol class="refs">
-    <li>E. F. Codd. "A Relational Model of Data for Large Shared Data Banks." <cite>Communications of the ACM</cite> 13(6), 1970. <span class="muted">Where relations, keys and the algebra start. Short, and still readable.</span></li>
-    <li>D. D. Chamberlin and R. F. Boyce. "SEQUEL: A Structured English Query Language." <cite>ACM SIGFIDET Workshop on Data Description, Access and Control</cite>, 1974. <span class="muted">The first version of SQL, and what its designers thought it was for.</span></li>
+    <li>E. F. Codd. <a href="https://doi.org/10.1145/362384.362685">"A Relational Model of Data for Large Shared Data Banks."</a> <cite>Communications of the ACM</cite> 13(6), 1970. (Free at the ACM Digital Library.) <span class="muted">Where relations, keys and the algebra start. Short, and still readable.</span></li>
+    <li>D. D. Chamberlin and R. F. Boyce. <a href="https://doi.org/10.1145/800296.811515">"SEQUEL: A Structured English Query Language."</a> <cite>ACM SIGFIDET Workshop on Data Description, Access and Control</cite>, 1974. (Free at the ACM Digital Library.) <span class="muted">The first version of SQL, and what its designers thought it was for.</span></li>
   </ol>
 
   <h3>Storage, indexes and query plans (weeks 10 to 12)</h3>
   <ol class="refs" start="3">
-    <li>R. Bayer and E. McCreight. "Organization and Maintenance of Large Ordered Indexes." <cite>Acta Informatica</cite> 1(3), 1972. <span class="muted">The B-tree. Heavy on analysis; read it for the idea and the cost argument.</span></li>
-    <li>P. G. Selinger, M. M. Astrahan, D. D. Chamberlin, R. A. Lorie and T. G. Price. "Access Path Selection in a Relational Database Management System." <cite>ACM SIGMOD</cite>, 1979. <span class="muted">Cost-based optimization: the plan EXPLAIN shows you comes from this paper.</span></li>
-    <li>V. Leis, A. Gubichev, A. Mirchev, P. Boncz, A. Kemper and T. Neumann. "How Good Are Query Optimizers, Really?" <cite>Proceedings of the VLDB Endowment</cite> 9(3), 2015. <span class="muted">Tests real optimizers, PostgreSQL among them, and finds where the estimates go wrong.</span></li>
+    <li>R. Bayer and E. McCreight. <a href="https://doi.org/10.1007/BF00288683">"Organization and Maintenance of Large Ordered Indexes."</a> <cite>Acta Informatica</cite> 1(3), 1972. (Springer; paywalled, so open it through the library.) <span class="muted">The B-tree. Heavy on analysis; read it for the idea and the cost argument.</span></li>
+    <li>P. G. Selinger, M. M. Astrahan, D. D. Chamberlin, R. A. Lorie and T. G. Price. <a href="https://doi.org/10.1145/582095.582099">"Access Path Selection in a Relational Database Management System."</a> <cite>ACM SIGMOD</cite>, 1979. (Free at the ACM Digital Library.) <span class="muted">Cost-based optimization: the plan EXPLAIN shows you comes from this paper.</span></li>
+    <li>V. Leis, A. Gubichev, A. Mirchev, P. Boncz, A. Kemper and T. Neumann. <a href="https://doi.org/10.14778/2850583.2850594">"How Good Are Query Optimizers, Really?"</a> <cite>Proceedings of the VLDB Endowment</cite> 9(3), 2015. (Free at PVLDB.) <span class="muted">Tests real optimizers, PostgreSQL among them, and finds where the estimates go wrong.</span></li>
   </ol>
 
   <h3>Transactions and recovery (weeks 13 and 14)</h3>
   <ol class="refs" start="6">
-    <li>J. N. Gray, R. A. Lorie, G. R. Putzolu and I. L. Traiger. "Granularity of Locks and Degrees of Consistency in a Shared Data Base." <cite>IFIP Working Conference on Modelling in Data Base Management Systems</cite>, 1976. <span class="muted">Intention locks, and the first account of isolation levels.</span></li>
-    <li>H. T. Kung and J. T. Robinson. "On Optimistic Methods for Concurrency Control." <cite>ACM Transactions on Database Systems</cite> 6(2), 1981. <span class="muted">Do the work first, check for conflicts at commit.</span></li>
-    <li>H. Berenson, P. Bernstein, J. Gray, J. Melton, E. O'Neil and P. O'Neil. "A Critique of ANSI SQL Isolation Levels." <cite>ACM SIGMOD</cite>, 1995. <span class="muted">Why the standard's definitions fall short, and snapshot isolation.</span></li>
-    <li>C. Mohan, D. Haderle, B. Lindsay, H. Pirahesh and P. Schwarz. "ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging." <cite>ACM Transactions on Database Systems</cite> 17(1), 1992. <span class="muted">Long. Critique sections 1 to 3 and the restart algorithm; say which parts you read.</span></li>
+    <li>J. N. Gray, R. A. Lorie, G. R. Putzolu and I. L. Traiger. "Granularity of Locks and Degrees of Consistency in a Shared Data Base." <cite>IFIP Working Conference on Modelling in Data Base Management Systems</cite>, 1976. (No copy online: ask the library for it.) <span class="muted">Intention locks, and the first account of isolation levels.</span></li>
+    <li>H. T. Kung and J. T. Robinson. <a href="https://www.eecs.harvard.edu/~htk/publication/1981-tods-kung-robinson.pdf">"On Optimistic Methods for Concurrency Control."</a> <cite>ACM Transactions on Database Systems</cite> 6(2), 1981. (Free PDF from the author.) <span class="muted">Do the work first, check for conflicts at commit.</span></li>
+    <li>H. Berenson, P. Bernstein, J. Gray, J. Melton, E. O'Neil and P. O'Neil. <a href="https://arxiv.org/abs/cs/0701157">"A Critique of ANSI SQL Isolation Levels."</a> <cite>ACM SIGMOD</cite>, 1995. (Free technical report on arXiv.) <span class="muted">Why the standard's definitions fall short, and snapshot isolation.</span></li>
+    <li>C. Mohan, D. Haderle, B. Lindsay, H. Pirahesh and P. Schwarz. <a href="https://doi.org/10.1145/128765.128770">"ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging."</a> <cite>ACM Transactions on Database Systems</cite> 17(1), 1992. (Free at the ACM Digital Library.) <span class="muted">Long. Critique sections 1 to 3 and the restart algorithm; say which parts you read.</span></li>
   </ol>
 
   <h3>Whole systems (any week)</h3>
   <ol class="refs" start="10">
-    <li>M. Stonebraker and L. A. Rowe. "The Design of POSTGRES." <cite>ACM SIGMOD</cite>, 1986. <span class="muted">The goals of the system you have used all semester. Which of them survived?</span></li>
-    <li>J. M. Hellerstein, M. Stonebraker and J. Hamilton. "Architecture of a Database System." <cite>Foundations and Trends in Databases</cite> 1(2), 2007. <span class="muted">A survey of over 100 pages. Pick two sections, say which, and critique those.</span></li>
+    <li>M. Stonebraker and L. A. Rowe. <a href="https://dsf.berkeley.edu/papers/ERL-M85-95.pdf">"The Design of POSTGRES."</a> <cite>ACM SIGMOD</cite>, 1986. (Free Berkeley technical report.) <span class="muted">The goals of the system you have used all semester. Which of them survived?</span></li>
+    <li>J. M. Hellerstein, M. Stonebraker and J. Hamilton. <a href="https://nowpublishers.com/article/Details/DBS-002">"Architecture of a Database System."</a> <cite>Foundations and Trends in Databases</cite> 1(2), 2007. (Free PDF from the publisher.) <span class="muted">A survey of over 100 pages. Pick two sections, say which, and critique those.</span></li>
   </ol>
 
   <h3>Beyond one relational server (week 15)</h3>
   <ol class="refs" start="12">
-    <li>M. Stonebraker and U. Çetintemel. "'One Size Fits All': An Idea Whose Time Has Come and Gone." <cite>IEEE International Conference on Data Engineering</cite>, 2005. <span class="muted">The case for specialized engines. A good pick if your NoSQL feature raised the question.</span></li>
-    <li>F. Chang, J. Dean, S. Ghemawat, W. C. Hsieh, D. A. Wallach, M. Burrows, T. Chandra, A. Fikes and R. E. Gruber. "Bigtable: A Distributed Storage System for Structured Data." <cite>USENIX OSDI</cite>, 2006. <span class="muted">Rows, column families and timestamps, sorted and split across many machines.</span></li>
-    <li>G. DeCandia, D. Hastorun, M. Jampani, G. Kakulapati, A. Lakshman, A. Pilchin, S. Sivasubramanian, P. Vosshall and W. Vogels. "Dynamo: Amazon's Highly Available Key-value Store." <cite>ACM SOSP</cite>, 2007. <span class="muted">Gives up consistency on purpose, and says when that is acceptable.</span></li>
-    <li>J. C. Corbett and others. "Spanner: Google's Globally-Distributed Database." <cite>USENIX OSDI</cite>, 2012. <span class="muted">Brings transactions and SQL back, across data centers.</span></li>
-    <li>A. Pavlo and M. Aslett. "What's Really New with NewSQL?" <cite>ACM SIGMOD Record</cite> 45(2), 2016. <span class="muted">A short survey; pair it with one system it describes if you choose it.</span></li>
+    <li>M. Stonebraker and U. Çetintemel. <a href="https://doi.org/10.1109/ICDE.2005.1">"'One Size Fits All': An Idea Whose Time Has Come and Gone."</a> <cite>IEEE International Conference on Data Engineering</cite>, 2005. (IEEE Xplore; paywalled, so open it through the library.) <span class="muted">The case for specialized engines. A good pick if your NoSQL feature raised the question.</span></li>
+    <li>F. Chang, J. Dean, S. Ghemawat, W. C. Hsieh, D. A. Wallach, M. Burrows, T. Chandra, A. Fikes and R. E. Gruber. <a href="https://www.usenix.org/conference/osdi-06/bigtable-distributed-storage-system-structured-data">"Bigtable: A Distributed Storage System for Structured Data."</a> <cite>USENIX OSDI</cite>, 2006. (Free at USENIX.) <span class="muted">Rows, column families and timestamps, sorted and split across many machines.</span></li>
+    <li>G. DeCandia, D. Hastorun, M. Jampani, G. Kakulapati, A. Lakshman, A. Pilchin, S. Sivasubramanian, P. Vosshall and W. Vogels. <a href="https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html">"Dynamo: Amazon's Highly Available Key-value Store."</a> <cite>ACM SOSP</cite>, 2007. (Free copy from an author.) <span class="muted">Gives up consistency on purpose, and says when that is acceptable.</span></li>
+    <li>J. C. Corbett and others. <a href="https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett">"Spanner: Google's Globally-Distributed Database."</a> <cite>USENIX OSDI</cite>, 2012. (Free at USENIX.) <span class="muted">Brings transactions and SQL back, across data centers.</span></li>
+    <li>A. Pavlo and M. Aslett. <a href="https://sigmodrecord.org/publications/sigmodRecord/1606/pdfs/07_forum_Pavlo.pdf">"What's Really New with NewSQL?"</a> <cite>ACM SIGMOD Record</cite> 45(2), 2016. (Free PDF from SIGMOD Record.) <span class="muted">A short survey; pair it with one system it describes if you choose it.</span></li>
   </ol>
 </section>
 
@@ -106,7 +106,7 @@
   <h2 id="sub-h">What to submit and how it is graded</h2>
   <ul>
     <li><strong>By April 4:</strong> put the number and title of your paper in a line of the milestone 3 design notes.</li>
-    <li><strong>By April 25:</strong> add <code>m4_critique.pdf</code> to the milestone 4 zip, with your names and the paper's full reference at the top, and one line at the end on how you used AI tools, if at all.</li>
+    <li><strong>By Sunday, April 18:</strong> upload <code>m4_critique.pdf</code> to the Paper critique assignment in Brightspace (one partner uploads it), with your names and the paper's full reference at the top, and one line at the end on how you used AI tools, if at all.</li>
     <li>A team writes one critique and both partners are graded on it. In the week 15 walkthrough, either partner may be asked about the paper.</li>
   </ul>
   <div class="fig-scroll" tabindex="0" role="region" aria-label="Paper critique rubric, 2 points">

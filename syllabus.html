@@ -63,7 +63,7 @@
 
       <h3>Textbook and software</h3>
       <ul>
-        <li><strong>Required:</strong> Silberschatz, Korth and Sudarshan, <em>Database System Concepts</em>, 7th edition, McGraw-Hill, 2019. Readings for each week are in the <a href="index.html#schedule">schedule</a>.</li>
+        <li><strong>Required:</strong> Silberschatz, Korth and Sudarshan, <em>Database System Concepts</em>, 7th edition, McGraw-Hill, 2019, ISBN 978-0-07-802215-9. Any format of the 7th edition will do: print, rental or the publisher's e-book. The authors' site, <a href="https://www.db-book.com/">db-book.com</a>, has the slides, the solutions to the practice exercises and the online chapters, free. Readings for each week are in the <a href="index.html#schedule">schedule</a>.</li>
         <li><strong>Software:</strong> PostgreSQL and Python 3 on your own computer, set up in <a href="weeks/week01/lab0.html">Lab 0</a>. Every week also has a playground that runs SQL in your browser. No paid software is needed.</li>
       </ul>
 
@@ -89,7 +89,7 @@
       <p>Graduate students (CS 5200) will also be able to:</p>
       <ol start="6">
         <li>Understand the differences between NoSQL and SQL databases (week 15, the final exam's NoSQL part).</li>
-        <li>Use a NoSQL database tool for application development (<a href="weeks/week15/lab9.html">Lab 9</a>, and the NoSQL feature of the <a href="project/index.html">term project</a>).</li>
+        <li>Use a NoSQL database tool for application development (<a href="weeks/week15/lab9.html">Lab 9</a>, and the NoSQL feature of the <a href="project/index.html">term project</a>). The tool is PostgreSQL&rsquo;s <code>jsonb</code> document store: it stores, indexes and queries schemaless JSON documents the way a document database does, so the course teaches the NoSQL model without asking anyone to install a second database.</li>
       </ol>
       <p>Every handout marks graduate-only work with <span class="tag-grad">Graduate (CS 5200)</span>.</p>
 
@@ -137,7 +137,7 @@
         <li><strong>Final:</strong> finals week, May 3–7, at the time in the university's final exam schedule. Comprehensive, 2 hours, 100 points. The <a href="weeks/week15/practice-final.html">sample final</a> has the same parts and format, with different questions.</li>
         <li><strong>What you bring:</strong> a pen or pencil, and nothing else. No notes, books, calculators, phones or other devices. Each exam's last page is a formula sheet with every formula and definition it needs, posted here beforehand: the <a href="weeks/week08/formula-sheet.html">midterm sheet</a> and the <a href="weeks/week15/formula-sheet.html">final sheet</a>. Every number on the exams works out by hand.</li>
         <li>CS 5200 students answer one extra 10-point question on each exam.</li>
-        <li><strong>Online section:</strong> both exams in Brightspace with Honorlock, camera on and screen recorded, under the same rules. Each is open for its whole exam week, and you take it once, any time in that week, with the same time limit: the midterm from Monday, March 1, to Sunday, March 7, and the final from Monday, May 3, to Sunday, May 9, closing at 11:59 p.m. CT. The formula sheet is inside the quiz.</li>
+        <li><strong>Online section:</strong> both exams in Brightspace with Honorlock, camera on and screen recorded, under the same rules. Each opens when the in-class sitting ends and closes that Sunday at 11:59 p.m. CT, and you take it once in that window, with the same time limit: the midterm from Tuesday, March 2, at 5:30 p.m. to Sunday, March 7, and the final from the end of the in-class final (its time is in the university's final exam schedule) to Sunday, May 9. The formula sheet is inside the quiz.</li>
         <li>If illness or an emergency makes an exam date impossible, tell me before the exam if you possibly can. A make-up is given for a documented reason.</li>
       </ul>
     </section>
@@ -151,6 +151,8 @@
       <h3>Communication</h3>
       <p>There is no discussion board in this course. Ask about the material in class or in office hours. Everything else, including a lab you are stuck on, accommodations, illness, extensions and grading questions, goes to me by email at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a>.</p>
 
+      <h3>Recording</h3>
+      <p>The Tuesday lecture is recorded and posted in Brightspace for the online section. Recordings are provided for your own study and may not be redistributed. Questions asked in class may be heard on the recording; if you would rather not be, ask after class or in office hours.</p>
       <h3>Labs and the project</h3>
       <p>The project is individual or a team of two. You may discuss ideas with classmates, but the SQL, code and writing you submit must be your own, and you cite anything you did not write. You use your own computer; a student whose computer can't install software tells me in the first two weeks.</p>
     </section>
@@ -194,21 +196,21 @@
       <h2 id="univ-h">University policies</h2>
 
       <h3>ADA</h3>
-      <p>Students with documented disabilities who are seeking accommodations should contact the Office of Accessibility Services at Union 224, 660-543-4983 or access@ucmo.edu. If you want to share information about your needs that I should be aware of, such as emergency medical information or special arrangements for field trips or internships, please see me privately after class or during office hours. Please contact Accessibility Services at 660-543-4983 or access@ucmo.edu at least 72 hours in advance if you will require accommodations due to a disability.</p>
+      <p>Students with documented disabilities who are seeking accommodations should contact the Office of Accessibility Services at Union 224, 660-543-4983 or <a href="mailto:access@ucmo.edu">access@ucmo.edu</a>. If you want to share information about your needs that I should be aware of, such as emergency medical information or special arrangements for field trips or internships, please see me privately after class or during office hours. Please contact Accessibility Services at 660-543-4983 or access@ucmo.edu at least 72 hours in advance if you will require accommodations due to a disability.</p>
       <p>Every page of this course is built to meet WCAG 2.1 AA. If something is hard to use, tell me which page and what happened, and I will provide an accessible version.</p>
 
       <h3>Title IX</h3>
-      <p>The University of Central Missouri seeks to foster a safe and healthy environment built on mutual respect and trust. Sex discrimination, including sexual harassment, sexual violence, and other forms of sexual misconduct, will not be tolerated. All faculty and most staff are considered mandated reporters by the University and must disclose all information they receive about sexual misconduct to the Title IX Coordinator. As a faculty or staff member of the University, I am a mandated reporter. This means I am required to report information shared with me regarding sex discrimination and sexual misconduct. If you, or someone you know, has experienced sex discrimination or sexual misconduct, please know that assistance and options are available. UCM strongly encourages all members of the community to seek support and report incidents of this nature to the Title IX Coordinator. Anyone who wishes to report sexual misconduct, to learn more about the University process and options available, or to utilize a confidential resource, please visit the UCM Title IX Information Page.</p>
+      <p>The University of Central Missouri seeks to foster a safe and healthy environment built on mutual respect and trust. Sex discrimination, including sexual harassment, sexual violence, and other forms of sexual misconduct, will not be tolerated. All faculty and most staff are considered mandated reporters by the University and must disclose all information they receive about sexual misconduct to the Title IX Coordinator. As a faculty or staff member of the University, I am a mandated reporter. This means I am required to report information shared with me regarding sex discrimination and sexual misconduct. If you, or someone you know, has experienced sex discrimination or sexual misconduct, please know that assistance and options are available. UCM strongly encourages all members of the community to seek support and report incidents of this nature to the Title IX Coordinator. Anyone who wishes to report sexual misconduct, to learn more about the University process and options available, or to utilize a confidential resource, please visit the <a href="http://ucmo.edu/titleix">UCM Title IX Information Page</a>.</p>
       <p>If you are pregnant, you are also protected under Title IX. For accommodations related to your pregnancy, you should contact the Office of Accessibility Services at Union 224, 660-543-4983, or access@ucmo.edu.</p>
 
       <h3>Access, opportunity, and community</h3>
       <p>The University of Central Missouri's administrators, faculty, and staff seek a campus environment that recognizes all dimensions of diversity and inclusiveness. All students are welcome in our classes, and differences are acknowledged rather than erased or denied. Dimensions of diversity can include sex, race, age, national origin, ethnicity, gender identity and expression, intellectual and physical ability, sexuality, income, faith and non-faith perspectives, socio-economic class, primary language, family status, military experience, and more. Inclusive learning is facilitated by creative and innovative thought and mutual respect; being in this class means that you, your faculty member, and your peers strive to foster a welcoming and equitable environment for all.</p>
 
       <h3>Academic honesty</h3>
-      <p>This instructor will enforce UCM's Academic Honesty Policy as described in the Academic Policy Library and UCM Student Handbook.</p>
+      <p>This instructor will enforce UCM's <a href="https://www.ucmo.edu/offices/general-counsel/university-policy-library/academic-policies/academic-honesty-policy/index.php">Academic Honesty Policy</a> as described in the Academic Policy Library and <a href="https://www.ucmo.edu/offices/general-counsel/university-policy-library/policies/ucm-student-handbook/index.php">UCM Student Handbook</a>.</p>
 
       <h3>Student conduct</h3>
-      <p>Each student who enrolls at UCM assumes an obligation to abide by the university's rules and regulations and local, state, and federal laws. The Student Handbook describes student rights and responsibilities.</p>
+      <p>Each student who enrolls at UCM assumes an obligation to abide by the university's rules and regulations and local, state, and federal laws. The <a href="https://www.ucmo.edu/offices/general-counsel/university-policy-library/policies/ucm-student-handbook/index.php">Student Handbook</a> describes student rights and responsibilities.</p>
     </section>
 
   </main>

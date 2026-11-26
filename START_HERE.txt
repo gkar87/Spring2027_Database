@@ -46,7 +46,7 @@ START HERE
 
 8. Graduate students (CS 5200)
    Handouts mark the extra parts for you with the label Graduate (CS 5200).
-   The exams have one extra question, G1.
+   The exams have one extra question, X1.
 
 Running the SQL playgrounds
 ---------------------------

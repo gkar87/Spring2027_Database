@@ -314,7 +314,7 @@ ROLLBACK;</textarea>
 UPDATE department SET budget = budget + 1000 WHERE dept_name = 'Music';
 SELECT locktype, relation::regclass AS relation, mode, granted
 FROM pg_locks WHERE pid = pg_backend_pid()
-ORDER BY 1, 2::text;
+ORDER BY 1, 2;
 ROLLBACK;</textarea>
   </div>
   <p>On the table and its index, <code>RowExclusiveLock</code>: "I am changing some rows here." It does not block other writers of other rows; it only blocks things like <code>DROP TABLE</code>. The locks on single rows are not listed: PostgreSQL marks them in the row itself, the <code>xmax</code> of section 5. The <code>transactionid</code> lock is what a waiting session waits on: when this transaction ends, the waiter wakes. The line for <code>pg_locks</code> is the SELECT reading the view.</p>
@@ -326,7 +326,7 @@ SELECT dept_name, budget FROM department WHERE dept_name = 'Music' FOR UPDATE;
 UPDATE department SET budget = 65000 WHERE dept_name = 'Music';
 SELECT relation::regclass AS relation, mode
 FROM pg_locks WHERE pid = pg_backend_pid() AND locktype = 'relation'
-ORDER BY 1::text;
+ORDER BY 1;
 ROLLBACK;</textarea>
   </div>
 </section>

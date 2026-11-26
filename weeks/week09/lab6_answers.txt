@@ -14,7 +14,7 @@ written questions in your own words. Leave the headings as they are.
 Part B: results
 ---------------
 
-Q2  how many rows, and the student who appears twice:
+Q2  how many rows, and the students who appear twice:
 Q3  enrollments counted as registrar_app:        the error the DELETE gave:
 P1  how many students took CS-101 in Fall 2025:
 P2  rows for 'ri':          rows for ' OR 1=1 --:

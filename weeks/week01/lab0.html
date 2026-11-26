@@ -64,7 +64,7 @@
 
 <section id="b" aria-labelledby="b-h">
   <h2 id="b-h">Part B: install PostgreSQL (pick one path)</h2>
-  <p>PostgreSQL 14 or newer works for this course; 18 is the current release. Path 1 is recommended because you keep the same database all term. Path 2 needs no install, but a Colab session forgets everything when it closes, so you rerun its setup cell each time.</p>
+  <p>PostgreSQL 14 or newer works for this course; install the newest version the download page offers, and use the version number you installed wherever these steps show one. Path 1 is recommended because you keep the same database all term. Path 2 needs no install, but a Colab session forgets everything when it closes, so you rerun its setup cell each time.</p>
   <p class="note note--info">You work on your own computer all term; there is no university lab for this course. Colab is fine until week 12, but <strong>by week 13 you need Path 1</strong>: Lab 8 and the project's milestone 4 run two sessions on the same server at once, which a Colab notebook can't. If your only computer can't install software, such as a Chromebook or a tablet, tell me in the first two weeks.</p>
 
   <h3>Path 1a: Windows</h3>
@@ -72,8 +72,8 @@
     <li>Go to <a href="https://www.postgresql.org/download/">postgresql.org/download</a>, choose <strong>Windows</strong>, and download the installer for the newest version.</li>
     <li>Run it and keep the default components: PostgreSQL Server, pgAdmin 4 and Command Line Tools. You can skip Stack Builder at the end.</li>
     <li>When asked, choose a password for the <code>postgres</code> user and <strong>write it down</strong>. Keep port 5432.</li>
-    <li>Open PowerShell in your lab folder (in File Explorer, type <code>powershell</code> in the address bar and press Enter). Tell PowerShell where psql is, changing 18 if you installed another version:
-<pre>$pg = "C:\Program Files\PostgreSQL\18\bin"
+    <li>Open PowerShell in your lab folder (in File Explorer, type <code>powershell</code> in the address bar and press Enter). Tell PowerShell where psql is, putting the version number you installed in place of <code>&lt;version&gt;</code> (it is the name of the folder under <code>C:\Program Files\PostgreSQL</code>):
+<pre>$pg = "C:\Program Files\PostgreSQL\&lt;version&gt;\bin"
 &amp; "$pg\psql.exe" -U postgres -c "SELECT version();"</pre>
       Type your password when asked. If you see a version line, Path 1a is done. In Parts C and D, write <code>&amp; "$pg\psql.exe" -U postgres</code> wherever the commands say <code>psql</code>, and <code>&amp; "$pg\createdb.exe" -U postgres</code> for <code>createdb</code>.</li>
   </ol>

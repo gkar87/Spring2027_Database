@@ -536,8 +536,34 @@ Seq Scan on big_takes
   
 </section>
 
-<!-- 21 ────────────────────────────────────────────── cost -->
+<!-- 21 ────────────────────────────────────────────── CS 5200 preview -->
 <section class="slide" id="s21">
+  <h2>A preview for CS 5200: documents and shard keys</h2>
+  <div class="slide-main">
+    <p><span class="tag-grad">Graduate (CS 5200)</span> Week 15 teaches these in full. Milestone 2's <code>jsonb</code> column and milestone 4's Part D need the terms sooner, so here they are.</p>
+    <div class="cols-2">
+      <pre class="code"><span class="k">CREATE</span> <span class="k">TABLE</span> room (
+  name   text <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  extras jsonb          <span class="c">-- a different shape in each row</span>
+);
+
+<span class="k">SELECT</span> name, extras -&gt;&gt; <span class="s">'seats'</span> <span class="k">AS</span> seats   <span class="c">-- -&gt;&gt; gives text</span>
+<span class="k">FROM</span> room
+<span class="k">WHERE</span> extras @&gt; <span class="s">'{"equipment": ["projector"]}'</span>;  <span class="c">-- contains</span>
+
+<span class="k">CREATE</span> <span class="k">INDEX</span> <span class="k">ON</span> room <span class="k">USING</span> GIN (extras);</pre>
+      <ul>
+        <li><strong>Fixed shape.</strong> Every row of a table has the same columns; documents need not. Inside a document the database checks no types, keys or NOT NULL: your program must.</li>
+        <li><strong>Embed or reference.</strong> Copy data into the document that reads it, or store it once and keep its key. Embedding saves a join, but an update must change every copy, and changing one field rewrites the whole document.</li>
+        <li><strong>Shard key.</strong> When data is split over several machines, the column that decides which machine holds a row. A query that names it goes to one machine; a join or a transaction across machines costs more.</li>
+      </ul>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 22 ────────────────────────────────────────────── cost -->
+<section class="slide" id="s22">
   <h2>Every index has a price</h2>
   <div class="slide-main">
     <div class="cols-3">
@@ -559,8 +585,8 @@ Seq Scan on big_takes
   
 </section>
 
-<!-- 22 ────────────────────────────────────────────── worked example -->
-<section class="slide" id="s22">
+<!-- 23 ────────────────────────────────────────────── worked example -->
+<section class="slide" id="s23">
   <h2>Worked example: one student's enrollments</h2>
   <div class="slide-main">
     <div class="cols-2">
@@ -583,8 +609,8 @@ Seq Scan on big_takes
   
 </section>
 
-<!-- 23 ────────────────────────────────────────────── takeaways -->
-<section class="slide" id="s23">
+<!-- 24 ────────────────────────────────────────────── takeaways -->
+<section class="slide" id="s24">
   <h2>Takeaways</h2>
   <div class="slide-main">
     <ol class="steps">
@@ -598,8 +624,8 @@ Seq Scan on big_takes
   
 </section>
 
-<!-- 24 ────────────────────────────────────────────── this week -->
-<section class="slide" id="s24">
+<!-- 25 ────────────────────────────────────────────── this week -->
+<section class="slide" id="s25">
   <h2>This week's work</h2>
   <div class="slide-main">
     <div class="week-work">
@@ -615,7 +641,7 @@ Seq Scan on big_takes
         <ul>
           <li>The <a href="playground.html">week 10 playground</a>: the page viewer, the B+-tree explorer and 8 exercises.</li>
           <li>Quiz 10 in Brightspace.</li>
-          <li>No lab this week: work on milestone 3.</li>
+          <li>No lab this week: finish milestone 2, then work on milestone 3.</li>
         </ul>
       </div>
       <div>
@@ -633,13 +659,14 @@ Seq Scan on big_takes
   
 </section>
 
-<!-- 25 ────────────────────────────────────────────── resources -->
-<section class="slide" id="s25">
+<!-- 26 ────────────────────────────────────────────── resources -->
+<section class="slide" id="s26">
   <h2>Free resources</h2>
   <div class="slide-main">
     <ul class="resources">
       <li><a href="https://www.postgresql.org/docs/current/indexes.html">Indexes</a><span class="src">PostgreSQL documentation</span><p>Index types, multicolumn and expression indexes, and index-only scans.</p></li>
       <li><a href="https://www.postgresql.org/docs/current/storage-page-layout.html">Database page layout</a><span class="src">PostgreSQL documentation</span><p>The page header, item pointers and row headers, byte by byte.</p></li>
+      <li><a href="https://www.postgresql.org/docs/current/datatype-json.html">JSON types</a><span class="src">PostgreSQL documentation</span><p>CS 5200: <code>jsonb</code>, containment with <code>@&gt;</code>, and GIN indexes on documents.</p></li>
       <li><a href="https://use-the-index-luke.com/">Use The Index, Luke!</a><span class="src">Markus Winand</span><p>A free book on indexing for developers, with PostgreSQL examples.</p></li>
       <li><a href="playground.html">Week 10 playground</a><span class="src">this course</span><p>The page viewer, the B+-tree explorer, and indexes on a 100,000-row table, in your browser.</p></li>
     </ul>

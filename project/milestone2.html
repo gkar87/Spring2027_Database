@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Milestone 2 — Schema and DDL · CS 4600/5200</title>
-<meta name="description" content="CS 4600/5200 project milestone 2: map your E-R design to tables, list each table's functional dependencies and argue its normal form, write the CREATE TABLE statements with their constraints, load sample data and answer five of your questions in SQL. Five points, due Sunday, March 7.">
+<meta name="description" content="CS 4600/5200 project milestone 2: map your E-R design to tables, list each table's functional dependencies and argue its normal form, write the CREATE TABLE statements with their constraints, load sample data and answer five of your questions in SQL. Five points, due Sunday, March 14.">
 <link rel="stylesheet" href="../assets/course.css">
 <link rel="stylesheet" href="../assets/db.css">
 </head>
@@ -19,7 +19,7 @@
 </header>
 
 <dl class="facts">
-  <div><dt>Due</dt><dd>Sunday, March 7, 11:59 p.m. CT</dd></div>
+  <div><dt>Due</dt><dd>Sunday, March 14, 11:59 p.m. CT</dd></div>
   <div><dt>Time</dt><dd>About 6 to 8 hours</dd></div>
   <div><dt>Submit</dt><dd>One zip file per team, uploaded to Brightspace</dd></div>
   <div><dt>Worth</dt><dd>5 of the project's 25 points</dd></div>
@@ -61,7 +61,7 @@
   <p>Write <code>m2_schema.sql</code>: one CREATE TABLE per table, in an order in which every foreign key refers to a table that already exists. It must start by dropping every table it creates, so it can run again (as <code>tutoring.sql</code> in Lab 5 does), and it must run with no errors on PostgreSQL. Include:</p>
   <ul>
     <li>A primary key on every table, and a foreign key for every reference.</li>
-    <li>A deliberate ON DELETE action on every foreign key: say in a comment why it is NO ACTION, CASCADE or SET NULL (week 5, slide 8).</li>
+    <li>A deliberate ON DELETE action on every foreign key: say in a comment why it is NO ACTION, CASCADE or SET NULL (week 5, slide 15).</li>
     <li>NOT NULL wherever a rule says a value must exist, including total participation.</li>
     <li>At least one UNIQUE that is not the primary key, and at least three CHECK constraints from your business rules.</li>
   </ul>
@@ -81,7 +81,7 @@
 
 <section id="grad" aria-labelledby="grad-h">
   <h2 id="grad-h">Part E: CS 5200 only</h2>
-  <p>Turn the NoSQL paragraph from milestone 1 into a first version: add a <code>jsonb</code> column to the table that holds the data whose shape varies, insert at least five rows with documents of at least two different shapes, and add one query that reads a field inside the documents (<code>-&gt;&gt;</code> or <code>@&gt;</code>). In the design notes, say which rules the database can no longer check for that data, and how you will handle that by milestone 4. These count toward the DDL and query points; week 15 covers document stores in depth.</p>
+  <p>Turn the NoSQL paragraph from milestone 1 into a first version: add a <code>jsonb</code> column to the table that holds the data whose shape varies, insert at least five rows with documents of at least two different shapes, and add one query that reads a field inside the documents (<code>-&gt;&gt;</code> or <code>@&gt;</code>). In the design notes, say which rules the database can no longer check for that data, and how you will handle that by milestone 4. These count toward the DDL and query points; week 15 covers document stores in depth. Until then, <a href="../weeks/week10/index.html#21">the CS 5200 preview in week 10</a> and PostgreSQL's <a href="https://www.postgresql.org/docs/current/datatype-json.html">JSON types</a> page show the operators and terms you need.</p>
 </section>
 
 <section id="submit" aria-labelledby="sub-h">

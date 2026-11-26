@@ -19,6 +19,7 @@
 </header>
 
 <dl class="facts">
+  <div><dt>CS 5200 paper critique due</dt><dd>Sunday, April 18, 11:59 p.m. CT</dd></div>
   <div><dt>Report due</dt><dd>Sunday, April 25, 11:59 p.m. CT</dd></div>
   <div><dt>Demo</dt><dd>Tuesday, April 27, in class</dd></div>
   <div><dt>Submit</dt><dd>One zip file per team, uploaded to Brightspace</dd></div>
@@ -80,8 +81,8 @@ SELECT …;</pre>
 <section id="grad" aria-labelledby="grad-h">
   <h2 id="grad-h">Part D: CS 5200 only</h2>
   <ul>
-    <li><strong>The NoSQL feature, finished and argued.</strong> Your <code>jsonb</code> part from milestones 2 and 3, with an index that serves its search: a GIN index or an index on an expression, measured before and after like Part A. In the report, about a page: why this part of your data suits a document, what you embedded and what you referenced, and what it costs, in week 15's terms (fixed shape, joins, keys, updates). Say what you would change if this part had to be sharded over several machines, and what the shard key would be.</li>
-    <li><strong>The paper critique</strong>, <code>m4_critique.pdf</code>, as <a href="papers.html">the paper critique page</a> sets out. It is 2 of this milestone's 8 points.</li>
+    <li><strong>The NoSQL feature, finished and argued.</strong> Your <code>jsonb</code> part from milestones 2 and 3, with an index that serves its search: a GIN index or an index on an expression, measured before and after like Part A. In the report, about a page: why this part of your data suits a document, what you embedded and what you referenced, and what it costs, in the terms of <a href="../weeks/week10/index.html#21">the CS 5200 preview in week 10</a> (fixed shape, joins, keys, updates). Say what you would change if this part had to be sharded over several machines, and what the shard key would be.</li>
+    <li><strong>The paper critique</strong>, <code>m4_critique.pdf</code>, as <a href="papers.html">the paper critique page</a> sets out. It is 2 of this milestone's 8 points, but it is due a week earlier, on Sunday, April 18, in its own Brightspace assignment.</li>
   </ul>
 </section>
 
@@ -106,7 +107,6 @@ SELECT …;</pre>
     <li><code>m4_plans.txt</code>: what psql printed when you ran <code>m4_tuning.sql</code> twice: once before the indexes and once after.</li>
     <li><code>m4_two_sessions.txt</code>: both windows of Part C's test, before and after the fix.</li>
     <li>The program as it stands now, with its schema and loader, as in milestone 3.</li>
-    <li>For CS 5200: <code>m4_critique.pdf</code>.</li>
   </ul>
   <div class="fig-scroll" tabindex="0" role="region" aria-label="Milestone 4 rubric, 8 points">
   <table class="tbl">
@@ -116,7 +116,7 @@ SELECT …;</pre>
       <tr><td>Indexes</td><td>Three real queries measured before and after, indexes that help, one dropped with its reason, and what the indexes cost.</td><td class="num">1.5</td><td class="num">1</td></tr>
       <tr><td>Plan explained</td><td>Every step right and in your own words, estimates checked against actual rows, and week 12's checklist followed where they differ.</td><td class="num">1</td><td class="num">0.75</td></tr>
       <tr><td>Transactions and backup</td><td>The two-session test shows the problem and the fix, the choice is argued, the program retries, and the restored copy matches.</td><td class="num">1</td><td class="num">0.75</td></tr>
-      <tr><td>NoSQL feature</td><td>Indexed and measured, and argued in week 15's terms, with a shard key.</td><td class="num">—</td><td class="num">0.5</td></tr>
+      <tr><td>NoSQL feature</td><td>Indexed and measured, and argued in the terms of the week 10 preview, with a shard key.</td><td class="num">—</td><td class="num">0.5</td></tr>
       <tr><td>Demo</td><td>Runs on your data in the time, and shows the search, a change, a refusal and the transaction.</td><td class="num">1.5</td><td class="num">1</td></tr>
       <tr><td>Walkthrough</td><td>Each partner explains their part and answers "why this and not that?" about the code, the SQL and the report.</td><td class="num">3</td><td class="num">2</td></tr>
       <tr><td>Paper critique</td><td>As graded on <a href="papers.html">the paper critique page</a>.</td><td class="num">—</td><td class="num">2</td></tr>
