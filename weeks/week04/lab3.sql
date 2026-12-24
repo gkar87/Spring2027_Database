@@ -1,5 +1,5 @@
 -- CS 4600/5200 · Lab 3: aggregates, subqueries and windows
--- Name: ____________________   Course: CS 4600 / CS 5200
+-- Name: ____________________
 --
 -- This lab uses the same seven-table database as Lab 2. If you changed it,
 -- reload it first:
@@ -40,8 +40,8 @@
 -- Q10. Top student(s) by tot_cred in each department, ties kept, no NULL department.
 
 
--- Q11. (CS 5200 only) Instructors below their department's average: name, dept_name, below.
+-- Q11. (Go further, optional) Instructors below their department's average: name, dept_name, below.
 
 
--- Q12. (CS 5200 only) Q8 again with two NOT EXISTS and no EXCEPT.
+-- Q12. (Go further, optional) Q8 again with two NOT EXISTS and no EXCEPT.
 

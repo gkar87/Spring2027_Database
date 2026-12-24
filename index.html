@@ -24,14 +24,15 @@
   <div><dt>Online section</dt><dd>Recorded lecture each Tuesday</dd></div>
   <div><dt>Office hours</dt><dd>Tue and Wed 12:00–3:00 p.m., MIC D159</dd></div>
   <div><dt>Deadlines</dt><dd>Sundays 11:59 p.m. CT</dd></div>
-  <div><dt>Exams</dt><dd>Midterm Mar 2 and final May 3–7 in person; online students take each in Brightspace with Honorlock, once the in-class sitting ends, until that Sunday (Mar 7, May 9)</dd></div>
+  <div><dt>Exams</dt><dd>Midterm Tue Mar 2 and final Tue May 4 in person; online students take each in Brightspace with Honorlock, once the in-class sitting ends, until that Sunday (Mar 7, May 9)</dd></div>
 </dl>
 
 <section id="weeks" aria-labelledby="weeks-h">
   <h2 id="weeks-h">Weeks</h2>
-  <p>The <a href="syllabus.html">syllabus</a> has the outcomes, grading, policies and exam rules. Each week has slides, a SQL playground that runs in your browser, and a lab. Weeks are added here as they are released.</p>
+  <p>The <a href="syllabus.html">syllabus</a> has the outcomes, grading, policies and exam rules. Each week has slides and a SQL playground that runs in your browser. Weeks are added here as they are released.</p>
+  <p>Every student, in CS 4600 or CS 5200, does the same 16 graded assignments: six quizzes, six labs and four project milestones, each out of 10 points. Lab 0 and the three practice labs are not graded.</p>
   <p>The <a href="project/index.html">term project</a> runs alongside the labs, in four milestones; its page has the dates and what each one asks.</p>
-  <p>You submit every lab as one zip file in Brightspace, named <code>labN_lastname_firstname.zip</code>. It holds a plain-text answers file with your name and written answers, plus the SQL and output files the lab asks for. Each lab handout lists exactly what goes in it.</p>
+  <p>You submit every graded lab as one zip file in Brightspace, named <code>labN_lastname_firstname.zip</code>. It holds a plain-text answers file with your name and written answers, plus the SQL and output files the lab asks for. Each lab handout lists exactly what goes in it.</p>
   <div class="modules modules--weekly">
     <a class="module week-start" href="weeks/week01/index.html">
       <span class="wk" aria-hidden="true">1</span>
@@ -46,7 +47,7 @@
     <a class="module" href="weeks/week01/lab0.html">
       <span class="wk" aria-hidden="true">1</span>
       <span><span class="module-title">Lab 0: set up PostgreSQL</span>
-      <span class="module-meta">Due Sunday, January 17</span></span>
+      <span class="module-meta">Setup, not graded · finish by Sunday, January 17</span></span>
     </a>
     <a class="module week-start" href="weeks/week02/index.html">
       <span class="wk" aria-hidden="true">2</span>
@@ -76,7 +77,7 @@
     <a class="module" href="weeks/week03/lab2.html">
       <span class="wk" aria-hidden="true">3</span>
       <span><span class="module-title">Lab 2: queries, joins and NULLs</span>
-      <span class="module-meta">Due Sunday, January 31</span></span>
+      <span class="module-meta">Practice, not graded · finish by Sunday, January 31</span></span>
     </a>
     <a class="module week-start" href="weeks/week04/index.html">
       <span class="wk" aria-hidden="true">4</span>
@@ -176,12 +177,12 @@
     <a class="module" href="weeks/week09/lab6.html">
       <span class="wk" aria-hidden="true">9</span>
       <span><span class="module-title">Lab 6: a registration helper in Python</span>
-      <span class="module-meta">Due Sunday, March 21</span></span>
+      <span class="module-meta">Practice, not graded · finish by Sunday, March 21</span></span>
     </a>
     <a class="module" href="project/papers.html">
       <span class="wk" aria-hidden="true">9</span>
-      <span><span class="module-title">CS 5200 paper critique: the reading list</span>
-      <span class="module-meta">Choose by April 4 · due Sunday, April 18</span></span>
+      <span><span class="module-title">Database papers worth reading</span>
+      <span class="module-meta">Optional, not graded</span></span>
     </a>
     <a class="module week-start" href="weeks/week10/index.html">
       <span class="wk" aria-hidden="true">10</span>
@@ -236,7 +237,7 @@
     <a class="module" href="weeks/week13/lab8.html">
       <span class="wk" aria-hidden="true">13</span>
       <span><span class="module-title">Lab 8: two sessions at once</span>
-      <span class="module-meta">Due Sunday, April 18</span></span>
+      <span class="module-meta">Practice, not graded · finish by Sunday, April 18</span></span>
     </a>
     <a class="module week-start" href="weeks/week14/index.html">
       <span class="wk" aria-hidden="true">14</span>
@@ -266,7 +267,7 @@
     <a class="module" href="weeks/week15/lab9.html">
       <span class="wk" aria-hidden="true">15</span>
       <span><span class="module-title">Lab 9: a document store of campus events</span>
-      <span class="module-meta">CS 5200 only · Due Sunday, May 2</span></span>
+      <span class="module-meta">Due Sunday, May 2</span></span>
     </a>
     <a class="module" href="weeks/week15/practice-final.html">
       <span class="wk" aria-hidden="true">15</span>
@@ -286,25 +287,25 @@
   <div class="fig-scroll" tabindex="0" role="region" aria-label="Spring 2027 schedule">
   <table class="tbl tbl--schedule">
     <caption>Spring 2027 schedule. Readings are from Silberschatz, Korth and Sudarshan, Database System Concepts, 7th edition.</caption>
-    <thead><tr><th scope="col">Week</th><th scope="col">Tuesday</th><th scope="col">Topic</th><th scope="col">Reading</th><th scope="col">Lab and project</th></tr></thead>
+    <thead><tr><th scope="col">Week</th><th scope="col">Tuesday</th><th scope="col">Topic</th><th scope="col">Reading</th><th scope="col">Work, due Sunday unless a date is given</th></tr></thead>
     <tbody>
-      <tr><td class="week">1</td><td class="date">Jan 12</td><td>Why databases; DBMS architecture; the relational model; keys</td><td>Ch 1, 2.1–2.5</td><td>Lab 0: set up PostgreSQL</td></tr>
+      <tr><td class="week">1</td><td class="date">Jan 12</td><td>Why databases; DBMS architecture; the relational model; keys</td><td>Ch 1, 2.1–2.5</td><td>Lab 0: set up PostgreSQL (not graded); Quiz 1</td></tr>
       <tr><td class="week">2</td><td class="date">Jan 19</td><td>Relational algebra</td><td>2.5–2.6</td><td>Lab 1: relational algebra, then SQL</td></tr>
-      <tr><td class="week">3</td><td class="date">Jan 26</td><td>SQL I: SELECT, joins, outer joins, NULLs, set operations</td><td>3.1–3.7, 4.1</td><td>Lab 2: queries, joins and NULLs</td></tr>
+      <tr><td class="week">3</td><td class="date">Jan 26</td><td>SQL I: SELECT, joins, outer joins, NULLs, set operations</td><td>3.1–3.7, 4.1</td><td>Lab 2: queries, joins and NULLs (practice); Quiz 2</td></tr>
       <tr><td class="week">4</td><td class="date">Feb 2</td><td>SQL II: aggregation, subqueries, CTEs, window functions</td><td>3.7–3.8, 5.5</td><td>Lab 3: aggregates, subqueries and windows</td></tr>
       <tr><td class="week">5</td><td class="date">Feb 9</td><td>SQL III: DDL, constraints, views, triggers, roles</td><td>3.9, 4.2–4.7, 5.3–5.4</td><td>Lab 4: changing data, constraints and views</td></tr>
       <tr><td class="week">6</td><td class="date">Feb 16</td><td>E-R and EER modeling</td><td>6.1–6.10</td><td><a href="project/milestone1.html">Project milestone 1</a> (no lab)</td></tr>
       <tr><td class="week">7</td><td class="date">Feb 23</td><td>Functional dependencies and normal forms</td><td>7.1–7.6, 7.8</td><td>Lab 5: normalizing a sign-in sheet</td></tr>
       <tr><td class="week">8</td><td class="date">Mar 2</td><td>Review and midterm</td><td>Nothing new</td><td><a href="project/milestone2.html">Project milestone 2</a>, due Sunday, March 14</td></tr>
       <tr><td class="week">–</td><td class="date">Mar 9</td><td>Spring break, no class</td><td></td><td></td></tr>
-      <tr><td class="week">9</td><td class="date">Mar 16</td><td>Application development with Python; web applications</td><td>5.1, 9.1–9.4, 9.7–9.8</td><td><a href="weeks/week09/lab6.html">Lab 6</a></td></tr>
-      <tr><td class="week">10</td><td class="date">Mar 23</td><td>Storage, buffer pool and indexes</td><td>13.1–13.5, 14.1–14.3, 14.6–14.7</td><td>No lab</td></tr>
-      <tr><td class="week">11</td><td class="date">Mar 30</td><td>Query processing</td><td>15.1–15.7</td><td><a href="weeks/week11/lab7.html">Lab 7</a>; <a href="project/milestone3.html">project milestone 3</a></td></tr>
-      <tr><td class="week">12</td><td class="date">Apr 6</td><td>Query optimization</td><td>16.1–16.5</td><td></td></tr>
-      <tr><td class="week">13</td><td class="date">Apr 13</td><td>Transactions and concurrency control</td><td>17.1–17.10, 18.1–18.2, 18.7–18.8</td><td><a href="weeks/week13/lab8.html">Lab 8</a>; <a href="project/papers.html">paper critique</a> <span class="tag-grad">Graduate (CS 5200)</span></td></tr>
-      <tr><td class="week">14</td><td class="date">Apr 20</td><td>Recovery and administration</td><td>19.1–19.7, 19.9</td><td></td></tr>
-      <tr><td class="week">15</td><td class="date">Apr 27</td><td>NoSQL and distributed data</td><td>8.1, 10.1–10.2, 23.1–23.2, 23.6</td><td><a href="weeks/week15/lab9.html">Lab 9</a> <span class="tag-grad">Graduate (CS 5200)</span>; <a href="project/milestone4.html">project milestone 4</a> and walkthrough</td></tr>
-      <tr><td class="week">16</td><td class="date">May 3–7</td><td>Comprehensive final exam; online in Brightspace after the in-class sitting, until May 9</td><td></td><td><a href="weeks/week15/practice-final.html">Sample final</a>; <a href="weeks/week15/formula-sheet.html">formula sheet</a></td></tr>
+      <tr><td class="week">9</td><td class="date">Mar 16</td><td>Application development with Python; web applications</td><td>5.1, 9.1–9.4, 9.7–9.8</td><td><a href="weeks/week09/lab6.html">Lab 6</a> (practice); Quiz 3</td></tr>
+      <tr><td class="week">10</td><td class="date">Mar 23</td><td>Storage, buffer pool and indexes</td><td>13.1–13.5, 14.1–14.3, 14.6–14.7</td><td>Quiz 4</td></tr>
+      <tr><td class="week">11</td><td class="date">Mar 30</td><td>Query processing</td><td>15.1–15.7</td><td><a href="project/milestone3.html">Project milestone 3</a>; <a href="weeks/week11/lab7.html">Lab 7</a>, due Sunday, April 11</td></tr>
+      <tr><td class="week">12</td><td class="date">Apr 6</td><td>Query optimization</td><td>16.1–16.5</td><td>Lab 7; Quiz 5</td></tr>
+      <tr><td class="week">13</td><td class="date">Apr 13</td><td>Transactions and concurrency control</td><td>17.1–17.10, 18.1–18.2, 18.7–18.8</td><td><a href="weeks/week13/lab8.html">Lab 8</a> (practice); Quiz 6</td></tr>
+      <tr><td class="week">14</td><td class="date">Apr 20</td><td>Recovery and administration</td><td>19.1–19.7, 19.9</td><td><a href="project/milestone4.html">Project milestone 4</a> report</td></tr>
+      <tr><td class="week">15</td><td class="date">Apr 27</td><td>NoSQL and distributed data</td><td>8.1, 10.1–10.2, 23.1–23.2, 23.6</td><td><a href="weeks/week15/lab9.html">Lab 9</a>; milestone 4 demo and walkthrough, in class</td></tr>
+      <tr><td class="week">16</td><td class="date">May 4</td><td>Comprehensive final exam, 3:00–5:00 p.m.; online in Brightspace from 5:00 p.m. until May 9</td><td></td><td><a href="weeks/week15/practice-final.html">Sample final</a>; <a href="weeks/week15/formula-sheet.html">formula sheet</a></td></tr>
     </tbody>
   </table>
   </div>

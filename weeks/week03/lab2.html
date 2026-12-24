@@ -15,14 +15,14 @@
 <header class="doc-masthead">
   <p class="inst"><span>CS 4600/5200 · Database Theory and Applications</span><span>Week 3</span><span><a href="../../index.html">Course home</a></span></p>
   <h1>Lab 2: Queries, joins and NULLs</h1>
-  <p class="tagline">Ten questions in SQL on this week's seven-table database, and two short answers about why a query returned what it did. Most of the marks are for getting exactly the right rows, not more and not fewer.</p>
+  <p class="tagline">Ten questions in SQL on this week's seven-table database, and two short answers about why a query returned what it did. The point is to get exactly the right rows, not more and not fewer.</p>
 </header>
 
 <dl class="facts">
-  <div><dt>Due</dt><dd>Sunday, January 31, 11:59 p.m. CT</dd></div>
+  <div><dt>Finish by</dt><dd>Sunday, January 31</dd></div>
   <div><dt>Time</dt><dd>About 2 hours, half of it in class</dd></div>
-  <div><dt>Submit</dt><dd>One zip file, uploaded to Brightspace</dd></div>
-  <div><dt>Worth</dt><dd>One of the labs (labs are 25% of the grade)</dd></div>
+  <div><dt>Submit</dt><dd>Nothing: compare with the answers in Brightspace</dd></div>
+  <div><dt>Worth</dt><dd>Not graded. It gets you ready for Lab 3.</dd></div>
 </dl>
 
 <nav class="toc" aria-labelledby="toc-h">
@@ -32,8 +32,8 @@
     <li><a href="#a">Part A: warm up in the playground</a></li>
     <li><a href="#b">Part B: ten questions in SQL</a></li>
     <li><a href="#c">Part C: two short answers</a></li>
-    <li><a href="#d">Part D: CS 5200 only</a></li>
-    <li><a href="#submit">What to submit and how it is graded</a></li>
+    <li><a href="#d">Part D: go further (optional)</a></li>
+    <li><a href="#check">Check your work</a></li>
     <li><a href="#help">If something goes wrong</a></li>
   </ol>
 </nav>
@@ -44,7 +44,7 @@
   <h2 id="files-h">Files for this lab, and reloading the database</h2>
   <p>This week's database has two new tables, <code>teaches</code> and <code>advisor</code>, and four new rows with gaps in them. <strong>Reload it before you start</strong>, or Q5, Q6, Q8 and Q10 will fail:</p>
 <pre>psql -d university -f university.sql</pre>
-  <p>On Windows, add <code>-U postgres</code> after <code>psql</code>. In Colab, start the line with <code>!</code>. The file drops the old tables first, so it is safe to run more than once. Download these into one folder, for example <code>Documents/cs5200/lab2</code>:</p>
+  <p>On Windows, add <code>-U postgres</code> after <code>psql</code>. In Colab, start the line with <code>!</code>. The file drops the old tables first, so it is safe to run more than once. Download these into one folder, for example <code>Documents/databases/lab2</code>:</p>
   <ul>
     <li><a href="university.sql" download>university.sql</a>: the seven-table database.</li>
     <li><a href="lab2.sql" download>lab2.sql</a>: the starter file for your SQL.</li>
@@ -79,7 +79,7 @@
   </div>
   <p>When every query works, run the whole file in your own PostgreSQL:</p>
 <pre>psql -d university -e -f lab2.sql &gt; lab2_output.txt 2&gt;&amp;1</pre>
-  <p>The <code>-e</code> prints each query above its result, so the grader can match them.</p>
+  <p>The <code>-e</code> prints each query above its result.</p>
 </section>
 
 <section id="c" aria-labelledby="c-h">
@@ -100,43 +100,30 @@ WHERE t.year = 2027;</pre></li>
 </section>
 
 <section id="d" aria-labelledby="d-h">
-  <h2 id="d-h">Part D: CS 5200 only</h2>
-  <p>CS 4600 students may skip this part. Put these queries at the end of <code>lab2.sql</code>.</p>
+  <h2 id="d-h">Part D: go further (optional, not graded)</h2>
+  <p>These questions are for anyone who wants more. They earn no points, and no exam asks them. If you try them, put them at the end of <code>lab2.sql</code>.</p>
   <ol class="qs">
     <li><p><strong>Q11.</strong> Every pair of different students who were in the same section, each pair listed once: the <code>course_id</code>, semester, year and both names. Slide 12's self join is the pattern; think about how to keep each pair from appearing twice.</p></li>
     <li><p><strong>Q12.</strong> Q7 again, this time with <code>EXCEPT</code> and no outer join. In <code>lab2_answers.txt</code>, say in one or two sentences why <code>WHERE id NOT IN (SELECT id FROM takes)</code> would also give the right answer here, when the <code>NOT IN</code> in W1 did not.</p></li>
   </ol>
 </section>
 
-<section id="submit" aria-labelledby="sub-h">
-  <h2 id="sub-h">What to submit and how it is graded</h2>
-  <p>Upload <strong>one zip file</strong> to the Lab 2 assignment in Brightspace. Name it <code>lab2_lastname_firstname.zip</code>, for example <code>lab2_rivera_jamie.zip</code>, and put these three files in it:</p>
-  <ul>
-    <li><code>lab2_answers.txt</code>: your name, the row count for every question, and your answers to W1 and W2 (and Q12, for CS 5200).</li>
-    <li><code>lab2.sql</code>: your queries.</li>
-    <li><code>lab2_output.txt</code>: what psql printed when you ran it.</li>
-  </ul>
-  <p>Save <code>lab2_answers.txt</code> as plain text: in TextEdit choose <strong>Format › Make Plain Text</strong> first; Notepad and VS Code save plain text already. To make the zip, put the three files in one folder and select them, then:</p>
-  <ul>
-    <li><strong>Windows:</strong> right-click and choose <strong>Compress to ZIP file</strong> (on Windows 10, <strong>Send to › Compressed (zipped) folder</strong>), then rename the zip.</li>
-    <li><strong>macOS:</strong> right-click, choose <strong>Compress 3 Items</strong>, and rename <code>Archive.zip</code>.</li>
-    <li><strong>Linux or Colab:</strong> run the line below. In Colab, start it with <code>!</code>, then right-click the zip in the file panel and choose <strong>Download</strong>.</li>
-  </ul>
-<pre>zip lab2_lastname_firstname.zip lab2_answers.txt lab2.sql lab2_output.txt</pre>
-  <p>Before you upload, open the zip and check that all three files are inside and that <code>lab2_output.txt</code> shows a result under every query. Upload a new zip if you need to change anything before the deadline; the latest one is graded.</p>
-  <div class="fig-scroll" tabindex="0" role="region" aria-label="Lab 2 rubric, 10 points">
+<section id="check" aria-labelledby="check-h">
+  <h2 id="check-h">Check your work</h2>
+  <p>This is a practice lab: it is <strong>not graded, and you upload nothing</strong>. Lab 3, due the week after, is graded and uses the same database and the same kinds of question. The midterm's SQL part assumes both.</p>
+  <p>Finish it by Sunday, January 31. The answers go up in Brightspace on the Monday after, so compare yours with them, and bring anything that differs to class or office hours.</p>
+  <div class="fig-scroll" tabindex="0" role="region" aria-label="Lab 2 checklist">
   <table class="tbl">
-    <caption>Lab 2 rubric, 10 points</caption>
-    <thead><tr><th scope="col">Item</th><th scope="col">What earns full credit</th><th scope="col" class="num">Points</th></tr></thead>
+    <caption>Lab 2 checklist</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col">What right looks like</th></tr></thead>
     <tbody>
-      <tr><td>Queries Q1–Q9</td><td>Each query runs and returns exactly the rows and columns asked for, with the count in the answers file.</td><td class="num">6</td></tr>
-      <tr><td>Output</td><td><code>lab2_output.txt</code> shows every query with its result and no errors.</td><td class="num">1</td></tr>
-      <tr><td>Written (W1, W2)</td><td>W1 names the unknown comparison; W2 gives both counts and explains matching versus filtering.</td><td class="num">1</td></tr>
-      <tr><td>Q10 and Part D</td><td>CS 4600: Q10 correct, 2 points. CS 5200: Q10, 1 point; Q11 and Q12, 1 point.</td><td class="num">2</td></tr>
+      <tr><td>Queries Q1–Q10</td><td>Each query runs and returns exactly the rows and columns asked for.</td></tr>
+      <tr><td>Output</td><td><code>lab2_output.txt</code> shows every query with its result and no errors.</td></tr>
+      <tr><td>Written (W1, W2)</td><td>W1 names the unknown comparison; W2 gives both counts and explains matching versus filtering.</td></tr>
     </tbody>
   </table>
   </div>
-  <p>Late work loses 10% per day for up to three days and is not accepted after that. Under the course's limited-use AI policy, you may ask an AI tool to explain an error message or a keyword, but the queries and answers must be your own, and you should be ready to explain any of them. Say how you used AI at the end of the answers file.</p>
+  <p>Under the course's limited-use AI policy, you may ask an AI tool to explain an error message or a keyword. Write the work yourself: the exams have no AI and no notes.</p>
 </section>
 
 <section id="help" aria-labelledby="help-h">

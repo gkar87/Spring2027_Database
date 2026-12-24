@@ -536,11 +536,11 @@ Seq Scan on big_takes
   
 </section>
 
-<!-- 21 ────────────────────────────────────────────── CS 5200 preview -->
+<!-- 21 ────────────────────────────────────────────── preview of week 15 -->
 <section class="slide" id="s21">
-  <h2>A preview for CS 5200: documents and shard keys</h2>
+  <h2>A preview of week 15: documents and shard keys</h2>
   <div class="slide-main">
-    <p><span class="tag-grad">Graduate (CS 5200)</span> Week 15 teaches these in full. Milestone 2's <code>jsonb</code> column and milestone 4's Part D need the terms sooner, so here they are.</p>
+    <p>Week 15 teaches these in full, and Lab 9 uses them. Meet the terms now, next to the indexes they depend on.</p>
     <div class="cols-2">
       <pre class="code"><span class="k">CREATE</span> <span class="k">TABLE</span> room (
   name   text <span class="k">PRIMARY</span> <span class="k">KEY</span>,
@@ -640,14 +640,15 @@ Seq Scan on big_takes
         <h3>Do</h3>
         <ul>
           <li>The <a href="playground.html">week 10 playground</a>: the page viewer, the B+-tree explorer and 8 exercises.</li>
-          <li>Quiz 10 in Brightspace.</li>
-          <li>No lab this week: finish milestone 2, then work on milestone 3.</li>
+          <li>Quiz 4 in Brightspace, today to Thursday.</li>
+          <li>No lab this week: work on milestone 3.</li>
         </ul>
       </div>
       <div>
         <h3>Due</h3>
         <ul>
-          <li><span class="due">Sunday, April 4, 11:59 p.m. CT</span>: <a href="../../project/index.html">project milestone 3</a>. CS 5200: name your paper in its notes.</li>
+          <li><span class="due">Thursday, March 25, 11:59 p.m. CT</span>: Quiz 4.</li>
+          <li><span class="due">Sunday, April 4, 11:59 p.m. CT</span>: <a href="../../project/milestone3.html">project milestone 3</a>.</li>
         </ul>
       </div>
     </div>
@@ -666,7 +667,7 @@ Seq Scan on big_takes
     <ul class="resources">
       <li><a href="https://www.postgresql.org/docs/current/indexes.html">Indexes</a><span class="src">PostgreSQL documentation</span><p>Index types, multicolumn and expression indexes, and index-only scans.</p></li>
       <li><a href="https://www.postgresql.org/docs/current/storage-page-layout.html">Database page layout</a><span class="src">PostgreSQL documentation</span><p>The page header, item pointers and row headers, byte by byte.</p></li>
-      <li><a href="https://www.postgresql.org/docs/current/datatype-json.html">JSON types</a><span class="src">PostgreSQL documentation</span><p>CS 5200: <code>jsonb</code>, containment with <code>@&gt;</code>, and GIN indexes on documents.</p></li>
+      <li><a href="https://www.postgresql.org/docs/current/datatype-json.html">JSON types</a><span class="src">PostgreSQL documentation</span><p>For week 15: <code>jsonb</code>, containment with <code>@&gt;</code>, and GIN indexes on documents.</p></li>
       <li><a href="https://use-the-index-luke.com/">Use The Index, Luke!</a><span class="src">Markus Winand</span><p>A free book on indexing for developers, with PostgreSQL examples.</p></li>
       <li><a href="playground.html">Week 10 playground</a><span class="src">this course</span><p>The page viewer, the B+-tree explorer, and indexes on a 100,000-row table, in your browser.</p></li>
     </ul>

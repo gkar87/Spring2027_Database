@@ -3,7 +3,6 @@ CS 4600/5200 Lab 1: answers
 
 Name:
 Student ID:
-Course (CS 4600 or CS 5200):
 Section (online or face to face):
 
 Save this file as plain text. Under each question, write your relational
@@ -72,14 +71,14 @@ Algebra:
 Tuples:
 
 
-Q9a. (Everyone) The names of students who took every 4-credit course
-     offered by the Comp. Sci. department, using ÷.
+Q9. The names of students who took every 4-credit course offered by the
+    Comp. Sci. department, using ÷.
 
 Algebra:
 Tuples:
 
 
-Q9b. (CS 5200 only; CS 4600 students may leave this blank) The same
+Q9b. (Go further: optional, not graded) The same
      question using only σ, π, ×, − and joins, without ÷. Its SQL goes in
      lab1.sql.
 

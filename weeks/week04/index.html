@@ -318,7 +318,7 @@
 <path class="dg-line-q v-draw" pathLength="1" style="--d:2.20s" d="M945 80 h12" marker-end="url(#co4a)"/>
 <g class="v-in" style="--d:2.80s"><path class="dg-line" d="M215.0 124 v18"/><text class="dg-xs" x="155.0" y="162">WHERE tests one row:</text><text class="dg-xs" x="155.0" y="180">no aggregates allowed</text></g>
 <g class="v-in" style="--d:3.20s"><path class="dg-line" d="M483.0 124 v18"/><text class="dg-xs" x="423.0" y="162">HAVING tests a group:</text><text class="dg-xs dg-mono" x="423.0" y="180">count(*) &gt; 1, avg(…) &gt; n</text></g>
-<text class="dg-txt-s v-in" style="--d:3.80s" x="22" y="226">An alias from SELECT (step 5) exists only in ORDER BY and LIMIT; HAVING must repeat the aggregate.</text>
+<text class="dg-txt-s v-in" style="--d:3.80s" x="22" y="226">An alias from SELECT (step 5) works in ORDER BY; WHERE and HAVING must repeat the expression.</text>
 </svg>
       <figcaption><strong>Figure 4.2.</strong> The run order with the two new clauses. GROUP BY and HAVING sit between WHERE and SELECT.</figcaption>
     </figure>
@@ -975,9 +975,8 @@
         <h3>Do</h3>
         <ul>
           <li>Lab 3: ten questions on aggregates, subqueries and window functions, with two short written answers.</li>
-          <li>Week 4 playground: the eight exercises. Not graded, but quiz 5 assumes them.</li>
+          <li>Week 4 playground: the eight exercises. Not graded, but Lab 4 assumes them.</li>
           <li>Project: start thinking about the domain for your database; milestone 1 is due in week 6.</li>
-          <li>Quiz 4 in Brightspace.</li>
         </ul>
       </div>
       <div>

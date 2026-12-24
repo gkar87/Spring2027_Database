@@ -22,7 +22,7 @@
   <div><dt>Due</dt><dd>Sunday, April 11, 11:59 p.m. CT</dd></div>
   <div><dt>Time</dt><dd>About 2 hours, half of it in class</dd></div>
   <div><dt>Submit</dt><dd>One zip file, uploaded to Brightspace</dd></div>
-  <div><dt>Worth</dt><dd>One of the labs (labs are 25% of the grade)</dd></div>
+  <div><dt>Worth</dt><dd>10 points, 5% of the course grade</dd></div>
 </dl>
 
 <nav class="toc" aria-labelledby="toc-h">
@@ -33,7 +33,7 @@
     <li><a href="#a">Part A: the join explorer (20 minutes)</a></li>
     <li><a href="#p">Part B: predict, then measure</a></li>
     <li><a href="#c">Part C: three short answers</a></li>
-    <li><a href="#d">Part D: CS 5200 only</a></li>
+    <li><a href="#d">Part D: go further (optional)</a></li>
     <li><a href="#submit">What to submit and how it is graded</a></li>
     <li><a href="#help">If something goes wrong</a></li>
   </ol>
@@ -43,7 +43,7 @@
 
 <section id="files" aria-labelledby="files-h">
   <h2 id="files-h">Files for this lab</h2>
-  <p>Put all four files in one folder, for example <code>Documents/cs5200/lab7</code>:</p>
+  <p>Put all four files in one folder, for example <code>Documents/databases/lab7</code>:</p>
   <ul>
     <li><a href="university.sql" download>university.sql</a>: the university database, the same as in weeks 5 to 10.</li>
     <li><a href="big_tables.sql" download>big_tables.sql</a>: the two generated tables from weeks 10 and 11, <code>big_student</code> (10,000 rows) and <code>big_takes</code> (100,000 rows).</li>
@@ -71,7 +71,7 @@ SELECT …;</pre>
 
 <section id="a" aria-labelledby="a-h">
   <h2 id="a-h">Part A: the join explorer (20 minutes)</h2>
-  <p>Open the <a href="playground.html#join">week 11 playground</a> and its join explorer. Run each of the four algorithms to the end and write its comparisons and page reads in the answers file. Then solve the playground's exercises 1 to 4; they are not graded, but they are Q2 to Q4 on a smaller join.</p>
+  <p>Open the <a href="playground.html#join">week 11 playground</a> and its join explorer. Run each of the four algorithms to the end and write its comparisons and page reads in the answers file. Then solve the playground's exercises 1 to 4; they are not graded, but 1 to 3 are Q2 to Q4 on a smaller join.</p>
 </section>
 
 <section id="p" aria-labelledby="p-h">
@@ -103,7 +103,8 @@ SELECT …;</pre>
 </section>
 
 <section id="d" aria-labelledby="d-h">
-  <h2 id="d-h">Part D: CS 5200 only</h2>
+  <h2 id="d-h">Part D: go further (optional, not graded)</h2>
+  <p>These questions are for anyone who wants more. They earn no points, and no exam asks them.</p>
   <ol class="qs">
     <li><p><strong>D1.</strong> A block nested loop with M pages of memory costs ⌈b<sub>r</sub> / (M − 2)⌉ × b<sub>s</sub> + b<sub>r</sub>. Compute it for M = 3, 10 and 78, with b<sub>r</sub> = 76 and b<sub>s</sub> = 736, and show the arithmetic.</p></li>
     <li><p><strong>D2.</strong> In <code>lab7.sql</code>: turn off <code>enable_hashjoin</code>, <code>enable_mergejoin</code>, <code>enable_indexscan</code>, <code>enable_bitmapscan</code> and <code>enable_memoize</code>, then EXPLAIN the join of the Music students with their enrollments (<code>WHERE s.dept_name = 'Music'</code>), then <code>RESET ALL;</code>. Record the join method, the pages and the execution time. The pages match a hash join's; the time does not. Explain why, using the line <code>Rows Removed by Join Filter</code>. This EXPLAIN takes a few seconds; that is the point.</p></li>
@@ -130,7 +131,7 @@ SELECT …;</pre>
       <tr><td>Predictions and Part A</td><td>P1 to P4 worked from the formulas with the arithmetic shown, and the explorer's four rows filled in.</td><td class="num">1</td></tr>
       <tr><td>Output</td><td><code>lab7_output.txt</code> shows the whole file running from the reload, with no errors.</td><td class="num">1</td></tr>
       <tr><td>Written (W1–W3)</td><td>Each answer uses your own measured numbers and explains them in terms of the algorithms.</td><td class="num">1</td></tr>
-      <tr><td>Q10 and Part D</td><td>CS 4600: Q10 correct, with its join step named, 2 points. CS 5200: Q10, 1 point; D1 and D2, 1 point.</td><td class="num">2</td></tr>
+      <tr><td>Q10</td><td>The right count of Music students (1 point), and the join step in the plan named (1 point).</td><td class="num">2</td></tr>
     </tbody>
   </table>
   </div>

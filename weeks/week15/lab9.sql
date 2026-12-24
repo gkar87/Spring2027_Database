@@ -1,4 +1,4 @@
--- CS 5200 · Lab 9: a document store of campus events
+-- CS 4600/5200 · Lab 9: a document store of campus events
 -- Name:
 --
 -- Put this file in the same folder as lab9_events.sql. Then run the whole

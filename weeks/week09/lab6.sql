@@ -1,5 +1,5 @@
 -- CS 4600/5200 · Lab 6: a registration helper in Python, part 1 (SQL)
--- Name: ____________________   Course: CS 4600 / CS 5200
+-- Name: ____________________
 --
 -- Put this file in the same folder as university.sql and lab6.py. Run it first,
 -- then the Python program, and keep both outputs in one file:
@@ -19,8 +19,8 @@ DROP ROLE IF EXISTS registrar_app;
 \set QUIET off
 \set ECHO queries
 --
--- Submit this file, lab6.py, lab6_output.txt and lab6_answers.txt in one zip:
--- lab6_lastname_firstname.zip (see the handout).
+-- This is a practice lab, not graded: compare your output with the answers in
+-- Brightspace.
 
 -- Q1. CREATE TABLE enroll_log: one row for every enrollment request lab6.py
 --     handles, accepted or refused (see the handout for the columns).

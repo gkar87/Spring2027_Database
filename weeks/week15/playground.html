@@ -172,7 +172,7 @@
 
 <section id="docs" aria-labelledby="docs-h">
   <h2 id="docs-h">1. Documents in a column</h2>
-  <p>Slides 5 to 8. This week's database has a table <code>review</code> with 3,000 course reviews. Each one is a single <code>jsonb</code> value, a <strong>document</strong>: a JSON object that PostgreSQL stores in a parsed, binary form, so it can look inside it quickly. A review site might collect data this way, because different forms ask different questions and the questions change every term.</p>
+  <p>Slides 5 to 7. This week's database has a table <code>review</code> with 3,000 course reviews. Each one is a single <code>jsonb</code> value, a <strong>document</strong>: a JSON object that PostgreSQL stores in a parsed, binary form, so it can look inside it quickly. A review site might collect data this way, because different forms ask different questions and the questions change every term.</p>
   <div class="cell" data-cell data-label="Example 1.1">
     <div class="cell-head"><label for="c11">Example 1.1 · a few documents</label></div>
     <textarea id="c11">SELECT id, doc FROM review ORDER BY id LIMIT 4;</textarea>
@@ -212,7 +212,7 @@ ORDER BY documents DESC, key;</textarea>
 
 <section id="inside" aria-labelledby="inside-h">
   <h2 id="inside-h">2. Looking inside documents</h2>
-  <p>Slides 9 and 10. <code>@&gt;</code> asks whether a document <strong>contains</strong> another: every key and value on the right must be in the document on the left. For an array, every element on the right must be somewhere in the array on the left.</p>
+  <p>Slides 7 and 8. <code>@&gt;</code> asks whether a document <strong>contains</strong> another: every key and value on the right must be in the document on the left. For an array, every element on the right must be somewhere in the array on the left.</p>
   <div class="cell" data-cell data-label="Example 2.1">
     <div class="cell-head"><label for="c21">Example 2.1 · containment with @&gt;</label></div>
     <textarea id="c21">SELECT id, doc -&gt; 'tags' AS tags, doc -&gt;&gt; 'rating' AS rating
@@ -246,7 +246,7 @@ ORDER BY id LIMIT 5;</textarea>
 
 <section id="gin" aria-labelledby="gin-h">
   <h2 id="gin-h">3. Indexing documents</h2>
-  <p>Slide 11. Without an index, every one of these questions reads all 3,000 documents. A B+-tree (week 10) indexes one value per row, so it can't help with "contains this anywhere". A <strong>GIN</strong> index, a generalized inverted index, works like the index at the back of a book: for every key and value that occurs, it lists the rows that hold it.</p>
+  <p>Slide 9. Without an index, every one of these questions reads all 3,000 documents. A B+-tree (week 10) indexes one value per row, so it can't help with "contains this anywhere". A <strong>GIN</strong> index, a generalized inverted index, works like the index at the back of a book: for every key and value that occurs, it lists the rows that hold it.</p>
   <div class="cell" data-cell data-label="Example 3.1">
     <div class="cell-head"><label for="c31">Example 3.1 · without an index</label></div>
     <textarea id="c31">EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF)
@@ -280,7 +280,7 @@ ROLLBACK;</textarea>
 
 <section id="embed" aria-labelledby="embed-h">
   <h2 id="embed-h">4. Embed or reference</h2>
-  <p>Slides 12 and 13. A document database asks a design question that normalization (week 7) never did: should related data sit <strong>inside</strong> the document, or in a document of its own, <strong>referenced</strong> by its key? PostgreSQL can build documents from the university tables, so you can try both. <code>jsonb_build_object</code> makes an object; <code>jsonb_agg</code> gathers rows into an array.</p>
+  <p>Slide 10. A document database asks a design question that normalization (week 7) never did: should related data sit <strong>inside</strong> the document, or in a document of its own, <strong>referenced</strong> by its key? PostgreSQL can build documents from the university tables, so you can try both. <code>jsonb_build_object</code> makes an object; <code>jsonb_agg</code> gathers rows into an array.</p>
   <div class="cell" data-cell data-label="Example 4.1">
     <div class="cell-head"><label for="c41">Example 4.1 · a department with its courses embedded</label></div>
     <textarea id="c41">SELECT jsonb_pretty(jsonb_build_object(
@@ -321,7 +321,7 @@ FROM jsonb_to_recordset(
 
 <section id="kv" aria-labelledby="kv-h">
   <h2 id="kv-h">5. A key-value store</h2>
-  <p>Slide 14. The simplest store of all keeps a value under a key and offers three operations: get, put and delete. The database does not look inside the value. Table <code>kv</code> plays one here: login sessions, preferences, a counter and a feature flag, each under a key whose prefix says what it is.</p>
+  <p>Slide 11. The simplest store of all keeps a value under a key and offers three operations: get, put and delete. The database does not look inside the value. Table <code>kv</code> plays one here: login sessions, preferences, a counter and a feature flag, each under a key whose prefix says what it is.</p>
   <div class="cell" data-cell data-label="Example 5.1">
     <div class="cell-head"><label for="c51">Example 5.1 · get</label></div>
     <textarea id="c51">SELECT value FROM kv WHERE key = 'session:8f3a';</textarea>
@@ -350,7 +350,7 @@ WHERE key LIKE 'session:%' AND value -&gt;&gt; 'student' = 'S0042';</textarea>
 
 <section id="shard" aria-labelledby="shard-h">
   <h2 id="shard-h">6. Sharding by hash</h2>
-  <p>Slides 16 and 17. When one machine can't hold the data, or can't keep up with the writes, the rows are split among machines, called <strong>shards</strong>. A common rule hashes a <strong>shard key</strong> and takes the remainder: with three shards, a row goes to shard <em>hash(key) mod 3</em>. PostgreSQL's hash partitioning uses the same rule to split one table into parts on one machine, so you can watch it work.</p>
+  <p>Slides 14 and 15. When one machine can't hold the data, or can't keep up with the writes, the rows are split among machines, called <strong>shards</strong>. A common rule hashes a <strong>shard key</strong> and takes the remainder: with three shards, a row goes to shard <em>hash(key) mod 3</em>. PostgreSQL's hash partitioning uses the same rule to split one table into parts on one machine, so you can watch it work.</p>
   <div class="cell" data-cell data-label="Example 6.1">
     <div class="cell-head"><label for="c61">Example 6.1 · three shards, keyed by student</label></div>
     <textarea id="c61">BEGIN;
@@ -383,7 +383,7 @@ ROLLBACK;</textarea>
 
 <section id="replicas" aria-labelledby="replicas-h">
   <h2 id="replicas-h">7. Replicas and quorums</h2>
-  <p>Slides 18 to 21. Each shard is usually kept on several machines, called <strong>replicas</strong>, so that losing one machine loses no data. Keeping the copies the same costs time. A system like Dynamo or Cassandra lets you choose, for each request, how many replicas must answer: <strong>W</strong> for a write and <strong>R</strong> for a read, out of <strong>N</strong> copies. If R + W &gt; N, every read asks at least one replica the latest write reached.</p>
+  <p>Slides 16 and 17. Each shard is usually kept on several machines, called <strong>replicas</strong>, so that losing one machine loses no data. Keeping the copies the same costs time. A system like Dynamo or Cassandra lets you choose, for each request, how many replicas must answer: <strong>W</strong> for a write and <strong>R</strong> for a read, out of <strong>N</strong> copies. If R + W &gt; N, every read asks at least one replica the latest write reached.</p>
   <div class="quorumviz" data-quorumviz data-w="1" data-r="1"></div>
   <p>With W = 1 and R = 1, writes and reads are as fast as one machine, but a read can return the old version. Try W = 2 and R = 2, or W = 3 and R = 1: the read is never stale. The price is waiting for more machines, and a request fails if too few of them can be reached.</p>
   <p>That price is the <strong>CAP</strong> trade-off. When the network splits the replicas into groups that can't reach each other (a <em>partition</em>), a system must choose: refuse some requests until the network heals, keeping the replicas <em>consistent</em>, or answer from whatever replicas it can reach, staying <em>available</em> but possibly stale. Many NoSQL systems choose availability and promise <strong>eventual consistency</strong>: once the writes stop, the replicas come to agree. PostgreSQL's own replication sends the WAL of week 14 to standby servers; with <code>synchronous_commit</code> set to wait for a standby, a commit waits for a second machine.</p>
@@ -563,7 +563,7 @@ FROM rs GROUP BY 1 ORDER BY 1;</code></pre><p>739, 679, 760 and 822. Going from 
 
 <section id="next" aria-labelledby="next-h">
   <h2 id="next-h">Next</h2>
-  <p>This is the last week of new material. The <a href="../../project/milestone4.html">Milestone 4</a> demos and walkthroughs are in class today. CS 5200 students have <a href="lab9.html">Lab 9</a>, on a document store of campus events, due Sunday, May 2. The comprehensive final exam is in finals week, May 3 to 7.</p>
+  <p>This is the last week of new material. The <a href="../../project/milestone4.html">Milestone 4</a> demos and walkthroughs are in class today. The last lab is <a href="lab9.html">Lab 9</a>, on a document store of campus events, due Sunday, May 2. The comprehensive final exam is on Tuesday, May 4, 3:00 to 5:00 p.m.</p>
 </section>
 </main>
 

@@ -22,7 +22,7 @@
   <div><dt>Due</dt><dd>Sunday, January 24, 11:59 p.m. CT</dd></div>
   <div><dt>Time</dt><dd>About 90 minutes, half of it in class</dd></div>
   <div><dt>Submit</dt><dd>One zip file, uploaded to Brightspace</dd></div>
-  <div><dt>Worth</dt><dd>One of the labs (labs are 25% of the grade)</dd></div>
+  <div><dt>Worth</dt><dd>10 points, 5% of the course grade</dd></div>
 </dl>
 
 <nav class="toc" aria-labelledby="toc-h">
@@ -41,7 +41,7 @@
 
 <section id="files" aria-labelledby="files-h">
   <h2 id="files-h">Files for this lab</h2>
-  <p>Download both into one folder, for example <code>Documents/cs5200/lab1</code>. You also need the <code>university</code> database from Lab 0. If you are not sure it is still intact, reload it: <code>psql -d university -f university.sql</code>.</p>
+  <p>Download both into one folder, for example <code>Documents/databases/lab1</code>. You also need the <code>university</code> database from Lab 0. If you are not sure it is still intact, reload it: <code>psql -d university -f university.sql</code>.</p>
   <ul>
     <li><a href="lab1_answers.txt" download>lab1_answers.txt</a>: the starter file for your name, your algebra and your written answer.</li>
     <li><a href="lab1.sql" download>lab1.sql</a>: the starter file for your SQL in Part C.</li>
@@ -51,7 +51,7 @@
 
 <section id="a" aria-labelledby="a-h">
   <h2 id="a-h">Part A: warm up in the playground (15 minutes)</h2>
-  <p>Open the <a href="playground.html">week 2 playground</a> and solve exercises 1 to 6. They are not graded, but every Part B question uses one of their patterns. Run examples 3.4 and 3.5 too, and read the tuple counts in their trees: Q8 builds on them.</p>
+  <p>Open the <a href="playground.html">week 2 playground</a> and solve exercises 1 to 6. They are not graded, but most Part B questions use one of their patterns; Q7 and Q9 use those of exercises 7 and 8. Run examples 3.4 and 3.5 too, and read the tuple counts in their trees: Q8 builds on them.</p>
 </section>
 
 <section id="b" aria-labelledby="b-h">
@@ -66,8 +66,8 @@
     <li><p><strong>Q6.</strong> Each student's name with the title of every course they took outside their own department. Natural join will not do this one; use a theta join.</p></li>
     <li><p><strong>Q7.</strong> Every pair of different students in the same department, each pair listed once. You will need ρ, as on slide 10.</p></li>
     <li><p><strong>Q8.</strong> Run <code>π[name](instructor ⋈ student)</code>. (a) In two or three sentences, say how many tuples it returns and why, naming the attributes the join matches on. (b) Write an expression that pairs each instructor's name with the name of every student in the same department.</p></li>
-    <li><p><strong>Q9a (everyone).</strong> The names of students who took every 4-credit course offered by the Comp. Sci. department, using ÷.</p></li>
-    <li><p><strong>Q9b (CS 5200 only).</strong> The same question without ÷, using only σ, π, ×, − and joins. Slide 19 shows the rewrite.</p></li>
+    <li><p><strong>Q9.</strong> The names of students who took every 4-credit course offered by the Comp. Sci. department, using ÷.</p></li>
+    <li><p><strong>Q9b (go further: optional, not graded).</strong> The same question without ÷, using only σ, π, ×, − and joins. Slide 19 shows the rewrite.</p></li>
   </ol>
   <div class="callout">
     <span class="mark" aria-hidden="true">§</span>
@@ -77,7 +77,7 @@
 
 <section id="c" aria-labelledby="c-h">
   <h2 id="c-h">Part C: the same questions in SQL</h2>
-  <p>Write Q1 to Q8(b) in SQL in <code>lab1.sql</code>, and Q9b too if you are in CS 5200. Each query should return the same number of tuples as your algebra. Try them in the playground's SQL scratch pad first, then run the whole file in your own PostgreSQL:</p>
+  <p>Write Q1 to Q8(b) in SQL in <code>lab1.sql</code> (and Q9b, if you tried it). Each query should return the same number of tuples as your algebra. Try them in the playground's SQL scratch pad first, then run the whole file in your own PostgreSQL:</p>
 <pre>psql -d university -e -f lab1.sql &gt; lab1_output.txt 2&gt;&amp;1</pre>
   <p>On Windows, add <code>-U postgres</code> after <code>psql</code>. In Colab, start the line with <code>!</code>.</p>
   <div class="fig-scroll" tabindex="0" role="region" aria-label="The SQL you need, from this week&#x27;s slides">
@@ -121,7 +121,7 @@
       <tr><td>Algebra (Q1–Q7, Q8b)</td><td>Each expression returns exactly the tuples asked for, with its count.</td><td class="num">4</td></tr>
       <tr><td>SQL (Q1–Q7, Q8b)</td><td>Each query runs in your output and returns the same tuples as your algebra.</td><td class="num">3</td></tr>
       <tr><td>Explanation (Q8a)</td><td>The right count, the three shared attributes, and why no tuple survives.</td><td class="num">1</td></tr>
-      <tr><td>Division (Q9)</td><td>CS 4600: Q9a correct, 2 points. CS 5200: Q9a, 1 point; Q9b's algebra and SQL, 1 point.</td><td class="num">2</td></tr>
+      <tr><td>Division (Q9)</td><td>The dividend and the divisor are both right (1 point), and the result is exactly the students asked for (1 point). Q9b earns nothing extra.</td><td class="num">2</td></tr>
     </tbody>
   </table>
   </div>

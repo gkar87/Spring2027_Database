@@ -4,8 +4,8 @@
 -- Write each query under its comment. Then run the whole file with
 --   psql -d university -e -f lab0.sql > lab0_output.txt 2>&1
 -- (-e prints each query above its result; 2>&1 keeps the error messages too).
--- On Windows, add -U postgres after psql. Submit this file, lab0_output.txt
--- and lab0_answers.txt in one zip: lab0_lastname_firstname.zip (see the handout).
+-- On Windows, add -U postgres after psql. This lab is not graded: keep this
+-- file and lab0_output.txt, and compare them with the answers in Brightspace.
 -- Errors in Q6 are expected: psql prints them and carries on.
 
 -- Q1. Which PostgreSQL are you running?

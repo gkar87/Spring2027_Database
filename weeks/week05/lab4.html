@@ -22,7 +22,7 @@
   <div><dt>Due</dt><dd>Sunday, February 14, 11:59 p.m. CT</dd></div>
   <div><dt>Time</dt><dd>About 2 hours, half of it in class</dd></div>
   <div><dt>Submit</dt><dd>One zip file, uploaded to Brightspace</dd></div>
-  <div><dt>Worth</dt><dd>One of the labs (labs are 25% of the grade)</dd></div>
+  <div><dt>Worth</dt><dd>10 points, 5% of the course grade</dd></div>
 </dl>
 
 <nav class="toc" aria-labelledby="toc-h">
@@ -32,7 +32,7 @@
     <li><a href="#a">Part A: warm up in the playground</a></li>
     <li><a href="#b">Part B: ten questions in SQL</a></li>
     <li><a href="#c">Part C: two short answers</a></li>
-    <li><a href="#d">Part D: CS 5200 only</a></li>
+    <li><a href="#d">Part D: go further (optional)</a></li>
     <li><a href="#submit">What to submit and how it is graded</a></li>
     <li><a href="#help">If something goes wrong</a></li>
   </ol>
@@ -42,7 +42,7 @@
 
 <section id="files" aria-labelledby="files-h">
   <h2 id="files-h">Files for this lab</h2>
-  <p>This week's database has an eighth table, <code>prereq</code>, so download the new <code>university.sql</code> even if you have last week's. Put all three files in one folder, for example <code>Documents/cs5200/lab4</code>:</p>
+  <p>This week's database has an eighth table, <code>prereq</code>, so download the new <code>university.sql</code> even if you have last week's. Put all three files in one folder, for example <code>Documents/databases/lab4</code>:</p>
   <ul>
     <li><a href="university.sql" download>university.sql</a>: the eight-table database.</li>
     <li><a href="lab4.sql" download>lab4.sql</a>: the starter file for your SQL.</li>
@@ -102,8 +102,8 @@ GROUP BY d.dept_name;</pre></li>
 </section>
 
 <section id="d" aria-labelledby="d-h">
-  <h2 id="d-h">Part D: CS 5200 only</h2>
-  <p>CS 4600 students may skip this part. Put these at the end of <code>lab4.sql</code>, after W1.</p>
+  <h2 id="d-h">Part D: go further (optional, not graded)</h2>
+  <p>These questions are for anyone who wants more. They earn no points, and no exam asks them. If you try them, put them at the end of <code>lab4.sql</code>, after W1.</p>
   <ol class="qs">
     <li><p><strong>Q11.</strong> Write a trigger function <code>credits_earned</code> and a trigger of the same name on <code>takes</code> that adds a course's credits to the student's <code>tot_cred</code> when an enrollment gets a passing grade it did not have before: the old grade was NULL or F, and the new one is neither. A change from one passing grade to another must not add credits again. Then run:</p>
 <pre>UPDATE takes SET grade = 'B'
@@ -129,7 +129,7 @@ RESET ROLE;</pre></li>
   <h2 id="sub-h">What to submit and how it is graded</h2>
   <p>Upload <strong>one zip file</strong> to the Lab 4 assignment in Brightspace. Name it <code>lab4_lastname_firstname.zip</code>, for example <code>lab4_rivera_jamie.zip</code>, and put these three files in it:</p>
   <ul>
-    <li><code>lab4_answers.txt</code>: your name, the row counts, and your answers to W1 and W2 (and Q11 and Q12, for CS 5200).</li>
+    <li><code>lab4_answers.txt</code>: your name, the row counts, and your answers to W1 and W2.</li>
     <li><code>lab4.sql</code>: your statements.</li>
     <li><code>lab4_output.txt</code>: what psql printed when you ran the whole file.</li>
   </ul>
@@ -140,16 +140,16 @@ RESET ROLE;</pre></li>
     <li><strong>Linux or Colab:</strong> run the line below. In Colab, start it with <code>!</code>, then right-click the zip in the file panel and choose <strong>Download</strong>.</li>
   </ul>
 <pre>zip lab4_lastname_firstname.zip lab4_answers.txt lab4.sql lab4_output.txt</pre>
-  <p>Before you upload, open the zip and check that all three files are inside and that <code>lab4_output.txt</code> shows a result under every question. Two errors are expected: the first INSERT of Q6, and (for CS 5200) the SELECT salary of Q12. Upload a new zip if you need to change anything before the deadline; the latest one is graded.</p>
+  <p>Before you upload, open the zip and check that all three files are inside and that <code>lab4_output.txt</code> shows a result under every question. One error is expected: the first INSERT of Q6. If you tried the optional Q12, its SELECT salary fails too. Upload a new zip if you need to change anything before the deadline; the latest one is graded.</p>
   <div class="fig-scroll" tabindex="0" role="region" aria-label="Lab 4 rubric, 10 points">
   <table class="tbl">
     <caption>Lab 4 rubric, 10 points</caption>
     <thead><tr><th scope="col">Item</th><th scope="col">What earns full credit</th><th scope="col" class="num">Points</th></tr></thead>
     <tbody>
       <tr><td>Questions Q1–Q9</td><td>Each statement runs, changes exactly what was asked, and the final SELECT shows the right rows, with the count in the answers file.</td><td class="num">6</td></tr>
-      <tr><td>Output</td><td><code>lab4_output.txt</code> shows the whole file running from the reload, with only the expected errors: one for CS 4600 (Q6), two for CS 5200 (Q6 and Q12).</td><td class="num">1</td></tr>
+      <tr><td>Output</td><td><code>lab4_output.txt</code> shows the whole file running from the reload, with no error except the one Q6 expects (and Q12&rsquo;s, if you tried it).</td><td class="num">1</td></tr>
       <tr><td>Written (W1, W2)</td><td>W1 gives both sets of counts and explains the row multiplication; W2 explains why CHECK accepts NULL and how NOT NULL would differ.</td><td class="num">1</td></tr>
-      <tr><td>Q10 and Part D</td><td>CS 4600: Q10 correct, 2 points. CS 5200: Q10, 1 point; Q11 and Q12 with their answers, 1 point.</td><td class="num">2</td></tr>
+      <tr><td>Q10</td><td>Both foreign keys changed to cascade (1 point), and Drew Kim's rows gone from both tables after one DELETE (1 point).</td><td class="num">2</td></tr>
     </tbody>
   </table>
   </div>

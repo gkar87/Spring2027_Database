@@ -1,5 +1,5 @@
 -- CS 4600/5200 · Lab 4: changing data, constraints and views
--- Name: ____________________   Course: CS 4600 / CS 5200
+-- Name: ____________________
 --
 -- Put this file in the same folder as university.sql (the week 5 version,
 -- with the prereq table). Then run the whole file with
@@ -52,8 +52,8 @@ DROP TABLE IF EXISTS classroom;
 -- W1. Paste the query from the handout here, so its result is in your output.
 
 
--- Q11. (CS 5200 only) Trigger credits_earned; then the three UPDATEs and the SELECT.
+-- Q11. (Go further, optional) Trigger credits_earned; then the three UPDATEs and the SELECT.
 
 
--- Q12. (CS 5200 only) Role grader; then the statements from the handout, as grader.
+-- Q12. (Go further, optional) Role grader; then the statements from the handout, as grader.
 

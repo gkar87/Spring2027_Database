@@ -19,10 +19,10 @@
 </header>
 
 <dl class="facts">
-  <div><dt>Due</dt><dd>Sunday, January 17, 11:59 p.m. CT</dd></div>
+  <div><dt>Finish by</dt><dd>Sunday, January 17</dd></div>
   <div><dt>Time</dt><dd>About 60 minutes, most of it in class</dd></div>
-  <div><dt>Submit</dt><dd>One zip file, uploaded to Brightspace</dd></div>
-  <div><dt>Worth</dt><dd>One of the labs (labs are 25% of the grade)</dd></div>
+  <div><dt>Submit</dt><dd>Nothing: compare with the answers in Brightspace</dd></div>
+  <div><dt>Worth</dt><dd>Not graded. Everything after this week needs it.</dd></div>
 </dl>
 
 <nav class="toc" aria-labelledby="toc-h">
@@ -34,7 +34,7 @@
     <li><a href="#c">Part C: load and check the database</a></li>
     <li><a href="#d">Part D: your first queries</a></li>
     <li><a href="#e">Part E: two short answers</a></li>
-    <li><a href="#submit">What to submit and how it is graded</a></li>
+    <li><a href="#check">Check your work</a></li>
     <li><a href="#help">If something goes wrong</a></li>
   </ol>
 </nav>
@@ -43,7 +43,7 @@
 
 <section id="files" aria-labelledby="files-h">
   <h2 id="files-h">Files for this lab</h2>
-  <p>Download all four into one folder, for example <code>Documents/cs5200/lab0</code>. Every command below assumes you are in that folder.</p>
+  <p>Download all four into one folder, for example <code>Documents/databases/lab0</code>. Every command below assumes you are in that folder.</p>
   <ul>
     <li><a href="university.sql" download>university.sql</a>: creates the five tables and fills them with sample data. It is the same database the week 1 playground uses.</li>
     <li><a href="lab0_check.sql" download>lab0_check.sql</a>: checks that your copy matches. Every line should say PASS.</li>
@@ -58,7 +58,7 @@
   <ol>
     <li>Run examples 1.1 to 2.2 and read each result.</li>
     <li>Run example 4.1 and read the error. Errors in this course are information, not failure.</li>
-    <li>Solve exercises 1 to 3. You don't submit them, but Part D uses the same ideas.</li>
+    <li>Solve exercises 1 to 3. Part D uses the same ideas.</li>
   </ol>
 </section>
 
@@ -96,7 +96,7 @@ psql -d postgres -c "SELECT version();"</pre>
   <h3>Path 2: Google Colab, no install</h3>
   <ol>
     <li>Open <a href="https://colab.research.google.com/">Google Colab</a> and create a new notebook.</li>
-    <li>Upload the three lab files with the folder icon on the left, then <strong>Upload</strong>.</li>
+    <li>Upload <code>university.sql</code>, <code>lab0_check.sql</code> and <code>lab0.sql</code> with the folder icon on the left, then <strong>Upload</strong>.</li>
     <li>Run this setup cell. It takes about a minute, and you rerun it whenever the session restarts:
 <pre>!apt-get -qq update &gt; /dev/null &amp;&amp; apt-get -qq install -y postgresql &gt; /dev/null
 !service postgresql start
@@ -104,7 +104,7 @@ psql -d postgres -c "SELECT version();"</pre>
 !psql -d postgres -c "SELECT version();"</pre></li>
     <li>In Parts C and D, start each command with <code>!</code>, for example <code>!psql -d university -f lab0_check.sql</code>.</li>
   </ol>
-  <p class="note note--info">After a Colab restart, rerun the setup cell and Part C's two commands. The <code>CREATE ROLE</code> line then reports that the role exists; that is fine.</p>
+  <p class="note note--info">After a Colab restart, rerun the setup cell and Part C's commands. The <code>CREATE ROLE</code> line then reports that the role exists; that is fine.</p>
 </section>
 
 <section id="c" aria-labelledby="c-h">
@@ -148,42 +148,31 @@ psql -d university -f lab0_check.sql</pre>
 
 <section id="e" aria-labelledby="e-h">
   <h2 id="e-h">Part E: two short answers</h2>
-  <p>Write these in <code>lab0_answers.txt</code>, under their headings, three or four sentences each. Fill in your name, student ID, course and section at the top, and the AI use line at the end. Save it as plain text: in TextEdit choose <strong>Format › Make Plain Text</strong> first; Notepad and VS Code save plain text already.</p>
+  <p>Write these in <code>lab0_answers.txt</code>, under their headings, three or four sentences each. Fill in your name, student ID and section at the top, and the AI use line at the end. Save it as plain text: in TextEdit choose <strong>Format › Make Plain Text</strong> first; Notepad and VS Code save plain text already.</p>
   <ol class="qs">
     <li><p><strong>E1.</strong> Which constraint did your Q6 break? If the database had accepted that row, what would go wrong later, and for whom?</p></li>
     <li><p><strong>E2.</strong> The primary key of <code>takes</code> is (id, course_id, semester, year). Using a row from the data, explain why (id, course_id) alone would not be enough.</p></li>
   </ol>
 </section>
 
-<section id="submit" aria-labelledby="sub-h">
-  <h2 id="sub-h">What to submit and how it is graded</h2>
-  <p>Upload <strong>one zip file</strong> to the Lab 0 assignment in Brightspace. Name it <code>lab0_lastname_firstname.zip</code>, for example <code>lab0_rivera_jamie.zip</code>, and put these three files in it:</p>
-  <ul>
-    <li><code>lab0_answers.txt</code>: your name and your answers to E1 and E2.</li>
-    <li><code>lab0.sql</code>: your queries for Q3 to Q6.</li>
-    <li><code>lab0_output.txt</code>: what psql printed when you ran it.</li>
-  </ul>
-  <p>To make the zip, put the three files in one folder and select them, then:</p>
-  <ul>
-    <li><strong>Windows:</strong> right-click and choose <strong>Compress to ZIP file</strong> (on Windows 10, <strong>Send to › Compressed (zipped) folder</strong>), then rename the zip.</li>
-    <li><strong>macOS:</strong> right-click, choose <strong>Compress 3 Items</strong>, and rename <code>Archive.zip</code>.</li>
-    <li><strong>Linux or Colab:</strong> run the line below. In Colab, start it with <code>!</code>, then right-click the zip in the file panel and choose <strong>Download</strong>.</li>
-  </ul>
-<pre>zip lab0_lastname_firstname.zip lab0_answers.txt lab0.sql lab0_output.txt</pre>
-  <p>Before you upload, open the zip and check that all three files are inside and that <code>lab0_output.txt</code> is not empty. Upload a new zip if you need to change anything before the deadline; the latest one is graded.</p>
-  <div class="fig-scroll" tabindex="0" role="region" aria-label="Lab 0 rubric, 10 points">
+<section id="check" aria-labelledby="check-h">
+  <h2 id="check-h">Check your work</h2>
+  <p>This is a setup lab: it is <strong>not graded, and you upload nothing</strong>. Lab 1, due a week later, runs on the database you load here.</p>
+  <p>Finish it by Sunday, January 17. The answers go up in Brightspace on the Monday after, so compare yours with them, and bring anything that differs to class or office hours.</p>
+  <div class="fig-scroll" tabindex="0" role="region" aria-label="Lab 0 checklist">
   <table class="tbl">
-    <caption>Lab 0 rubric, 10 points</caption>
-    <thead><tr><th scope="col">Item</th><th scope="col">What earns full credit</th><th scope="col" class="num">Points</th></tr></thead>
+    <caption>Lab 0 checklist</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col">What right looks like</th></tr></thead>
     <tbody>
-      <tr><td>Setup (Q1, Q2)</td><td>A version line and five PASS rows in your output.</td><td class="num">3</td></tr>
-      <tr><td>Queries (Q3–Q5)</td><td>Each returns the right rows and only the columns asked for.</td><td class="num">3</td></tr>
-      <tr><td>Constraint (Q6)</td><td>A statement that fails, with the constraint named in a comment.</td><td class="num">1</td></tr>
-      <tr><td>Short answers (E1, E2)</td><td>Correct, specific to this database, in your own words.</td><td class="num">3</td></tr>
+      <tr><td>Setup (Q1, Q2)</td><td>A version line and five PASS rows in your output.</td></tr>
+      <tr><td>Queries (Q3–Q5)</td><td>Each returns the right rows and only the columns asked for.</td></tr>
+      <tr><td>Constraint (Q6)</td><td>A statement that fails, with the constraint named in a comment.</td></tr>
+      <tr><td>Short answers (E1, E2)</td><td>Specific to this database, in your own words.</td></tr>
     </tbody>
   </table>
   </div>
-  <p>Late work loses 10% per day for up to three days and is not accepted after that. Generative AI is not needed for this lab; under the course's limited-use policy, use it only where a lab says so, and say how you used it.</p>
+  <p>If <code>lab0_check.sql</code> does not print five PASS rows, don't wait: write to me or come to office hours before Lab 1. The other labs are set up the same way, so also practise one habit here: keep your answers file, your SQL file and the output file together in one folder.</p>
+  <p>Under the course's limited-use AI policy, you may ask an AI tool to explain an error message or a keyword. Write the work yourself: the exams have no AI and no notes.</p>
 </section>
 
 <section id="help" aria-labelledby="help-h">

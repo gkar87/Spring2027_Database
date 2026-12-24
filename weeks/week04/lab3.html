@@ -15,14 +15,14 @@
 <header class="doc-masthead">
   <p class="inst"><span>CS 4600/5200 · Database Theory and Applications</span><span>Week 4</span><span><a href="../../index.html">Course home</a></span></p>
   <h1>Lab 3: Aggregates, subqueries and windows</h1>
-  <p class="tagline">Ten questions in SQL that summarize, compare and rank, and two short answers about what a count or a rank really means. As in Lab 2, most of the marks are for getting exactly the right rows.</p>
+  <p class="tagline">Ten questions in SQL that summarize, compare and rank, and two short answers about what a count or a rank really means. Most of the marks are for getting exactly the right rows.</p>
 </header>
 
 <dl class="facts">
   <div><dt>Due</dt><dd>Sunday, February 7, 11:59 p.m. CT</dd></div>
   <div><dt>Time</dt><dd>About 2 hours, half of it in class</dd></div>
   <div><dt>Submit</dt><dd>One zip file, uploaded to Brightspace</dd></div>
-  <div><dt>Worth</dt><dd>One of the labs (labs are 25% of the grade)</dd></div>
+  <div><dt>Worth</dt><dd>10 points, 5% of the course grade</dd></div>
 </dl>
 
 <nav class="toc" aria-labelledby="toc-h">
@@ -32,7 +32,7 @@
     <li><a href="#a">Part A: warm up in the playground</a></li>
     <li><a href="#b">Part B: ten questions in SQL</a></li>
     <li><a href="#c">Part C: two short answers</a></li>
-    <li><a href="#d">Part D: CS 5200 only</a></li>
+    <li><a href="#d">Part D: go further (optional)</a></li>
     <li><a href="#submit">What to submit and how it is graded</a></li>
     <li><a href="#help">If something goes wrong</a></li>
   </ol>
@@ -44,7 +44,7 @@
   <h2 id="files-h">Files for this lab</h2>
   <p>This lab uses the same seven-table database as Lab 2, so you do not need to reload it unless you changed it. If you are not sure, reload it; the file drops the old tables first, so it is safe to run more than once:</p>
 <pre>psql -d university -f university.sql</pre>
-  <p>On Windows, add <code>-U postgres</code> after <code>psql</code>. In Colab, start the line with <code>!</code>. Download these into one folder, for example <code>Documents/cs5200/lab3</code>:</p>
+  <p>On Windows, add <code>-U postgres</code> after <code>psql</code>. In Colab, start the line with <code>!</code>. Download these into one folder, for example <code>Documents/databases/lab3</code>:</p>
   <ul>
     <li><a href="university.sql" download>university.sql</a>: the seven-table database, the same file as week 3.</li>
     <li><a href="lab3.sql" download>lab3.sql</a>: the starter file for your SQL.</li>
@@ -105,8 +105,8 @@ FROM c ORDER BY rn;</pre></li>
 </section>
 
 <section id="d" aria-labelledby="d-h">
-  <h2 id="d-h">Part D: CS 5200 only</h2>
-  <p>CS 4600 students may skip this part. Put these queries at the end of <code>lab3.sql</code>.</p>
+  <h2 id="d-h">Part D: go further (optional, not graded)</h2>
+  <p>These questions are for anyone who wants more. They earn no points, and no exam asks them. If you try them, put them at the end of <code>lab3.sql</code>.</p>
   <ol class="qs">
     <li><p><strong>Q11.</strong> Every instructor paid less than the average of their own department: name, department, and how far below the average as <code>below</code>, rounded to a whole number, most below first. Compute the department average with a window function in a <code>WITH</code> step, not with a subquery or GROUP BY.</p></li>
     <li><p><strong>Q12.</strong> Q8 again, this time with two nested <code>NOT EXISTS</code> and no <code>EXCEPT</code>. In <code>lab3_answers.txt</code>, read your query aloud as one English sentence that starts "There is no course that Avery Chen taught…".</p></li>
@@ -117,7 +117,7 @@ FROM c ORDER BY rn;</pre></li>
   <h2 id="sub-h">What to submit and how it is graded</h2>
   <p>Upload <strong>one zip file</strong> to the Lab 3 assignment in Brightspace. Name it <code>lab3_lastname_firstname.zip</code>, for example <code>lab3_rivera_jamie.zip</code>, and put these three files in it:</p>
   <ul>
-    <li><code>lab3_answers.txt</code>: your name, the row count for every question, and your answers to W1 and W2 (and Q12, for CS 5200).</li>
+    <li><code>lab3_answers.txt</code>: your name, the row count for every question, and your answers to W1 and W2.</li>
     <li><code>lab3.sql</code>: your queries.</li>
     <li><code>lab3_output.txt</code>: what psql printed when you ran it.</li>
   </ul>
@@ -137,7 +137,7 @@ FROM c ORDER BY rn;</pre></li>
       <tr><td>Queries Q1–Q9</td><td>Each query runs and returns exactly the rows and columns asked for, with the count in the answers file.</td><td class="num">6</td></tr>
       <tr><td>Output</td><td><code>lab3_output.txt</code> shows every query with its result and no errors.</td><td class="num">1</td></tr>
       <tr><td>Written (W1, W2)</td><td>W1 gives both numbers and names the NULL comparison; W2 gives the three counts and defends one choice.</td><td class="num">1</td></tr>
-      <tr><td>Q10 and Part D</td><td>CS 4600: Q10 correct, 2 points. CS 5200: Q10, 1 point; Q11 and Q12, 1 point.</td><td class="num">2</td></tr>
+      <tr><td>Q10</td><td>The top student or students of each department (1 point), with ties kept and no NULL department (1 point).</td><td class="num">2</td></tr>
     </tbody>
   </table>
   </div>

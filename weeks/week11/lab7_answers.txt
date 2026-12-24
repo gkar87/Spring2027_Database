@@ -3,7 +3,6 @@ CS 4600/5200 Lab 7: answers
 
 Name:
 Student ID:
-Course (CS 4600 or CS 5200):
 Section (online or face to face):
 
 Save this file as plain text. Your statements go in lab7.sql. Here, write
@@ -75,8 +74,8 @@ W3. In Q7, which query read the most pages, and why, when all three return
 
 
 
-Part D (CS 5200 only)
----------------------
+Part D: go further (optional, not graded)
+-----------------------------------------
 
 D1. Block nested loop with M pages of memory costs
     ceil(b_r / (M - 2)) × b_s + b_r. Compute it for M = 3, M = 10 and

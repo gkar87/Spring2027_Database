@@ -22,7 +22,7 @@
   <div><dt>Due</dt><dd>Sunday, March 14, 11:59 p.m. CT</dd></div>
   <div><dt>Time</dt><dd>About 6 to 8 hours</dd></div>
   <div><dt>Submit</dt><dd>One zip file per team, uploaded to Brightspace</dd></div>
-  <div><dt>Worth</dt><dd>5 of the project's 25 points</dd></div>
+  <div><dt>Worth</dt><dd>10 points, 5% of the course grade</dd></div>
 </dl>
 
 <nav class="toc" aria-labelledby="toc-h">
@@ -32,7 +32,6 @@
     <li><a href="#nf">Part B: dependencies and normal forms</a></li>
     <li><a href="#ddl">Part C: the CREATE TABLE statements</a></li>
     <li><a href="#data">Part D: sample data and five queries</a></li>
-    <li><a href="#grad">Part E: CS 5200 only</a></li>
     <li><a href="#submit">What to submit and how it is graded</a></li>
     <li><a href="#help">Questions people usually ask</a></li>
   </ol>
@@ -79,11 +78,6 @@
   <p>Create the <code>project</code> database once with <code>createdb project</code> (on Windows, <code>createdb -U postgres project</code>). The week 8 review playground's scratch pad also runs your CREATE TABLE statements, if you want to try them in a browser first.</p>
 </section>
 
-<section id="grad" aria-labelledby="grad-h">
-  <h2 id="grad-h">Part E: CS 5200 only</h2>
-  <p>Turn the NoSQL paragraph from milestone 1 into a first version: add a <code>jsonb</code> column to the table that holds the data whose shape varies, insert at least five rows with documents of at least two different shapes, and add one query that reads a field inside the documents (<code>-&gt;&gt;</code> or <code>@&gt;</code>). In the design notes, say which rules the database can no longer check for that data, and how you will handle that by milestone 4. These count toward the DDL and query points; week 15 covers document stores in depth. Until then, <a href="../weeks/week10/index.html#21">the CS 5200 preview in week 10</a> and PostgreSQL's <a href="https://www.postgresql.org/docs/current/datatype-json.html">JSON types</a> page show the operators and terms you need.</p>
-</section>
-
 <section id="submit" aria-labelledby="sub-h">
   <h2 id="sub-h">What to submit and how it is graded</h2>
   <p>Upload <strong>one zip file</strong> to the Milestone 2 assignment in Brightspace. Name it <code>m2_lastname_firstname.zip</code>; a team uses both last names, like <code>m2_rivera_nguyen.zip</code>, and only one partner uploads it. Put these files in it:</p>
@@ -92,16 +86,16 @@
     <li><code>m2_schema.sql</code>, <code>m2_data.sql</code> and <code>m2_queries.sql</code>.</li>
     <li><code>m2_output.txt</code>: what psql printed when you ran <code>m2_queries.sql</code>.</li>
   </ul>
-  <div class="fig-scroll" tabindex="0" role="region" aria-label="Milestone 2 rubric, 5 points">
+  <div class="fig-scroll" tabindex="0" role="region" aria-label="Milestone 2 rubric, 10 points">
   <table class="tbl">
-    <caption>Milestone 2 rubric, 5 points</caption>
+    <caption>Milestone 2 rubric, 10 points</caption>
     <thead><tr><th scope="col">Item</th><th scope="col">What earns full credit</th><th scope="col" class="num">Points</th></tr></thead>
     <tbody>
-      <tr><td>Mapping</td><td>Every entity set, relationship and multivalued attribute has a home, with keys and foreign keys right; changes since milestone 1 explained.</td><td class="num">1</td></tr>
-      <tr><td>Normal forms</td><td>Each table's dependencies listed and its normal form argued, with closures or a decomposition where needed, and the dependency check run.</td><td class="num">1.5</td></tr>
-      <tr><td>DDL</td><td>Runs cleanly from scratch, twice in a row; keys, foreign keys with reasoned ON DELETE actions, NOT NULL, UNIQUE and three CHECKs.</td><td class="num">1</td></tr>
-      <tr><td>Data and queries</td><td>Enough data; five of your questions answered correctly, using the four required features; the refused INSERT shows its error.</td><td class="num">1</td></tr>
-      <tr><td>Notes</td><td>Clear, short design notes and the AI line.</td><td class="num">0.5</td></tr>
+      <tr><td>Mapping</td><td>Every entity set, relationship and multivalued attribute has a home, with keys and foreign keys right; changes since milestone 1 explained.</td><td class="num">2</td></tr>
+      <tr><td>Normal forms</td><td>Each table's dependencies listed and its normal form argued, with closures or a decomposition where needed, and the dependency check run.</td><td class="num">3</td></tr>
+      <tr><td>DDL</td><td>Runs cleanly from scratch, twice in a row; keys, foreign keys with reasoned ON DELETE actions, NOT NULL, UNIQUE and three CHECKs.</td><td class="num">2</td></tr>
+      <tr><td>Data and queries</td><td>Enough data; five of your questions answered correctly, using the four required features; the refused INSERT shows its error.</td><td class="num">2</td></tr>
+      <tr><td>Notes</td><td>Clear, short design notes and the AI line.</td><td class="num">1</td></tr>
     </tbody>
   </table>
   </div>

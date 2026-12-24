@@ -1,13 +1,13 @@
 -- CS 4600/5200 · Lab 2: queries, joins and NULLs
--- Name: ____________________   Course: CS 4600 / CS 5200
+-- Name: ____________________
 --
 -- Reload this week's database first (it has seven tables):
 --   psql -d university -f university.sql
 -- Write each query under its comment. Then run the whole file with
 --   psql -d university -e -f lab2.sql > lab2_output.txt 2>&1
 -- On Windows, add -U postgres after psql. End every query with a semicolon.
--- Submit this file, lab2_output.txt and lab2_answers.txt in one zip:
--- lab2_lastname_firstname.zip (see the handout).
+-- This is a practice lab, not graded: compare your output with the answers in
+-- Brightspace.
 
 -- Q1. course_id, title and credits of every 4-credit course, by title.
 
@@ -39,8 +39,8 @@
 -- Q10. Students who took a section taught by their own advisor, each once.
 
 
--- Q11. (CS 5200 only) Pairs of students in the same section, each pair once.
+-- Q11. (Go further, optional) Pairs of students in the same section, each pair once.
 
 
--- Q12. (CS 5200 only) Q7 again, with EXCEPT and no outer join.
+-- Q12. (Go further, optional) Q7 again, with EXCEPT and no outer join.
 

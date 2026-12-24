@@ -1,8 +1,8 @@
 """CS 4600/5200 · Lab 6: a registration helper in Python.
 
-Name: ____________________   Course: CS 4600 / CS 5200
+Name: ____________________
 
-Write the body of each function marked P1 to P7 (and P8 for CS 5200). Every
+Write the body of each function marked P1 to P7 (P8 is optional). Every
 value that comes from outside the SQL text goes in as a parameter: a %s in the
 query and a tuple of values after it. Never build SQL with +, f-strings,
 format() or %.
@@ -22,7 +22,7 @@ import psycopg
 
 CONNINFO = os.environ.get("LAB6_DB", "dbname=university")
 
-# Grade points for Part D (CS 5200).
+# Grade points for Part D (go further, optional).
 POINTS = {"A": 4.0, "A-": 3.7, "B+": 3.3, "B": 3.0, "B-": 2.7, "C+": 2.3,
           "C": 2.0, "C-": 1.7, "D": 1.0, "F": 0.0}
 
@@ -99,7 +99,7 @@ def dept_counts(conn):
     raise NotImplementedError
 
 
-# ---------------------------------------------------------------- P8 (CS 5200)
+# ----------------------------------------------------------- P8 (optional)
 def gpa_report(conn, batch):
     """Each student's GPA over graded courses, weighted by credits, computed
     in Python from rows read through a server-side cursor,
@@ -171,7 +171,7 @@ def main():
         "SELECT name, salary FROM instructor WHERE dept_name = 'Comp. Sci.' ORDER BY name").fetchall())
     show("P6 every student, 5 per page", lambda: all_pages(conn, 5))
     show("P7 dept_counts()", lambda: dept_counts(conn))
-    show("P8 gpa_report(conn, 4), CS 5200", lambda: report_lines(gpa_report(conn, 4)))
+    show("P8 gpa_report(conn, 4), optional", lambda: report_lines(gpa_report(conn, 4)))
     conn.rollback()
     conn.close()
 

@@ -500,7 +500,7 @@ q = sql.SQL(<span class="s">"SELECT count(*) FROM {}"</span>).format(
       </div>
       <div class="panel">
         <h3>Very many rows out: a server-side cursor</h3>
-        <p><code>conn.cursor(name="big")</code> keeps the result on the server and fetches it in batches, so a million rows never sit in your program's memory at once. Lab 6, P8 (CS 5200).</p>
+        <p><code>conn.cursor(name="big")</code> keeps the result on the server and fetches it in batches, so a million rows never sit in your program's memory at once. Lab 6, P8 (optional).</p>
       </div>
     </div>
     <p>And the simplest saving of all: select only the columns and rows you need. <code>SELECT&nbsp;*</code> then filtering in Python moves every row across the network for nothing.</p>
@@ -636,16 +636,16 @@ q = sql.SQL(<span class="s">"SELECT count(*) FROM {}"</span>).format(
         <h3>Do</h3>
         <ul>
           <li>The <a href="playground.html">week 9 playground</a>: the injection explorer and 8 exercises.</li>
-          <li><a href="lab6.html">Lab 6</a>: a registration helper in Python.</li>
-          <li>Quiz 9 in Brightspace.</li>
-          <li>CS 5200: choose a paper from the <a href="../../project/papers.html">reading list</a>.</li>
+          <li><a href="lab6.html">Lab 6</a>: a practice lab, a registration helper in Python. Not graded, but milestone 3 is built the same way.</li>
+          <li>Quiz 3 in Brightspace, today to Thursday.</li>
         </ul>
       </div>
       <div>
         <h3>Due</h3>
         <ul>
-          <li><span class="due">Sunday, March 21, 11:59 p.m. CT</span>: Lab 6, one zip file in Brightspace.</li>
-          <li>Sunday, April 4: <a href="../../project/index.html">project milestone 3</a>.</li>
+          <li><span class="due">Thursday, March 18, 11:59 p.m. CT</span>: Quiz 3.</li>
+          <li>Finish Lab 6 by Sunday, March 21; its answers go up in Brightspace on Monday. Nothing to hand in.</li>
+          <li>Sunday, April 4: <a href="../../project/milestone3.html">project milestone 3</a>.</li>
         </ul>
       </div>
     </div>

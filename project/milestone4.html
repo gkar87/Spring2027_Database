@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Milestone 4 — Tuning, Demo and Walkthrough · CS 4600/5200</title>
-<meta name="description" content="CS 4600/5200 project milestone 4: make your project's slow queries fast with indexes and prove it from EXPLAIN ANALYZE, explain one plan step by step, test your transaction with two sessions at once and restore a backup; then demo the application and walk through its code in class. Eight points; report due Sunday, April 25, demo Tuesday, April 27.">
+<meta name="description" content="CS 4600/5200 project milestone 4: make your project's slow queries fast with indexes and prove it from EXPLAIN ANALYZE, explain one plan step by step, test your transaction with two sessions at once and restore a backup; then demo the application and walk through its code in class. Ten points; report due Sunday, April 25, demo Tuesday, April 27.">
 <link rel="stylesheet" href="../assets/course.css">
 <link rel="stylesheet" href="../assets/db.css">
 </head>
@@ -19,11 +19,10 @@
 </header>
 
 <dl class="facts">
-  <div><dt>CS 5200 paper critique due</dt><dd>Sunday, April 18, 11:59 p.m. CT</dd></div>
   <div><dt>Report due</dt><dd>Sunday, April 25, 11:59 p.m. CT</dd></div>
   <div><dt>Demo</dt><dd>Tuesday, April 27, in class</dd></div>
   <div><dt>Submit</dt><dd>One zip file per team, uploaded to Brightspace</dd></div>
-  <div><dt>Worth</dt><dd>8 of the project's 25 points</dd></div>
+  <div><dt>Worth</dt><dd>10 points, 5% of the course grade</dd></div>
 </dl>
 
 <nav class="toc" aria-labelledby="toc-h">
@@ -32,7 +31,6 @@
     <li><a href="#idx">Part A: indexes, with proof</a></li>
     <li><a href="#plan">Part B: one plan, step by step</a></li>
     <li><a href="#tx">Part C: two users at once, and a backup</a></li>
-    <li><a href="#grad">Part D: CS 5200 only</a></li>
     <li><a href="#demo">The demo and walkthrough</a></li>
     <li><a href="#submit">What to submit and how it is graded</a></li>
     <li><a href="#help">Questions people usually ask</a></li>
@@ -78,14 +76,6 @@ SELECT …;</pre>
   </ul>
 </section>
 
-<section id="grad" aria-labelledby="grad-h">
-  <h2 id="grad-h">Part D: CS 5200 only</h2>
-  <ul>
-    <li><strong>The NoSQL feature, finished and argued.</strong> Your <code>jsonb</code> part from milestones 2 and 3, with an index that serves its search: a GIN index or an index on an expression, measured before and after like Part A. In the report, about a page: why this part of your data suits a document, what you embedded and what you referenced, and what it costs, in the terms of <a href="../weeks/week10/index.html#21">the CS 5200 preview in week 10</a> (fixed shape, joins, keys, updates). Say what you would change if this part had to be sharded over several machines, and what the shard key would be.</li>
-    <li><strong>The paper critique</strong>, <code>m4_critique.pdf</code>, as <a href="papers.html">the paper critique page</a> sets out. It is 2 of this milestone's 8 points, but it is due a week earlier, on Sunday, April 18, in its own Brightspace assignment.</li>
-  </ul>
-</section>
-
 <section id="demo" aria-labelledby="demo-h">
   <h2 id="demo-h">The demo and walkthrough</h2>
   <p>On Tuesday, April 27, after the lecture, each team has 10 minutes. The order is posted in Brightspace.</p>
@@ -102,28 +92,26 @@ SELECT …;</pre>
   <h2 id="sub-h">What to submit and how it is graded</h2>
   <p>Upload <strong>one zip file</strong> to the Milestone 4 assignment in Brightspace by Sunday, April 25. Name it <code>m4_lastname_firstname.zip</code>; a team uses both last names, like <code>m4_rivera_nguyen.zip</code>, and only one partner uploads it. Put these files in it:</p>
   <ul>
-    <li><code>m4_report.pdf</code>: your names; Part A's table and paragraph; Part B's explanation; Part C's choice, its cost and the backup commands; for CS 5200, Part D's argument; and one line on how you used AI tools, if at all. About four pages, five for CS 5200, not counting plans.</li>
+    <li><code>m4_report.pdf</code>: your names; Part A's table and paragraph; Part B's explanation; Part C's choice, its cost and the backup commands; and one line on how you used AI tools, if at all. About four pages, not counting plans.</li>
     <li><code>m4_tuning.sql</code>: the ANALYZE, the three queries with their EXPLAINs, the indexes you kept, and the one you dropped.</li>
     <li><code>m4_plans.txt</code>: what psql printed when you ran <code>m4_tuning.sql</code> twice: once before the indexes and once after.</li>
     <li><code>m4_two_sessions.txt</code>: both windows of Part C's test, before and after the fix.</li>
     <li>The program as it stands now, with its schema and loader, as in milestone 3.</li>
   </ul>
-  <div class="fig-scroll" tabindex="0" role="region" aria-label="Milestone 4 rubric, 8 points">
+  <div class="fig-scroll" tabindex="0" role="region" aria-label="Milestone 4 rubric, 10 points">
   <table class="tbl">
-    <caption>Milestone 4 rubric, 8 points</caption>
-    <thead><tr><th scope="col">Item</th><th scope="col">What earns full credit</th><th scope="col" class="num">CS 4600</th><th scope="col" class="num">CS 5200</th></tr></thead>
+    <caption>Milestone 4 rubric, 10 points</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col">What earns full credit</th><th scope="col" class="num">Points</th></tr></thead>
     <tbody>
-      <tr><td>Indexes</td><td>Three real queries measured before and after, indexes that help, one dropped with its reason, and what the indexes cost.</td><td class="num">1.5</td><td class="num">1</td></tr>
-      <tr><td>Plan explained</td><td>Every step right and in your own words, estimates checked against actual rows, and week 12's checklist followed where they differ.</td><td class="num">1</td><td class="num">0.75</td></tr>
-      <tr><td>Transactions and backup</td><td>The two-session test shows the problem and the fix, the choice is argued, the program retries, and the restored copy matches.</td><td class="num">1</td><td class="num">0.75</td></tr>
-      <tr><td>NoSQL feature</td><td>Indexed and measured, and argued in the terms of the week 10 preview, with a shard key.</td><td class="num">—</td><td class="num">0.5</td></tr>
-      <tr><td>Demo</td><td>Runs on your data in the time, and shows the search, a change, a refusal and the transaction.</td><td class="num">1.5</td><td class="num">1</td></tr>
-      <tr><td>Walkthrough</td><td>Each partner explains their part and answers "why this and not that?" about the code, the SQL and the report.</td><td class="num">3</td><td class="num">2</td></tr>
-      <tr><td>Paper critique</td><td>As graded on <a href="papers.html">the paper critique page</a>.</td><td class="num">—</td><td class="num">2</td></tr>
+      <tr><td>Indexes</td><td>Three real queries measured before and after, indexes that help, one dropped with its reason, and what the indexes cost.</td><td class="num">2</td></tr>
+      <tr><td>Plan explained</td><td>Every step right and in your own words, estimates checked against actual rows, and week 12's checklist followed where they differ.</td><td class="num">1</td></tr>
+      <tr><td>Transactions and backup</td><td>The two-session test shows the problem and the fix, the choice is argued, the program retries, and the restored copy matches.</td><td class="num">1.5</td></tr>
+      <tr><td>Demo</td><td>Runs on your data in the time, and shows the search, a change, a refusal and the transaction.</td><td class="num">1.5</td></tr>
+      <tr><td>Walkthrough</td><td>Each partner explains their part and answers "why this and not that?" about the code, the SQL and the report.</td><td class="num">4</td></tr>
     </tbody>
   </table>
   </div>
-  <p>The report loses 10% per day for up to three days and is not accepted after that. A team with a CS 5200 student is graded on the CS 5200 column.</p>
+  <p>The report loses 10% per day for up to three days and is not accepted after that.</p>
 </section>
 
 <section id="help" aria-labelledby="help-h">

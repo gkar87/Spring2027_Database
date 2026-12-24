@@ -55,7 +55,7 @@
         <h3>So far</h3>
         <ul>
           <li>One query at a time: how it is stored, planned and run.</li>
-          <li>Lab 6 and milestone 3 wrapped two changes in <code>with conn.transaction():</code>.</li>
+          <li>Lab 6 and milestone 3 put two changes in one transaction.</li>
           <li>We assumed nobody else was using the database.</li>
         </ul>
       </div>
@@ -123,7 +123,7 @@
     </table>
     </div>
     <ul>
-      <li>Consistency is the odd one: the database checks your constraints, but only you know that the budgets in Hale must add to 200,000.</li>
+      <li>Consistency is the odd one: the database checks your constraints, but only you know that the budgets in Hale must add to at least 200,000.</li>
     </ul>
   </div>
   
@@ -525,7 +525,7 @@ SAVEPOINT after_physics;
     <figure class="fig" style="max-width:1000px">
 <svg style="--dg-k:1" viewBox="0 0 1000 224" role="img" aria-labelledby="tpt tpd">
 <title id="tpt">Locks held over time under two-phase locking and strict two-phase locking</title>
-<desc id="tpd">Two step charts of the number of locks a transaction holds over time. Left, two-phase locking: the count climbs as the transaction acquires locks, the growing phase, reaches a peak, the lock point, and then falls as it releases them, the shrinking phase; once it has released a lock it never acquires another. Right, strict two-phase locking, which PostgreSQL uses for writes: the count climbs the same way, but the transaction keeps every lock until it commits or rolls back, and then releases them all at once, so no other transaction can read or overwrite its uncommitted changes.</desc>
+<desc id="tpd">Two step charts of the number of locks a transaction holds over time. Left, two-phase locking: the count climbs as the transaction acquires locks, the growing phase, reaches a peak, the lock point, and then falls as it releases them, the shrinking phase; once it has released a lock it never acquires another. Right, strict two-phase locking, which PostgreSQL uses for writes: the count climbs the same way, but the transaction keeps its exclusive locks until it commits or rolls back, and then releases them all at once, so no other transaction can read or overwrite its uncommitted changes.</desc>
 <g class="v-in" style="--d:0.10s"><text class="dg-sm-b" x="270" y="20" text-anchor="middle">Two-phase locking</text></g>
 <path class="dg-line" d="M70 40 V180 H470"/>
 <g class="v-in" style="--d:0.10s"><text class="dg-xs" x="470" y="196" text-anchor="end">time</text><text class="dg-xs" x="62" y="50" text-anchor="end">locks</text></g>
@@ -676,14 +676,15 @@ SAVEPOINT after_physics;
         <h3>Do</h3>
         <ul>
           <li>The <a href="playground.html">week 13 playground</a>: the two-session replay and 8 exercises.</li>
-          <li>Quiz 13 in Brightspace.</li>
-          <li><a href="lab8.html">Lab 8</a>: two sessions in psql.</li>
+          <li>Quiz 6 in Brightspace, today to Thursday: the last one.</li>
+          <li><a href="lab8.html">Lab 8</a>: a practice lab, two sessions in psql. Not graded, but milestone 4 Part C asks for the same thing on your own database.</li>
         </ul>
       </div>
       <div>
         <h3>Due</h3>
         <ul>
-          <li><span class="due">Sunday, April 18, 11:59 p.m. CT</span>: <a href="lab8.html">Lab 8</a>; CS 5200, <a href="../../project/papers.html">the paper critique</a>.</li>
+          <li><span class="due">Thursday, April 15, 11:59 p.m. CT</span>: Quiz 6.</li>
+          <li>Finish Lab 8 by Sunday, April 18; its answers go up in Brightspace on Monday. Nothing to hand in.</li>
           <li><span class="due">Sunday, April 25, 11:59 p.m. CT</span>: <a href="../../project/milestone4.html">project milestone 4</a>.</li>
         </ul>
       </div>

@@ -1,5 +1,5 @@
 -- CS 4600/5200 · Lab 7: predict the cost, then measure it
--- Name: ____________________   Course: CS 4600 / CS 5200
+-- Name: ____________________
 --
 -- Put this file in the same folder as university.sql and big_tables.sql. Then
 -- run the whole file with
@@ -67,7 +67,7 @@ DROP TABLE IF EXISTS big_takes, big_student;
 --      The query, then its plan (EXPLAIN (COSTS OFF) is enough here).
 
 
--- Part D (CS 5200 only).
+-- Part D. Go further (optional, not graded).
 -- D2. The join of the Music students with their enrollments, with the hash
 --     join, merge join, index scans, bitmap scans and memoize all turned off.
 --     EXPLAIN, then RESET ALL.

@@ -34,7 +34,7 @@
     <li><a href="#p3">Part 3: changing data and constraints (10 points)</a></li>
     <li><a href="#p4">Part 4: E-R design (20 points)</a></li>
     <li><a href="#p5">Part 5: dependencies and normal forms (20 points)</a></li>
-    <li><a href="#grad">CS 5200: the extra question</a></li>
+    <li><a href="#further">Go further: not on the midterm</a></li>
   </ol>
 </nav>
 
@@ -53,7 +53,7 @@
 
 <section id="p1" aria-labelledby="p1-h">
   <h2 id="p1-h">Part 1: relational algebra (15 points)</h2>
-  <p>Write each query in relational algebra, using σ, π, ×, ⋈, ∪, − and ρ as on the week 2 slides.</p>
+  <p>Write each query in relational algebra, using σ, π, ×, ⋈, ∪, ∩, −, ÷ and ρ as on the week 2 slides.</p>
   <ol class="qs">
     <li><p><strong>1a (3 points).</strong> The names of instructors in the Physics department.</p>
       <details><summary>Answer</summary><p>π<sub>name</sub>(σ<sub>dept_name = 'Physics'</sub>(instructor)). On today's data: Sam Okafor and Kofi Mensah.</p></details></li>
@@ -61,7 +61,7 @@
       <details><summary>Answer</summary><p>π<sub>name</sub>(student ⋈ σ<sub>course_id = 'CS-347'</sub>(takes)). Select before joining: it gives the same result with a smaller join. Four students.</p></details></li>
     <li><p><strong>1c (4 points).</strong> The ids of students who have never taken a course.</p>
       <details><summary>Answer</summary><p>π<sub>id</sub>(student) − π<sub>id</sub>(takes). Both sides must have the same attributes before the difference, which is why both are projected to id first. One student: 61234, Emery Walsh.</p></details></li>
-    <li><p><strong>1d (4 points).</strong> The highest salary of any instructor, without aggregation: use a product and a difference, as on the week 2 slides.</p>
+    <li><p><strong>1d (4 points).</strong> The highest salary of any instructor, without aggregation: use a product and a difference, as in example 6.3 of the week 2 playground.</p>
       <details><summary>Answer</summary><p>π<sub>salary</sub>(instructor) − π<sub>i.salary</sub>(σ<sub>i.salary &lt; j.salary</sub>(ρ<sub>i</sub>(instructor) × ρ<sub>j</sub>(instructor))). The right side holds every salary that some other salary beats; what is left is the maximum, 98000. Noor Haddad's NULL salary is never beaten, because a comparison with NULL is never true, so on this data the result also holds NULL. Adding σ<sub>salary is not null</sub> on the left removes it.</p></details></li>
   </ol>
 </section>
@@ -158,15 +158,15 @@ ROLLBACK;</pre>
       <details><summary>Answer</summary><p>Neither. A → B breaks BCNF, because A is not a superkey. It also breaks 3NF, because B is not part of any candidate key.</p></details></li>
     <li><p><strong>5d (8 points).</strong> Decompose R into BCNF, showing each split. Is every dependency preserved?</p>
       <details><summary>Answer</summary><p>Split on B → C: (B, C) and (A, B, D, E). In (A, B, D, E), A → B still breaks BCNF: split into (A, B) and (A, D, E). Result: (B, C), (A, B), (A, D, E), with keys B, A and (A, D).</p>
-      <p>C D → E is lost: C and D are never in the same table, so it can only be checked with a join. A 3NF synthesis would keep it: (A, B), (B, C), (C, D, E), plus (A, D) for the key. Splitting first on A → B also earns full credit if each step is right.</p></details></li>
+      <p>C D → E is lost: C and D are never in the same table, so it can only be checked with a join. A 3NF synthesis would keep it: (A, B), (B, C), (C, D, E), plus (A, D) for the key. Splitting first on A → B also earns full credit if each step is right. So does splitting first on C D → E, which gives (C, D, E), (B, C), (A, B), (A, D) and keeps every dependency.</p></details></li>
   </ol>
 </section>
 
-<section id="grad" aria-labelledby="grad-h">
-  <h2 id="grad-h">CS 5200: the extra question</h2>
-  <p>On the midterm, CS 5200 students answer one more question, worth 10 points; CS 4600 students do not see it. Their score is out of 110 and scaled to 100.</p>
+<section id="further" aria-labelledby="further-h">
+  <h2 id="further-h">Go further: not on the midterm</h2>
+  <p>A proof for anyone who wants one. The midterm has no question like it: everyone answers the same five parts, for 100 points.</p>
   <ol class="qs">
-    <li><p><strong>X1 (10 points).</strong> Using only Armstrong's three axioms, prove the union rule: if α → β and α → γ, then α → βγ. Name the axiom used at each step.</p>
+    <li><p><strong>A proof.</strong> Using only Armstrong's three axioms, prove the union rule: if α → β and α → γ, then α → βγ. Name the axiom used at each step.</p>
       <details><summary>Answer</summary><ol>
         <li>α → γ, augmented with α, gives α → αγ (augmentation; αα = α).</li>
         <li>α → β, augmented with γ, gives αγ → βγ (augmentation).</li>

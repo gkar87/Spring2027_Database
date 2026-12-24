@@ -48,10 +48,10 @@
       <h2 id="glance-h">Course at a glance</h2>
 
       <dl class="facts">
-        <div><dt>Course</dt><dd>CS 4600 (undergraduate) and CS 5200 (graduate), taught together</dd></div>
+        <div><dt>Course</dt><dd>CS 4600 (undergraduate) and CS 5200 (graduate), taught together: the same work, exams and grading for every student</dd></div>
         <div><dt>Credit hours</dt><dd>3</dd></div>
         <div><dt>College</dt><dd>Health, Science, and Technology · Computer Science and Cybersecurity</dd></div>
-        <div><dt>Term</dt><dd>Spring 2027, Tue Jan 12 to Tue Apr 27; final exam May 3–7</dd></div>
+        <div><dt>Term</dt><dd>Spring 2027, Tue Jan 12 to Tue Apr 27; final exam Tue May 4</dd></div>
         <div><dt>Class</dt><dd>Tuesdays 3:00–5:40 p.m. CT, face to face at the Missouri Innovation Campus (MIC), room to be announced</dd></div>
         <div><dt>Online section</dt><dd>The same lecture, recorded each Tuesday and posted in Brightspace</dd></div>
         <div><dt>Office hours</dt><dd>Tue and Wed 12:00–3:00 p.m., MIC D159</dd></div>
@@ -68,7 +68,7 @@
       </ul>
 
       <h3>Response times</h3>
-      <p>I answer email within one business day. Labs, quizzes and project milestones are graded, with comments, within seven days of the deadline; exams within ten days.</p>
+      <p>I answer email within one business day. Brightspace marks each quiz when you submit it. Labs and project milestones are graded, with comments, within seven days of the deadline; exams within ten days.</p>
     </section>
 
     <section id="description" aria-labelledby="desc-h">
@@ -82,16 +82,15 @@
       <ol>
         <li>Use a relational model to design databases (weeks 1–2 and 6, project milestones 1–2).</li>
         <li>Employ normalization rules as needed to obtain data in normal form (week 7, Lab 5, milestone 2).</li>
-        <li>Include security and integrity rules in a database (weeks 5, 9 and 13, Labs 4, 6 and 8, milestone 3).</li>
-        <li>Write and test a database using SQL (weeks 3–5, Labs 1–4, milestones 2–4).</li>
-        <li>Proceed with further study in the database area (weeks 10–15, Labs 7–8, milestone 4).</li>
+        <li>Include security and integrity rules in a database (weeks 5, 9 and 13, Lab 4, practice Labs 6 and 8, milestone 3).</li>
+        <li>Write and test a database using SQL (weeks 3–5, Labs 1, 3 and 4, milestones 2–4).</li>
+        <li>Proceed with further study in the database area (weeks 10–15, Lab 7, milestone 4).</li>
       </ol>
-      <p>Graduate students (CS 5200) will also be able to:</p>
+      <p>The master syllabus lists two more outcomes for graduate students (CS 5200). In this course every student does the work behind them:</p>
       <ol start="6">
-        <li>Understand the differences between NoSQL and SQL databases (week 15, the final exam's NoSQL part).</li>
-        <li>Use a NoSQL database tool for application development (<a href="weeks/week15/lab9.html">Lab 9</a>, and the NoSQL feature of the <a href="project/index.html">term project</a>). The tool is PostgreSQL&rsquo;s <code>jsonb</code> document store: it stores, indexes and queries schemaless JSON documents the way a document database does, so the course teaches the NoSQL model without asking anyone to install a second database.</li>
+        <li>Understand the differences between NoSQL and SQL databases (week 15, the final exam&rsquo;s NoSQL part).</li>
+        <li>Use a NoSQL database tool for application development (<a href="weeks/week15/lab9.html">Lab 9</a>). The tool is PostgreSQL&rsquo;s <code>jsonb</code> document store: it stores, indexes and queries schemaless JSON documents the way a document database does, so the course teaches the NoSQL model without asking anyone to install a second database.</li>
       </ol>
-      <p>Every handout marks graduate-only work with <span class="tag-grad">Graduate (CS 5200)</span>.</p>
 
       <h3>Program outcomes this course supports</h3>
       <ul>
@@ -106,38 +105,42 @@
     <section id="grading" aria-labelledby="grading-h">
       <h2 id="grading-h">Assessment and grading</h2>
       <p>The lecture is the basic mechanism of the course, with live demonstrations on the course database. Assessment is criterion-referenced: each piece of work has a rubric, and your grade depends on meeting it, not on how others do.</p>
+      <p><strong>One standard for everyone.</strong> CS 4600 and CS 5200 students do the same 16 assignments and the same two exams, marked with the same rubrics and weights. Handouts have a few &ldquo;Go further&rdquo; questions; they are optional and never graded.</p>
 
       <div class="fig-scroll" tabindex="0" role="region" aria-label="Graded components">
       <table class="tbl">
-        <caption>Graded components. Weights total 100%. There is no participation grade.</caption>
+        <caption>Graded components, the same for CS 4600 and CS 5200. Weights total 100%. Nothing is dropped, and there is no participation grade.</caption>
         <thead>
-          <tr><th scope="col">Component</th><th scope="col">In the master syllabus</th><th scope="col" class="num">Weight</th></tr>
+          <tr><th scope="col">Component</th><th scope="col">In the master syllabus</th><th scope="col" class="num">Points each</th><th scope="col" class="num">Weight</th></tr>
         </thead>
         <tbody>
-          <tr><td>Weekly quizzes in Brightspace, 10 questions each, lowest two dropped</td><td>Regular examinations</td><td class="num">10%</td></tr>
-          <tr><td>Labs 0–8, plus <a href="weeks/week15/lab9.html">Lab 9</a> for CS 5200: SQL and Python, each with written answers</td><td>Programming and written assignments</td><td class="num">25%</td></tr>
-          <tr><td><a href="project/index.html">Term project</a>, four milestones (5 + 5 + 7 + 8 points), with a design report, a demo and a walkthrough; CS 5200 adds a paper critique</td><td>Semester project and written assignments</td><td class="num">25%</td></tr>
-          <tr><td>Midterm, Tuesday, March 2</td><td>Regular examinations</td><td class="num">20%</td></tr>
-          <tr><td>Final exam, finals week, comprehensive</td><td>Comprehensive final exam</td><td class="num">20%</td></tr>
+          <tr><td>Six quizzes in Brightspace, 10 questions each: weeks 1, 3, 9, 10, 12 and 13</td><td>Regular examinations</td><td class="num">10</td><td class="num">10%</td></tr>
+          <tr><td>Six graded labs, 5% each: Labs 1, 3, 4, 5, 7 and 9, each with SQL and written answers</td><td>Programming and written assignments</td><td class="num">10</td><td class="num">30%</td></tr>
+          <tr><td><a href="project/index.html">Term project</a>, four milestones, 5% each, with a design report, a demo and a walkthrough</td><td>Semester project and written assignments</td><td class="num">10</td><td class="num">20%</td></tr>
+          <tr><td>Midterm, Tuesday, March 2</td><td>Regular examinations</td><td class="num">100</td><td class="num">20%</td></tr>
+          <tr><td>Final exam, Tuesday, May 4, comprehensive</td><td>Comprehensive final exam</td><td class="num">100</td><td class="num">20%</td></tr>
         </tbody>
       </table>
       </div>
+
+      <h3>Not graded</h3>
+      <p><a href="weeks/week01/lab0.html">Lab 0</a> sets up PostgreSQL. <a href="weeks/week03/lab2.html">Lab 2</a>, <a href="weeks/week09/lab6.html">Lab 6</a> and <a href="weeks/week13/lab8.html">Lab 8</a> are practice labs: they get you ready for Lab 3 and for milestones 3 and 4, and the exams assume you have done them. You hand in nothing; the answers go up in Brightspace after the weekend. The playgrounds are not graded either.</p>
 
       <h3>Grade scale</h3>
       <p>A 90–100 · B 80–89 · C 70–79 · D 60–69 · F below 60, the scale in the department's master syllabus.</p>
 
       <h3>Late work</h3>
-      <p>Labs and project milestones lose <strong>10% per day for up to three days</strong>, and are not accepted after that. Quizzes and exams have fixed windows and cannot be late; the online section takes each quiz within 48 hours of the recording. The milestone 4 demo and walkthrough can't be late either: if you can't come on April 27, tell me beforehand. If something makes a deadline impossible, write to me before it passes.</p>
+      <p>Labs and project milestones lose <strong>10% per day for up to three days</strong>, and are not accepted after that. Quizzes and exams have fixed windows and cannot be late. Every quiz, for both sections, is open from 5:00 p.m. on the Tuesday to Thursday 11:59 p.m. CT, with one 15-minute attempt. The milestone 4 demo and walkthrough can't be late either: if you can't come on April 27, tell me beforehand. If something makes a deadline impossible, write to me before it passes.</p>
     </section>
 
     <section id="exams" aria-labelledby="exams-h">
       <h2 id="exams-h">Examinations</h2>
       <ul>
         <li><strong>Midterm:</strong> Tuesday, March 2, in class, 90 minutes, 100 points, weeks 1–7. The <a href="weeks/week08/index.html">week 8 slides</a> show the parts, and the <a href="weeks/week08/practice.html">practice midterm</a> the kind of question.</li>
-        <li><strong>Final:</strong> finals week, May 3–7, at the time in the university's final exam schedule. Comprehensive, 2 hours, 100 points. The <a href="weeks/week15/practice-final.html">sample final</a> has the same parts and format, with different questions.</li>
+        <li><strong>Final:</strong> Tuesday, May 4, 3:00–5:00 p.m. CT, at the MIC: off-campus classes have their final at the regular class time in finals week. Comprehensive, 2 hours, 100 points. The <a href="weeks/week15/practice-final.html">sample final</a> has the same parts and format, with different questions.</li>
         <li><strong>What you bring:</strong> a pen or pencil, and nothing else. No notes, books, calculators, phones or other devices. Each exam's last page is a formula sheet with every formula and definition it needs, posted here beforehand: the <a href="weeks/week08/formula-sheet.html">midterm sheet</a> and the <a href="weeks/week15/formula-sheet.html">final sheet</a>. Every number on the exams works out by hand.</li>
-        <li>CS 5200 students answer one extra 10-point question on each exam.</li>
-        <li><strong>Online section:</strong> both exams in Brightspace with Honorlock, camera on and screen recorded, under the same rules. Each opens when the in-class sitting ends and closes that Sunday at 11:59 p.m. CT, and you take it once in that window, with the same time limit: the midterm from Tuesday, March 2, at 5:30 p.m. to Sunday, March 7, and the final from the end of the in-class final (its time is in the university's final exam schedule) to Sunday, May 9. The formula sheet is inside the quiz.</li>
+        <li>Every student answers the same questions, whichever course number they enrolled under.</li>
+        <li><strong>Online section:</strong> both exams in Brightspace with Honorlock, camera on and screen recorded, under the same rules. Each opens when the in-class sitting ends and closes that Sunday at 11:59 p.m. CT, and you take it once in that window, with the same time limit: the midterm from Tuesday, March 2, at 5:30 p.m. to Sunday, March 7, and the final from Tuesday, May 4, at 5:00 p.m. to Sunday, May 9. The formula sheet is inside the quiz.</li>
         <li>If illness or an emergency makes an exam date impossible, tell me before the exam if you possibly can. A make-up is given for a documented reason.</li>
       </ul>
     </section>
@@ -146,7 +149,7 @@
       <h2 id="policy-h">Course policies</h2>
 
       <h3>Attendance</h3>
-      <p>Face-to-face students are expected at every Tuesday class, and online students to watch each week's recording before that week's quiz. Attendance is not graded, but the quizzes and exams assume everything shown in class, and the in-class part of Lab 0 gets PostgreSQL working on your computer. If you miss a class, watch its recording. If you will miss an exam, see <a href="#exams">Examinations</a>.</p>
+      <p>Face-to-face students are expected at every Tuesday class, and online students to watch each week's recording before the week's quiz or lab is due. Attendance is not graded, but the quizzes and exams assume everything shown in class, and the in-class part of Lab 0 gets PostgreSQL working on your computer. If you miss a class, watch its recording. If you will miss an exam, see <a href="#exams">Examinations</a>.</p>
 
       <h3>Communication</h3>
       <p>There is no discussion board in this course. Ask about the material in class or in office hours. Everything else, including a lab you are stuck on, accommodations, illness, extensions and grading questions, goes to me by email at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a>.</p>
@@ -165,7 +168,6 @@
         <thead><tr><th scope="col">Work</th><th scope="col">Generative AI allowed?</th><th scope="col">What you must do</th></tr></thead>
         <tbody>
           <tr><td>Labs and project milestones</td><td>To explain an error message, a keyword or an idea, and only where the handout allows it</td><td>The design, SQL and code are your own. End each submission with one line on how you used AI, if at all.</td></tr>
-          <tr><td>CS 5200 paper critique</td><td>To explain a term or a piece of notation, not to summarize the paper or write the critique</td><td>The reading and the judgement are yours; say in one line how you used AI, if at all.</td></tr>
           <tr><td>Quizzes, midterm and final</td><td>No</td><td>Using one is an academic honesty violation.</td></tr>
         </tbody>
       </table>

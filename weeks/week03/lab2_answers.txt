@@ -3,7 +3,6 @@ CS 4600/5200 Lab 2: answers
 
 Name:
 Student ID:
-Course (CS 4600 or CS 5200):
 Section (online or face to face):
 
 Save this file as plain text. Your queries go in lab2.sql. Here, write the
@@ -43,8 +42,8 @@ Second query rows:
 Answer:
 
 
-Part D: CS 5200 only (CS 4600 students may leave this blank)
-------------------------------------------------------------
+Part D: go further (optional, not graded)
+-----------------------------------------
 
 Q11 rows:
 Q12 rows:

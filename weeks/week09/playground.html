@@ -173,7 +173,7 @@
 
 <section id="injection" aria-labelledby="inj-h">
   <h2 id="inj-h">1. Parameters, and what happens without them</h2>
-  <p>Slides 9 to 11. A program that pastes a user's text into its SQL lets the user write part of the query. One apostrophe is enough to change what the database runs.</p>
+  <p>Slides 10 to 12. A program that pastes a user's text into its SQL lets the user write part of the query. One apostrophe is enough to change what the database runs.</p>
   <div class="injviz" data-injviz></div>
   <p>A driver like psycopg sends the SQL and the values separately, and the database fills the values in after it has parsed the query, so a value can never become SQL. PREPARE and EXECUTE do the same by hand: the query is parsed once, with <code>$1</code> as a hole, and each EXECUTE only supplies a value.</p>
   <div class="cell" data-cell data-label="Example 1.1">
@@ -187,7 +187,7 @@ PREPARE find_students(text) AS
 EXECUTE find_students('%ri%');
 EXECUTE find_students('%'' OR 1=1 --%');</textarea>
   </div>
-  <p>Parameters hold values only, never table or column names. When a name has to be chosen at run time, quote it as a name: in SQL, <code>format()</code> with <code>%I</code> for a name and <code>%L</code> for a value; in psycopg, the <code>psycopg.sql</code> module (slide 11).</p>
+  <p>Parameters hold values only, never table or column names. When a name has to be chosen at run time, quote it as a name: in SQL, <code>format()</code> with <code>%I</code> for a name and <code>%L</code> for a value; in psycopg, the <code>psycopg.sql</code> module (slide 12).</p>
   <div class="cell" data-cell data-label="Example 1.2">
     <div class="cell-head"><label for="c12">Example 1.2 · quoting names and values safely</label></div>
     <textarea id="c12">SELECT format('SELECT * FROM %I WHERE name = %L', 'student', 'O''Brien') AS safe_sql,
@@ -197,7 +197,7 @@ EXECUTE find_students('%'' OR 1=1 --%');</textarea>
 
 <section id="transactions" aria-labelledby="tx-h">
   <h2 id="tx-h">2. Check, then act, in one transaction</h2>
-  <p>Slides 14 to 17. Lab 6's <code>enroll</code> asks three questions before it inserts. psycopg starts a transaction with the first statement, so all of them see the same database. Here is the same conversation in SQL, for student 54321 and CS-347: one prerequisite is missing, so the program inserts nothing.</p>
+  <p>Slides 15 to 18. Lab 6's <code>enroll</code> asks three questions before it inserts. psycopg starts a transaction with the first statement, so they all belong to one transaction, which ends in one commit or one rollback. Here is the same conversation in SQL, for student 54321 and CS-347: one prerequisite is missing, so the program inserts nothing.</p>
   <div class="cell" data-cell data-label="Example 2.1">
     <div class="cell-head"><label for="c21">Example 2.1 · what enroll sends</label></div>
     <textarea id="c21">BEGIN;
@@ -246,7 +246,7 @@ ROLLBACK;</textarea>
 
 <section id="trips" aria-labelledby="trips-h">
   <h2 id="trips-h">3. Fewer, smaller round trips</h2>
-  <p>Slides 19 to 21. Every statement a program sends waits for the network both ways. A loop that sends one query per department (the "N+1" pattern) pays that wait 1 + N times:</p>
+  <p>Slides 20 to 22. Every statement a program sends waits for the network both ways. A loop that sends one query per department (the "N+1" pattern) pays that wait 1 + N times:</p>
   <div class="cell" data-cell data-label="Example 3.1">
     <div class="cell-head"><label for="c31">Example 3.1 · one query, then one per department</label></div>
     <textarea id="c31">SELECT dept_name FROM department ORDER BY dept_name;
@@ -450,7 +450,7 @@ WHERE NOT EXISTS (
 
 <section id="scratch" aria-labelledby="scratch-h">
   <h2 id="scratch-h">Scratch pad</h2>
-  <p>For Lab 6: try each query here with a value in place of each <code>%s</code> before you put it in <code>lab6.py</code>. Press Reset database to start again.</p>
+  <p>For Lab 6, this week's practice lab: try each query here with a value in place of each <code>%s</code> before you put it in <code>lab6.py</code>. Press Reset database to start again.</p>
   <div class="cell" data-cell data-label="Scratch">
     <div class="cell-head"><label for="cs1">Scratch pad</label></div>
     <textarea id="cs1">SELECT * FROM prereq ORDER BY course_id;</textarea>

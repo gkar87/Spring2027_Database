@@ -653,7 +653,7 @@ return result        -- this is α+</pre>
     <div class="cols-2">
       <ul>
         <li>After a split, a dependency is <strong>preserved</strong> if the dependencies that fit inside single tables still imply it.</li>
-        <li>A preserved dependency is enforced by a key or a UNIQUE constraint on one table: cheap, on every insert.</li>
+        <li>A preserved dependency can be checked inside one table. When its left side is a key there, a key or UNIQUE constraint checks it on every insert, cheaply.</li>
         <li>A lost one can only be checked by joining the tables, on every change: in practice, a trigger, or nothing.</li>
       </ul>
       <div class="panel">
@@ -683,7 +683,7 @@ return result        -- this is α+</pre>
 <g class="v-in" style="--d:2.20s"><rect class="dg-wash" x="520" y="44" width="470" height="276" rx="8"/><text class="dg-sm-b" x="536" y="74">3NF: one table</text></g>
 <g class="v-in" style="--d:2.50s"><rect class="dg-box-t" x="536" y="92" width="300" height="40" rx="6"/><text class="dg-sm" x="686.0" y="117.0" text-anchor="middle">(s_id, i_id, dept_name)</text></g>
 <g class="v-in" style="--d:2.70s"><text class="dg-xs" x="536" y="160">key (s_id, dept_name)</text></g>
-<g class="v-in" style="--d:3.10s"><text class="dg-sm-b dg-txt-ok" x="536" y="206">✓ The key enforces both rules.</text><text class="dg-sm dg-txt-warn" x="536" y="232">! Breaks BCNF: i_id is not a superkey, so an</text><text class="dg-sm dg-txt-warn" x="536" y="258">instructor&#x27;s department repeats per advisee.</text></g>
+<g class="v-in" style="--d:3.10s"><text class="dg-sm-b dg-txt-ok" x="536" y="206">✓ The key: s_id, dept_name → i_id.</text><text class="dg-sm dg-txt-warn" x="536" y="232">! Breaks BCNF: i_id is not a superkey, so an</text><text class="dg-sm dg-txt-warn" x="536" y="258">instructor&#x27;s department repeats per advisee.</text></g>
 </svg>
       <figcaption><strong>Figure 7.6.</strong> A student has at most one advisor per department, and each instructor advises for one department. <a class="try" href="playground.html#preserve">Try both inserts, example 4.1</a></figcaption>
     </figure>
@@ -843,7 +843,6 @@ return result        -- this is α+</pre>
           <li><a href="lab5.html">Lab 5</a>: normalize the tutoring sign-in sheet.</li>
           <li>Week 7 playground: the closure explorer and eight exercises. Not graded.</li>
           <li>Start milestone 2: map your diagram to tables and list each table's dependencies.</li>
-          <li>Quiz 7 in Brightspace.</li>
         </ul>
       </div>
       <div>

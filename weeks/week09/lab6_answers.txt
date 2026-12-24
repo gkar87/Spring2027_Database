@@ -3,7 +3,6 @@ CS 4600/5200 Lab 6: answers
 
 Name:
 Student ID:
-Course (CS 4600 or CS 5200):
 Section (online or face to face):
 
 Save this file as plain text. Your SQL goes in lab6.sql and your Python in
@@ -57,8 +56,8 @@ W3. enroll checks the prerequisites and then inserts into takes, and commits
     (two to four sentences)
 
 
-Part D: CS 5200 only
---------------------
+Part D: go further (optional, not graded)
+-----------------------------------------
 
 P8  Drew Kim's GPA:          batches fetched:
 

@@ -23,16 +23,20 @@ START HERE
 
 4. Every week
    Read the slides (weeks/weekNN/index.html), try the week's playground, then
-   do the lab. Face-to-face class: Tuesdays, 3:00 to 5:40 p.m. CT at the
-   Missouri Innovation Campus. Online section: the recording and the weekly
-   quiz are in Brightspace; take the quiz within 48 hours of the recording.
+   do that week's lab or project milestone. Face-to-face class: Tuesdays, 3:00
+   to 5:40 p.m. CT at the Missouri Innovation Campus. Online section: the
+   recording is in Brightspace. There are six quizzes, in weeks 1, 3, 9, 10,
+   12 and 13; each is open in Brightspace from Tuesday 5:00 p.m. to Thursday
+   11:59 p.m. CT, for both sections.
 
 5. Submitting labs
-   Upload one zip file per lab to that lab's assignment in Brightspace, named
-   labN_lastname_firstname.zip (for example lab0_rivera_jamie.zip). Each lab
-   page lists the files to put in it; most labs come with a labN_answers.txt
-   to fill in. Upload again to fix something before the deadline: the latest
-   zip is graded.
+   Six labs are graded: 1, 3, 4, 5, 7 and 9. Upload one zip file for each to
+   its assignment in Brightspace, named labN_lastname_firstname.zip (for
+   example lab1_rivera_jamie.zip). Lab 0 sets up PostgreSQL, and Labs 2, 6 and
+   8 are practice: nothing to upload, and the answers go up in Brightspace.
+   Each lab page lists the files to put in it; each comes with a
+   labN_answers.txt to fill in. Upload again to fix something before the
+   deadline: the latest zip is graded.
 
 6. Deadlines
    Sunday, 11:59 p.m. CT, unless the assignment says otherwise. Labs and
@@ -41,18 +45,19 @@ START HERE
 
 7. Exams
    Midterm on Tuesday, March 2 (weeks 1 to 7), with a practice midterm in
-   weeks/week08/practice.html. Comprehensive final in finals week, May 3 to 7.
+   weeks/week08/practice.html. Comprehensive final on Tuesday, May 4, 3:00 to
+   5:00 p.m. CT, with a sample final in weeks/week15/practice-final.html.
    Online students take both in Brightspace.
 
-8. Graduate students (CS 5200)
-   Handouts mark the extra parts for you with the label Graduate (CS 5200).
-   The exams have one extra question, X1.
+8. CS 4600 and CS 5200
+   One standard for everyone: the same 16 assignments, 10 points each, and the
+   same two exams. The parts marked Go further are optional and never graded.
 
 Running the SQL playgrounds
 ---------------------------
 The SQL playgrounds (weeks/weekNN/playground.html) run PostgreSQL inside your
 browser. Browsers will not run them from a double-clicked file, so serve the
-folder first. Open a terminal in the extracted cs5200-spring2027 folder and
+folder first. Open a terminal in the extracted databases-spring2027 folder and
 run:
 
     python3 -m http.server 8000

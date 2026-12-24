@@ -361,9 +361,9 @@ ROLLBACK;</textarea>
     <textarea id="c53">EXPLAIN (ANALYZE, BUFFERS, COSTS OFF)
 SELECT count(*) FROM big_student WHERE student_no BETWEEN 100 AND 199;</textarea>
   </div>
-  <p>When every column the query needs is in the index, PostgreSQL can skip most of the table.</p>
+  <p>When every column the query needs is in the index, PostgreSQL can skip the table, but only for pages VACUUM has marked. These tables were just loaded, so the plan still visits the table.</p>
   <div class="cell" data-cell data-label="Example 5.4">
-    <div class="cell-head"><label for="c54">Example 5.4 · an index that answers on its own</label></div>
+    <div class="cell-head"><label for="c54">Example 5.4 · an index that holds every column</label></div>
     <textarea id="c54">BEGIN;
 CREATE INDEX big_takes_sno_course ON big_takes (student_no, course_id);
 SELECT * FROM plan_steps('SELECT course_id FROM big_takes WHERE student_no = 4321');
@@ -373,7 +373,7 @@ ROLLBACK;</textarea>
 
 <section id="exercises" aria-labelledby="ex-h">
   <h2 id="ex-h">Exercises</h2>
-  <p>Exercises 3 to 8 ask you to create an index and show a plan with <code>plan_steps</code>. Use the index name the exercise gives: it is part of the answer. Checking runs inside a transaction that is rolled back, so the index is never kept.</p>
+  <p>Exercises 3 to 6 and 8 ask you to create an index and show a plan with <code>plan_steps</code>. Use the index name the exercise gives: it is part of the answer. Checking runs inside a transaction that is rolled back, so the index is never kept.</p>
 
   <div class="cell cell--ex" data-cell data-ex="w10e1" data-label="Exercise 1">
     <div class="cell-head"><label for="e1">Exercise 1</label><span class="solved-badge"></span></div>
@@ -719,7 +719,8 @@ $$;
 -- to matter. big_student has 10,000 students and big_takes 100,000
 -- enrollments. The values come from arithmetic on the row number, not from
 -- random(), so every copy of the database holds the same rows, and the
--- statistics are taken from every row, so every copy gets the same plans.
+-- statistics are taken from every row, so every copy starts with the same plans.
+-- (On your own server, automatic ANALYZE may later move the estimates a little.)
 -- Only the primary keys are indexed: adding the others is the week's work.
 DROP TABLE IF EXISTS big_takes, big_student;
 

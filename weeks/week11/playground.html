@@ -328,7 +328,7 @@ CREATE INDEX big_student_name_idx ON big_student (name);
 SELECT * FROM plan_actual('SELECT * FROM big_student ORDER BY name LIMIT 10');
 ROLLBACK;</textarea>
   </div>
-  <p>PostgreSQL first removes duplicate student numbers (the HashAggregate step), then joins, so each student counts once however many CS-347 enrollments match.</p>
+  <p>PostgreSQL either removes duplicate student numbers first (a HashAggregate step) or plans a semi join, depending on its version, then joins, so each student counts once however many CS-347 enrollments match.</p>
   <div class="cell" data-cell data-label="Example 6.2">
     <div class="cell-head"><label for="c62">Example 6.2 · IN counts each student once</label></div>
     <textarea id="c62">SELECT * FROM plan_actual('SELECT count(*) FROM big_student
@@ -722,7 +722,8 @@ $$;
 -- to matter. big_student has 10,000 students and big_takes 100,000
 -- enrollments. The values come from arithmetic on the row number, not from
 -- random(), so every copy of the database holds the same rows, and the
--- statistics are taken from every row, so every copy gets the same plans.
+-- statistics are taken from every row, so every copy starts with the same plans.
+-- (On your own server, automatic ANALYZE may later move the estimates a little.)
 -- Only the primary keys are indexed: adding the others is the week's work.
 DROP TABLE IF EXISTS big_takes, big_student;
 

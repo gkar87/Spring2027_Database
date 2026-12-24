@@ -3,12 +3,11 @@ CS 4600/5200 Lab 0: answers
 
 Name:
 Student ID:
-Course (CS 4600 or CS 5200):
 Section (online or face to face):
 
 Save this file as plain text. Write each answer under its heading, in your
-own words. Leave the headings as they are, so your instructor can find each
-answer quickly.
+own words. This lab is not graded: keep the file, and compare it with the
+answers in Brightspace.
 
 
 E1. Which constraint did your Q6 break? If the database had accepted that

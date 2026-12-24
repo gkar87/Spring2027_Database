@@ -1,5 +1,5 @@
 -- CS 4600/5200 · Lab 5: normalizing the tutoring sign-in sheet
--- Name: ____________________   Course: CS 4600 / CS 5200
+-- Name: ____________________
 --
 -- Put this file in the same folder as tutoring.sql. Then run the whole file with
 --   psql -d university -e -f lab5.sql > lab5_output.txt 2>&1
@@ -48,7 +48,7 @@
 -- Q10. center, center_room, total_minutes and sessions per center, from the new tables.
 
 
--- Q11. (CS 5200 only) Does (student_id, subject) -> tutor_id hold? violations.
+-- Q11. (Go further, optional) Does (student_id, subject) -> tutor_id hold? violations.
 
 
--- Q12. (CS 5200 only) Table advises; fill it; count it; then the INSERT from the handout.
+-- Q12. (Go further, optional) Table advises; fill it; count it; then the INSERT from the handout.

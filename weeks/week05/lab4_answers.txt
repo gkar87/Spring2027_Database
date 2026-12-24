@@ -3,7 +3,6 @@ CS 4600/5200 Lab 4: answers
 
 Name:
 Student ID:
-Course (CS 4600 or CS 5200):
 Section (online or face to face):
 
 Save this file as plain text. Your statements go in lab4.sql. Here, write
@@ -45,8 +44,8 @@ W2. In Q6, one INSERT failed and one worked. Which, and why did the CHECK
 Answer:
 
 
-Part D: CS 5200 only (CS 4600 students may leave this blank)
-------------------------------------------------------------
+Part D: go further (optional, not graded)
+-----------------------------------------
 
 Q11 tot_cred for Alex Johnson:        tot_cred for Quinn Davis:
 

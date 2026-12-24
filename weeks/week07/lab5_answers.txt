@@ -3,7 +3,6 @@ CS 4600/5200 Lab 5: answers
 
 Name:
 Student ID:
-Course (CS 4600 or CS 5200):
 Section (online or face to face):
 
 Save this file as plain text. Your statements go in lab5.sql. Here, write
@@ -52,8 +51,8 @@ W3. In Q6, (student_id, session_date) is unique in this data too. Should it
 Answer:
 
 
-Part D: CS 5200 only (CS 4600 students may leave this blank)
-------------------------------------------------------------
+Part D: go further (optional, not graded)
+-----------------------------------------
 
 Q11 violations:
 Q12 rows in advises:

@@ -1,28 +1,10 @@
 /* ==========================================================================
    CS 4600/5200 — db.css
    Additions to course.css for the database course: the SQL playground,
-   result tables, the graduate-only marker and schema cards.
+   result tables and schema cards.
    Same tokens, same contrast rules (WCAG 2.1 AA): every text colour here
    is one of the course.css ink or accent tokens on white or a wash.
    ========================================================================== */
-
-/* --- graduate-only marker ------------------------------------------------ */
-
-.tag-grad {
-  display: inline-block;
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--teal);
-  background: var(--teal-wash);
-  border: 1px solid var(--teal);
-  border-radius: 999px;
-  padding: 2px 9px;
-  vertical-align: middle;
-  white-space: nowrap;
-}
-.slide .tag-grad { font-size: 14px; }
 
 /* --- slide-sized result table (a real table, never a picture) ------------- */
 
@@ -261,7 +243,7 @@
 .schema-card .ty { color: var(--muted); }
 
 @media (forced-colors: active) {
-  .cell, .out-msg, .schema-card, .tag-grad { border: 1px solid CanvasText; }
+  .cell, .out-msg, .schema-card { border: 1px solid CanvasText; }
   .pg-status .dot { forced-color-adjust: none; }
 }
 

@@ -245,7 +245,7 @@ FROM sched a JOIN sched b
  AND 'W' IN (a.op, b.op)
 ORDER BY 1, 2, 3;</textarea>
   </div>
-  <p>S3 has an edge each way, T1 → T2 and T2 → T1: no serial order can put each before the other. A schedule is <strong>conflict serializable</strong> exactly when its precedence graph has no cycle. Week 4's <code>WITH RECURSIVE</code> finds every transaction reachable from each one; a transaction that can reach itself is on a cycle.</p>
+  <p>S3 has an edge each way, T1 → T2 and T2 → T1: no serial order can put each before the other. A schedule is <strong>conflict serializable</strong> exactly when its precedence graph has no cycle. Week 5's <code>WITH RECURSIVE</code> finds every transaction reachable from each one; a transaction that can reach itself is on a cycle.</p>
   <div class="cell" data-cell data-label="Example 2.4">
     <div class="cell-head"><label for="c24">Example 2.4 · cycles in S3</label></div>
     <textarea id="c24">WITH RECURSIVE edge AS (
@@ -307,7 +307,7 @@ ROLLBACK;</textarea>
 
 <section id="locks" aria-labelledby="locks-h">
   <h2 id="locks-h">4. Locks</h2>
-  <p>Slides 21 and 22. Writers in PostgreSQL take locks: an UPDATE locks each row it changes until its transaction ends, so a second writer of the same row waits, as in the deadlock and lost update scenarios above. Holding every lock until commit is <strong>strict two-phase locking</strong>. Readers take no row locks, and never wait for writers. The view <code>pg_locks</code> lists the locks each session holds; <code>pg_backend_pid()</code> picks out yours.</p>
+  <p>Slides 21 and 22. Writers in PostgreSQL take locks: an UPDATE locks each row it changes until its transaction ends, so a second writer of the same row waits, as in the deadlock and lost update scenarios above. Holding every exclusive lock until commit is <strong>strict two-phase locking</strong>. Readers take no row locks, and never wait for writers. The view <code>pg_locks</code> lists the locks each session holds; <code>pg_backend_pid()</code> picks out yours.</p>
   <div class="cell" data-cell data-label="Example 4.1">
     <div class="cell-head"><label for="c41">Example 4.1 · the locks an UPDATE holds</label></div>
     <textarea id="c41">BEGIN;
@@ -537,7 +537,7 @@ SELECT sum(budget) >= 200000 FROM department WHERE building = 'Hale';</script>
     <details><summary>Hint</summary><p>An UPDATE, then a SELECT of <code>sum(budget) &gt;= 200000</code> over the departments in Hale.</p></details>
     <details><summary>Show a solution</summary><pre><code>UPDATE department SET budget = budget - 10000 WHERE dept_name = 'Mathematics';
 SELECT sum(budget) &gt;= 200000 AS rule_kept
-FROM department WHERE building = 'Hale';</code></pre><p>True: 200,000, so this transaction may commit. The trouble in the scenario was that each session made the same check and saw only its own cut. Under Serializable, PostgreSQL notices that the two checks together depended on each other's writes and cancels one; under Repeatable Read nothing stops them.</p></details>
+FROM department WHERE building = 'Hale';</code></pre><p>True: 200,000, so this transaction may commit. The trouble in the scenario was that each session checked before its own cut, saw 210,000, and could not see the other's cut. Under Serializable, PostgreSQL notices that the two checks together depended on each other's writes and cancels one; under Repeatable Read nothing stops them.</p></details>
   </div>
 </section>
 
@@ -552,7 +552,7 @@ FROM department WHERE building = 'Hale';</code></pre><p>True: 200,000, so this t
 
 <section id="next" aria-labelledby="next-h">
   <h2 id="next-h">Next</h2>
-  <p>Next week: recovery, or how a committed transaction survives a crash, and the day-to-day care of a PostgreSQL server. <a href="lab8.html">Lab 8</a>, in which you run two sessions yourself, is due Sunday, April 18. <a href="../../project/milestone4.html">Milestone 4</a> is due Sunday, April 25.</p>
+  <p>Next week: recovery, or how a committed transaction survives a crash, and the day-to-day care of a PostgreSQL server. <a href="lab8.html">Lab 8</a>, in which you run two sessions yourself, is a practice lab: finish it by Sunday, April 18. <a href="../../project/milestone4.html">Milestone 4</a> is due Sunday, April 25.</p>
 </section>
 </main>
 

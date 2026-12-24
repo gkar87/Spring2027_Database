@@ -33,5 +33,5 @@
 -- Q8. (b) Each instructor paired with every student in the same department.
 
 
--- Q9b. (CS 5200 only) Students who took every 4-credit Comp. Sci. course.
+-- Q9b. (Go further, optional) Students who took every 4-credit Comp. Sci. course.
 
