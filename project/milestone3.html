@@ -74,7 +74,11 @@
 
 <section id="role" aria-labelledby="role-h">
   <h2 id="role-h">Part D: a role with only what it needs</h2>
-  <p>Create a login role for the program, as Lab 6 created <code>registrar_app</code>, and GRANT it only the privileges its features use: SELECT on what it reads, and INSERT, UPDATE or DELETE only on the tables it changes. Put the CREATE ROLE and GRANT statements at the end of <code>m3_schema.sql</code>, and run the program as that role. The loader may run as you.</p>
+  <p>Create a login role for the program, as Lab 6 created <code>registrar_app</code>, and GRANT it only the privileges its features use: SELECT on what it reads, and INSERT, UPDATE or DELETE only on the tables it changes. Put these at the end of <code>m3_schema.sql</code>, with your own role name:</p>
+<pre>DROP ROLE IF EXISTS your_app;     -- works because the tables, and the grants on them, were dropped at the top
+CREATE ROLE your_app LOGIN;
+GRANT SELECT ON ... TO your_app;  -- then the other GRANTs</pre>
+  <p>Never put a password in the file. After each run of the file, type <code>\password your_app</code> in psql and choose one. Then set <code>PGHOST</code> to <code>localhost</code>, <code>PGUSER</code> to <code>your_app</code> and <code>PGPASSWORD</code> to that password in your terminal, and run the program as that role. The loader may run as you.</p>
 </section>
 
 <section id="submit" aria-labelledby="sub-h">

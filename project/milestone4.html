@@ -72,7 +72,7 @@ SELECT …;</pre>
     <li><strong>Test it with two sessions.</strong> As in Lab 8, this needs PostgreSQL installed on your own computer, not Colab. In two psql windows, run your transaction's statements interleaved so that both pass the rule's check before either commits. Record both windows in <code>m4_two_sessions.txt</code>, marking the order of the steps. Does the rule still hold afterwards?</li>
     <li><strong>Choose a fix and show it working.</strong> Either lock what the check reads (<code>SELECT … FOR UPDATE</code>) or run the transaction at <code>SERIALIZABLE</code>. Rerun the same interleaving and record it too. In the report, say which you chose and why, and what it costs your users.</li>
     <li><strong>Retry in the program.</strong> If your transaction can fail with a serialization failure or a deadlock, the program retries it a few times before telling the user, as on week 13's slide on retrying (psycopg raises <code>errors.SerializationFailure</code>).</li>
-    <li><strong>Restore a backup.</strong> Back up your database with <code>pg_dump</code>, as in week 14, restore it into a new, empty database, and check that each table's row count matches. Put the three or four commands and the counts in the report.</li>
+    <li><strong>Restore a backup.</strong> Back up your database with <code>pg_dump</code>, using the commands in section 6 of the <a href="../weeks/week14/playground.html">week 14 playground</a>, restore it into a new, empty database, and check that each table's row count matches. Put the three or four commands and the counts in the report.</li>
   </ul>
 </section>
 
@@ -93,8 +93,8 @@ SELECT …;</pre>
   <p>Upload <strong>one zip file</strong> to the Milestone 4 assignment in Brightspace by Sunday, April 25. Name it <code>m4_lastname_firstname.zip</code>; a team uses both last names, like <code>m4_rivera_nguyen.zip</code>, and only one partner uploads it. Put these files in it:</p>
   <ul>
     <li><code>m4_report.pdf</code>: your names; Part A's table and paragraph; Part B's explanation; Part C's choice, its cost and the backup commands; and one line on how you used AI tools, if at all. About four pages, not counting plans.</li>
-    <li><code>m4_tuning.sql</code>: the ANALYZE, the three queries with their EXPLAINs, the indexes you kept, and the one you dropped.</li>
-    <li><code>m4_plans.txt</code>: what psql printed when you ran <code>m4_tuning.sql</code> twice: once before the indexes and once after.</li>
+    <li><code>m4_tuning.sql</code>: in this order: ANALYZE; the three EXPLAINs; CREATE INDEX for the index you rejected, the EXPLAIN that shows why, and its DROP INDEX; CREATE INDEX for each index you kept; the three EXPLAINs again.</li>
+    <li><code>m4_plans.txt</code>: what psql printed when you ran <code>m4_tuning.sql</code> once, on a database that does not have the new indexes yet.</li>
     <li><code>m4_two_sessions.txt</code>: both windows of Part C's test, before and after the fix.</li>
     <li>The program as it stands now, with its schema and loader, as in milestone 3.</li>
   </ul>

@@ -114,12 +114,12 @@
 <svg style="--dg-k:1" viewBox="0 0 1000 300" role="img" aria-labelledby="sgt sgd">
 <title id="sgt">Three kinds of storage</title>
 <desc id="sgd">Three boxes from left to right, each surviving more than the one before. Volatile storage, main memory and caches: fast, and lost when the system crashes or the power fails. Non-volatile storage, disks and SSDs: survives a crash, but not the failure of the disk itself. Stable storage, copies kept on separate disks or at separate sites: an ideal that nothing destroys, approximated by keeping several copies. Below: the log goes to stable storage; data pages go to non-volatile storage, and may be behind the log.</desc>
-<defs><marker id="sga" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="sga" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker></defs>
 <g class="v-in" style="--d:0.10s"><rect class="dg-box-a" x="30" y="30" width="280" height="150" rx="6"/><text class="dg-sm-b" x="170" y="66" text-anchor="middle">Volatile</text><text class="dg-xs" x="170" y="100" text-anchor="middle">main memory, caches</text><text class="dg-xs" x="170" y="126" text-anchor="middle">fast</text><text class="dg-xs" x="170" y="152" text-anchor="middle">lost in a crash</text></g>
 <g class="v-in" style="--d:0.70s"><rect class="dg-box" x="360" y="30" width="280" height="150" rx="6"/><text class="dg-sm-b" x="500" y="66" text-anchor="middle">Non-volatile</text><text class="dg-xs" x="500" y="100" text-anchor="middle">disks, SSDs</text><text class="dg-xs" x="500" y="126" text-anchor="middle">survives a crash</text><text class="dg-xs" x="500" y="152" text-anchor="middle">lost if the disk fails</text></g>
 <g class="v-in" style="--d:1.30s"><rect class="dg-box-t" x="690" y="30" width="280" height="150" rx="6"/><text class="dg-sm-b" x="830" y="66" text-anchor="middle">Stable</text><text class="dg-xs" x="830" y="100" text-anchor="middle">copies on separate disks</text><text class="dg-xs" x="830" y="126" text-anchor="middle">or at separate sites</text><text class="dg-xs" x="830" y="152" text-anchor="middle">survives (almost) anything</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:0.50s" d="M314 105 H354" marker-end="url(#sga)"/>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.10s" d="M644 105 H684" marker-end="url(#sga)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:0.50s" d="M314 105 H357.5" marker-end="url(#sga)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.10s" d="M644 105 H687.5" marker-end="url(#sga)"/>
 <g class="v-in" style="--d:1.80s"><text class="dg-xs" x="500" y="222" text-anchor="middle">survives more, and costs more, from left to right</text></g>
 <g class="v-in" style="--d:2.30s"><rect class="dg-box-m" x="150" y="240" width="700" height="44" rx="4"/><text class="dg-sm" x="500" y="268" text-anchor="middle">The log goes to stable storage. Data pages follow later, and may be behind it.</text></g>
 </svg>
@@ -141,19 +141,19 @@
 <svg style="--dg-k:1" viewBox="0 0 1000 360" role="img" aria-labelledby="bkt bkd">
 <title id="bkt">How data moves between disk, buffer and a transaction</title>
 <desc id="bkd">Main memory on the left holds the buffer, with blocks A and B, and transaction T&#x27;s private work area, with its variables a and b. The disk on the right holds blocks A and B. input(A) copies block A from disk into the buffer. output(B) copies block B from the buffer to disk. read(A) copies item A from the buffer into T&#x27;s variable a; write(A) copies a back into the buffer. A change reaches the disk only when its block is output, which may be much later than the write.</desc>
-<defs><marker id="bka" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker><marker id="bkb" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#9e1b32"/></marker></defs>
+<defs><marker id="bka" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker><marker id="bkb" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#9e1b32"/></marker></defs>
 <g class="v-in" style="--d:0.10s"><rect class="dg-box-m" x="20" y="30" width="600" height="310" rx="4"/><text class="dg-sm-b" x="40" y="58">Main memory (volatile)</text></g>
 <g class="v-in" style="--d:0.10s"><rect class="dg-box-m" x="780" y="30" width="200" height="310" rx="4"/><text class="dg-sm-b" x="880" y="58" text-anchor="middle">Disk</text></g>
 <g class="v-in" style="--d:0.30s"><rect class="dg-box" x="335" y="80" width="240" height="230" rx="6"/><text class="dg-sm-b" x="455" y="106" text-anchor="middle">Buffer</text><rect class="dg-box-t" x="355" y="130" width="200" height="56" rx="4"/><text class="dg-sm" x="455" y="164" text-anchor="middle">block A</text><rect class="dg-box-t" x="355" y="220" width="200" height="56" rx="4"/><text class="dg-sm" x="455" y="254" text-anchor="middle">block B</text></g>
 <g class="v-in" style="--d:0.50s"><rect class="dg-box" x="45" y="80" width="200" height="230" rx="6"/><text class="dg-sm-b" x="145" y="106" text-anchor="middle">T’s work area</text><rect class="dg-box" x="75" y="130" width="140" height="56" rx="4"/><text class="dg-sm dg-mono" x="145" y="164" text-anchor="middle">a</text><rect class="dg-box" x="75" y="220" width="140" height="56" rx="4"/><text class="dg-sm dg-mono" x="145" y="254" text-anchor="middle">b</text></g>
 <g class="v-in" style="--d:0.70s"><rect class="dg-box" x="800" y="130" width="160" height="56" rx="4"/><text class="dg-sm" x="880" y="164" text-anchor="middle">block A</text><rect class="dg-box" x="800" y="220" width="160" height="56" rx="4"/><text class="dg-sm" x="880" y="254" text-anchor="middle">block B</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.00s" d="M796 150 H560" marker-end="url(#bka)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.00s" d="M796 150 H557.5" marker-end="url(#bka)"/>
 <g class="v-in" style="--d:1.20s"><text class="dg-xs dg-mono" x="678" y="140" text-anchor="middle">input(A)</text></g>
-<path class="dg-line-a v-draw" pathLength="1" style="--d:1.60s" d="M560 256 H796" marker-end="url(#bkb)"/>
+<path class="dg-line-a v-draw" pathLength="1" style="--d:1.60s" d="M560 256 H797.5" marker-end="url(#bkb)"/>
 <g class="v-in" style="--d:1.80s"><text class="dg-xs dg-mono" x="678" y="276" text-anchor="middle">output(B)</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:2.20s" d="M352 150 H220" marker-end="url(#bka)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.20s" d="M352 150 H217.5" marker-end="url(#bka)"/>
 <g class="v-in" style="--d:2.40s"><text class="dg-xs dg-mono" x="290" y="140" text-anchor="middle">read(A)</text></g>
-<path class="dg-line-a v-draw" pathLength="1" style="--d:2.70s" d="M220 170 H352" marker-end="url(#bkb)"/>
+<path class="dg-line-a v-draw" pathLength="1" style="--d:2.70s" d="M220 170 H352.5" marker-end="url(#bkb)"/>
 <g class="v-in" style="--d:2.90s"><text class="dg-xs dg-mono" x="290" y="190" text-anchor="middle">write(A)</text></g>
 </svg>
       <figcaption><strong>Figure 14.2.</strong> <code>input</code> and <code>output</code> move whole blocks between disk and the buffer; <code>read</code> and <code>write</code> move items between the buffer and a transaction.</figcaption>
@@ -226,17 +226,17 @@ commit</pre>
 <svg style="--dg-k:1" viewBox="0 0 1000 300" role="img" aria-labelledby="wrt wrd">
 <title id="wrt">The write-ahead logging rule</title>
 <desc id="wrd">Two rows of three steps, each an arrow to the next. First row: T0 changes A in the buffer; the log record &lt;T0, A, 1000, 950&gt; reaches stable storage; only then may block A be written to disk. Second row: T0&#x27;s last change is logged; the record &lt;T0 commit&gt; reaches stable storage; T0 has committed and COMMIT returns. The data blocks themselves may reach the disk later, even after the commit.</desc>
-<defs><marker id="wra" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="wra" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker></defs>
 <g class="v-in" style="--d:0.10s"><rect class="dg-box" x="30" y="40" width="280" height="90" rx="6"/><text class="dg-sm-b" x="170" y="78" text-anchor="middle">T0 changes A</text><text class="dg-xs" x="170" y="104" text-anchor="middle">in the buffer</text></g>
 <g class="v-in" style="--d:0.55s"><rect class="dg-box-t" x="360" y="40" width="280" height="90" rx="6"/><text class="dg-sm-b dg-mono" x="500" y="78" text-anchor="middle">&lt;T0, A, 1000, 950&gt;</text><text class="dg-xs" x="500" y="104" text-anchor="middle">reaches stable storage</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:0.40s" d="M314 85 H354" marker-end="url(#wra)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:0.40s" d="M314 85 H357.5" marker-end="url(#wra)"/>
 <g class="v-in" style="--d:1.00s"><rect class="dg-box" x="690" y="40" width="280" height="90" rx="6"/><text class="dg-sm-b" x="830" y="78" text-anchor="middle">block A may now</text><text class="dg-xs" x="830" y="104" text-anchor="middle">be written to disk</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:0.85s" d="M644 85 H684" marker-end="url(#wra)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:0.85s" d="M644 85 H687.5" marker-end="url(#wra)"/>
 <g class="v-in" style="--d:1.45s"><rect class="dg-box" x="30" y="170" width="280" height="90" rx="6"/><text class="dg-sm-b" x="170" y="208" text-anchor="middle">T0 has made its</text><text class="dg-xs" x="170" y="234" text-anchor="middle">last change</text></g>
 <g class="v-in" style="--d:1.90s"><rect class="dg-box-t" x="360" y="170" width="280" height="90" rx="6"/><text class="dg-sm-b dg-mono" x="500" y="208" text-anchor="middle">&lt;T0 commit&gt;</text><text class="dg-xs" x="500" y="234" text-anchor="middle">reaches stable storage</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.75s" d="M314 215 H354" marker-end="url(#wra)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.75s" d="M314 215 H357.5" marker-end="url(#wra)"/>
 <g class="v-in" style="--d:2.35s"><rect class="dg-box" x="690" y="170" width="280" height="90" rx="6"/><text class="dg-sm-b" x="830" y="208" text-anchor="middle">T0 has committed:</text><text class="dg-xs" x="830" y="234" text-anchor="middle">COMMIT returns</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:2.20s" d="M644 215 H684" marker-end="url(#wra)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.20s" d="M644 215 H687.5" marker-end="url(#wra)"/>
 <g class="v-in" style="--d:2.90s"><text class="dg-sm" x="500" y="288" text-anchor="middle">Log first, data later: the log always knows more than the data pages.</text></g>
 </svg>
       <figcaption><strong>Figure 14.3.</strong> A change's log record reaches stable storage before its data block reaches the disk, and a transaction commits when its commit record does.</figcaption>
@@ -366,7 +366,7 @@ commit</pre>
 <svg style="--dg-k:1" viewBox="0 0 1000 404" role="img" aria-labelledby="rct rcd">
 <title id="rct">Recovery after a crash right after record 18</title>
 <desc id="rcd">On the left, the playground&#x27;s log from the checkpoint at record 7 to the crash after record 18; records 1 to 6 are already on disk and the redo pass doesn&#x27;t read them. The redo pass runs down the log from record 7, redoing records 9, 12, 14, 15 and 18. Its undo list starts as {T1}, from the checkpoint, gains T2, T3 and T4 as they start and loses T1, T4 and T3 as they commit or abort, ending as {T2}. On the right, the undo pass runs back up the log through T2&#x27;s records only. At record 18 it sets D back to 500 and logs record 19, &lt;T2, D, 500&gt;. At record 9 it sets A back to 950 and logs record 20, &lt;T2, A, 950&gt;. At record 8, T2&#x27;s start, it logs record 21, &lt;T2 abort&gt;, and stops. The items end as A 950, B 2000, C 600 and D 500.</desc>
-<defs><marker id="rca" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker><marker id="rcb" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#9e1b32"/></marker></defs>
+<defs><marker id="rca" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker><marker id="rcb" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#9e1b32"/></marker></defs>
 <g class="v-in" style="--d:0.10s"><text class="dg-sm-b" x="40" y="24" text-anchor="start">Pass 1: redo, from the checkpoint down</text></g>
 <g class="v-in" style="--d:2.40s"><text class="dg-sm-b" x="560" y="24" text-anchor="start">Pass 2: undo, back up through T2</text></g>
 <g class="v-in" style="--d:0.30s"><rect class="dg-hl-t" x="110" y="52" width="290" height="23" rx="3"/><text class="dg-xs" x="146" y="70" text-anchor="end">7</text><text class="dg-xs dg-mono" x="160" y="70">&lt;checkpoint {T1}&gt;</text></g>
@@ -493,7 +493,7 @@ commit</pre>
 <svg style="--dg-k:1" viewBox="0 0 1000 300" role="img" aria-labelledby="ptt ptd">
 <title id="ptt">Point-in-time recovery</title>
 <desc id="ptd">A timeline from Sunday to Wednesday. On Sunday at 2 a.m. a base backup copies the server&#x27;s files. From then on, every finished WAL file is copied to an archive, shown as a row of small boxes along the timeline. On Wednesday at 14:32 someone drops a table by mistake. To recover, restore the base backup on a new server and replay the archived WAL up to 14:31, just before the mistake. The database then has every change made until 14:31, and the table is back.</desc>
-<defs><marker id="pta" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker><marker id="ptb" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#9e1b32"/></marker></defs>
+<defs><marker id="pta" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker><marker id="ptb" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#9e1b32"/></marker></defs>
 <path class="dg-line v-draw" pathLength="1" style="--d:0.10s" d="M40 120 H960"/>
 <g class="v-in" style="--d:0.20s"><text class="dg-xs" x="60" y="150" text-anchor="middle">Sun</text></g>
 <path class="dg-line-q" d="M60 114 V126"/>
@@ -653,6 +653,7 @@ commit</pre>
 
 </main>
 </div>
+<script src="../../assets/motion.js"></script>
 <script src="../../assets/deck.js"></script>
 </body>
 </html>

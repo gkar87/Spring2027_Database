@@ -21,7 +21,7 @@
   font-size: 16px;
   font-weight: 650;
 }
-.try::before { content: "▶"; font-size: 12px; color: var(--cardinal); }
+.try::before { content: "▶"; content: "▶" / ""; font-size: 12px; color: var(--cardinal); }
 
 /* ============================================================ PLAYGROUND ==
    A document page whose SQL blocks run in PostgreSQL inside the browser.

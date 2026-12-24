@@ -18,7 +18,7 @@
 </header>
 <main id="main">
 <h2>Relational algebra</h2>
-<ul><li>σ<sub>p</sub>(r): the rows of r where p holds · π<sub>A</sub>(r): the columns A of r, duplicates removed · ρ<sub>x</sub>(r): r renamed x</li><li>r × s: every pair of rows · r ⋈ s: pairs that agree on the common attributes, which appear once · r ⋈<sub>θ</sub> s = σ<sub>θ</sub>(r × s)</li><li>r ∪ s, r ∩ s, r − s: r and s must have the same attributes</li><li>r ÷ s, where s's attributes S are among r's: the rows t of π<sub>R−S</sub>(r) such that t combined with every row of s is in r</li><li>Conditions use =, ≠, &lt;, ≤, &gt;, ≥ and ∧ (and), ∨ (or), ¬ (not)</li></ul>
+<ul><li>σ<sub>p</sub>(r): the rows of r where p holds · π<sub>A</sub>(r): the columns A of r, duplicates removed · ρ<sub>x</sub>(r): r renamed x</li><li>r × s: every pair of rows · r ⋈ s: pairs that agree on the common attributes, which appear once · r ⋈<sub>θ</sub> s = σ<sub>θ</sub>(r × s)</li><li>r ∪ s, r ∩ s, r − s: r and s need the same number of attributes, with matching types</li><li>r ÷ s, where s's attributes S are among r's: the rows t of π<sub>R−S</sub>(r) such that t combined with every row of s is in r</li><li>Conditions use =, ≠, &lt;, ≤, &gt;, ≥ and ∧ (and), ∨ (or), ¬ (not)</li></ul>
 <h2>SQL</h2>
 <ul><li>A query is evaluated in this order: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY</li><li>A comparison with NULL is unknown; WHERE and HAVING keep only rows where the condition is true. count(*) counts rows; count(col) and the other aggregates skip NULL</li></ul>
 <h2>Functional dependencies and normal forms</h2>

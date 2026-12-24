@@ -135,7 +135,7 @@
       </ul>
       <div class="fig-scroll" tabindex="0" role="region" aria-label="Pages in this week's tables">
       <table class="tbl tbl--compact">
-        <caption>Pages in this week's tables</caption>
+        <caption>Pages in this week's tables. The big one is big_takes(reg_id, student_no, course_id, semester, year, grade).</caption>
         <thead><tr><th scope="col">Table or index</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Pages</th></tr></thead>
         <tbody>
           <tr><td><code>student</code></td><td class="num">13</td><td class="num">1</td></tr>
@@ -159,7 +159,7 @@
 <svg style="--dg-k:1" viewBox="0 0 1000 330" role="img" aria-labelledby="spt spd">
 <title id="spt">Inside one 8 kB page: item pointers and rows</title>
 <desc id="spd">A wide box is one 8,192-byte page. On the left, a 24-byte page header. Next to it, an array of item pointers numbered 1, 2, 3 and 4, which grows to the right as rows are added. On the far right, the rows themselves, stored from the end of the page backward: row 1 at the very end, row 2 before it, and so on. Free space sits in the middle, between the two. A curved arrow runs from each item pointer to its row. The address (0, 3) means page 0, item pointer 3: a row can move within the page while its item number, and so its address, stays the same.</desc>
-<defs><marker id="spa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="spa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker></defs>
 <g class="v-in" style="--d:0.10s"><rect class="dg-box" x="20" y="90" width="960" height="120" rx="6"/><text class="dg-xs" x="20" y="236">one page: 8,192 bytes</text></g>
 <g class="v-in" style="--d:0.30s"><rect class="dg-wash" x="20" y="90" width="110" height="120" rx="6"/><text class="dg-sm" x="75" y="146" text-anchor="middle">header</text><text class="dg-xs" x="75" y="168" text-anchor="middle">24 bytes</text></g>
 <g class="v-in" style="--d:0.60s"><rect class="dg-box-t" x="140" y="128" width="46" height="44" rx="4"/><text class="dg-sm-b" x="163" y="156" text-anchor="middle">1</text></g>
@@ -173,10 +173,10 @@
 <g class="v-in" style="--d:2.10s"><rect class="dg-box-a" x="574" y="104" width="132" height="92" rx="4"/><text class="dg-sm" x="640.0" y="156" text-anchor="middle">row 3</text></g>
 <g class="v-in" style="--d:2.35s"><rect class="dg-box-a" x="464" y="104" width="102" height="92" rx="4"/><text class="dg-sm" x="515.0" y="156" text-anchor="middle">row 4</text></g>
 <g class="v-in" style="--d:2.60s"><text class="dg-xs" x="980" y="80" text-anchor="end">← rows, stored from the end of the page</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:2.80s" d="M163 172 C163 250, 905.0 250, 905.0 198" marker-end="url(#spa)"/>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:3.00s" d="M215 172 C215 264, 770.0 264, 770.0 198" marker-end="url(#spa)"/>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:3.20s" d="M267 172 C267 278, 640.0 278, 640.0 198" marker-end="url(#spa)"/>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:3.40s" d="M319 172 C319 292, 515.0 292, 515.0 198" marker-end="url(#spa)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.80s" d="M163 172 C163 250, 905.0 250, 905 198.5" marker-end="url(#spa)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:3.00s" d="M215 172 C215 264, 770.0 264, 770 198.5" marker-end="url(#spa)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:3.20s" d="M267 172 C267 278, 640.0 278, 640 198.5" marker-end="url(#spa)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:3.40s" d="M319 172 C319 292, 515.0 292, 515 198.5" marker-end="url(#spa)"/>
 <g class="v-in" style="--d:3.80s"><text class="dg-sm" x="20" y="312">ctid (0, 3) = page 0, item pointer 3. The row can move inside the page; its item number does not.</text></g>
 </svg>
       <figcaption><strong>Figure 10.2.</strong> The slotted page. Item pointers grow from the front and rows from the back. A row's address, its <code>ctid</code>, names the page and the item pointer, so the row can move within the page without its address changing.</figcaption>
@@ -247,7 +247,7 @@
 <svg style="--dg-k:1" viewBox="0 0 1000 380" role="img" aria-labelledby="bpt bpd">
 <title id="bpt">The buffer pool: a hit, and a miss that evicts a page</title>
 <desc id="bpd">Top: eight frames of the buffer pool in memory, each holding one page, labelled with the table, the page number and a usage count. One frame, big_takes page 42, is marked dirty: it was changed and not yet written. Bottom: the table&#x27;s pages on disk. First request, page 17 of big_takes: it is already in a frame, a hit, and no disk read happens; its usage count goes up. Second request, page 88: not in the pool, a miss. A clock hand sweeps the frames, lowering each usage count, and takes the first frame whose count is 0. Page 88 is read from disk into it. A dirty page would be written out first, after its log record (week 14).</desc>
-<defs><marker id="bpa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker><marker id="bpb" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#9e1b32"/></marker></defs>
+<defs><marker id="bpa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker><marker id="bpb-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker><marker id="bpb" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#9e1b32"/></marker></defs>
 <g class="v-in" style="--d:0.10s"><text class="dg-sm-b" x="10" y="24">buffer pool, in memory (shared_buffers, 128 MB by default)</text></g>
 <g class="v-in" style="--d:0.20s"><rect class="dg-box" x="10" y="40" width="113" height="74" rx="4"/><text class="dg-xs" x="66" y="68" text-anchor="middle">takes 0</text><text class="dg-xs" x="66" y="94" text-anchor="middle">usage 2</text></g>
 <g class="v-in" style="--d:0.28s"><rect class="dg-box" x="133" y="40" width="113" height="74" rx="4"/><text class="dg-xs" x="189" y="68" text-anchor="middle">student 0</text><text class="dg-xs" x="189" y="94" text-anchor="middle">usage 5</text></g>
@@ -259,7 +259,7 @@
 <g class="v-in" style="--d:0.76s"><rect class="dg-box" x="871" y="40" width="113" height="74" rx="4"/><text class="dg-xs" x="927" y="68" text-anchor="middle">big_takes 61</text><text class="dg-xs" x="927" y="94" text-anchor="middle">usage 2</text></g>
 <g class="v-in" style="--d:1.20s"><text class="dg-sm dg-txt-ok" x="10" y="150">1. Page 17 is wanted: it is in a frame. A hit: no disk read, and its usage count goes up.</text></g>
 <g class="v-in" style="--d:2.00s"><text class="dg-sm" x="10" y="184">2. Page 88 is wanted: not here. The clock hand sweeps, lowering counts, and stops at a 0.</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:2.30s" d="M70 124 H620" marker-end="url(#bpb)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:2.30s" d="M70 124 H620" marker-end="url(#bpb-161)"/>
 <g class="v-in" style="--d:2.80s"><text class="dg-sm" x="10" y="218">3. Page 88 is read from disk into that frame (a dirty page would be written out first).</text></g>
 <g class="v-in" style="--d:0.60s"><text class="dg-sm-b" x="10" y="270">big_takes on disk: 736 pages</text></g>
 <g class="v-in" style="--d:0.70s"><rect class="dg-wash" x="10" y="286" width="62" height="44" rx="3"/><text class="dg-xs" x="41" y="314" text-anchor="middle">0</text></g>
@@ -276,7 +276,7 @@
 <g class="v-in" style="--d:1.14s"><rect class="dg-warn" x="780" y="286" width="62" height="44" rx="3"/><text class="dg-xs" x="811" y="314" text-anchor="middle">88</text></g>
 <g class="v-in" style="--d:1.18s"><rect class="dg-wash" x="850" y="286" width="62" height="44" rx="3"/><text class="dg-xs" x="881" y="314" text-anchor="middle">…</text></g>
 <g class="v-in" style="--d:1.22s"><rect class="dg-wash" x="920" y="286" width="62" height="44" rx="3"/><text class="dg-xs" x="951" y="314" text-anchor="middle">735</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:3.20s" d="M815 284 C815 240, 690 230, 682 120" marker-end="url(#bpa)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:3.20s" d="M815 284 C815 240, 690 230, 681.74 116.49" marker-end="url(#bpa)"/>
 </svg>
       <figcaption><strong>Figure 10.3.</strong> A hit costs no disk read. A miss picks a frame to reuse: PostgreSQL's clock sweep takes a page that has not been used lately, which approximates least recently used.</figcaption>
     </figure>
@@ -350,7 +350,7 @@ Seq Scan on big_takes
 <svg style="--dg-k:1" viewBox="0 0 1000 330" role="img" aria-labelledby="btt btd">
 <title id="btt">A B+-tree of three levels, and the search for key 41</title>
 <desc id="btd">The root holds the key 50. Its left child holds 20 and 35; its right child holds 70 and 85. Six leaves hold the keys in order: 5 and 12; 20 and 27; 35, 41 and 46; 50 and 63; 70 and 77; 85 and 92. Arrows link each leaf to the next. Searching for 41 reads three pages, numbered 1 to 3: the root, where 41 is less than 50, so go left; the node 20, 35, where 41 is at least 35, so take the rightmost pointer; and the leaf 35, 41, 46, where 41 is found, with the address of its row. Every search reads one page per level.</desc>
-<defs><marker id="bta" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="bta" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker></defs>
 <g class="v-in" style="--d:0.10s"><rect class="dg-ok" x="467.5" y="20" width="46" height="40" rx="4"/><text class="dg-sm" x="490.5" y="46.0" text-anchor="middle">50</text><circle class="dg-box-t" cx="460.5" cy="20" r="13"/><text class="dg-sm-b" x="460.5" y="25" text-anchor="middle">1</text></g>
 <path class="dg-line v-in" style="--d:0.40s" d="M467.5 60 L257.0 120"/>
 <g class="v-in" style="--d:0.50s"><rect class="dg-ok" x="211.0" y="120" width="92" height="40" rx="4"/><text class="dg-sm" x="234.0" y="146.0" text-anchor="middle">20</text><path class="dg-line" d="M257.0 120 V160"/><text class="dg-sm" x="280.0" y="146.0" text-anchor="middle">35</text><circle class="dg-box-t" cx="204.0" cy="120" r="13"/><text class="dg-sm-b" x="204.0" y="125" text-anchor="middle">2</text></g>
@@ -363,15 +363,15 @@ Seq Scan on big_takes
 <path class="dg-line v-in" style="--d:0.90s" d="M724.0 160 L724.0 220"/>
 <path class="dg-line v-in" style="--d:0.90s" d="M770.0 160 L872.0 220"/>
 <g class="v-in" style="--d:1.00s"><rect class="dg-box" x="40" y="220" width="92" height="40" rx="4"/><text class="dg-sm" x="63.0" y="246.0" text-anchor="middle">5</text><path class="dg-line" d="M86 220 V260"/><text class="dg-sm" x="109.0" y="246.0" text-anchor="middle">12</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.60s" d="M135 240 H183" marker-end="url(#bta)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.60s" d="M135 240 H185.5" marker-end="url(#bta)"/>
 <g class="v-in" style="--d:1.08s"><rect class="dg-box" x="188" y="220" width="92" height="40" rx="4"/><text class="dg-sm" x="211.0" y="246.0" text-anchor="middle">20</text><path class="dg-line" d="M234 220 V260"/><text class="dg-sm" x="257.0" y="246.0" text-anchor="middle">27</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.68s" d="M283 240 H331" marker-end="url(#bta)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.68s" d="M283 240 H333.5" marker-end="url(#bta)"/>
 <g class="v-in" style="--d:1.16s"><rect class="dg-ok" x="336" y="220" width="138" height="40" rx="4"/><text class="dg-sm" x="359.0" y="246.0" text-anchor="middle">35</text><path class="dg-line" d="M382 220 V260"/><text class="dg-sm-b dg-teal" x="405.0" y="246.0" text-anchor="middle">41</text><path class="dg-line-t" d="M392 253 H418"/><path class="dg-line" d="M428 220 V260"/><text class="dg-sm" x="451.0" y="246.0" text-anchor="middle">46</text><circle class="dg-box-t" cx="329" cy="220" r="13"/><text class="dg-sm-b" x="329" y="225" text-anchor="middle">3</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.76s" d="M477 240 H525" marker-end="url(#bta)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.76s" d="M477 240 H527.5" marker-end="url(#bta)"/>
 <g class="v-in" style="--d:1.24s"><rect class="dg-box" x="530" y="220" width="92" height="40" rx="4"/><text class="dg-sm" x="553.0" y="246.0" text-anchor="middle">50</text><path class="dg-line" d="M576 220 V260"/><text class="dg-sm" x="599.0" y="246.0" text-anchor="middle">63</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.84s" d="M625 240 H673" marker-end="url(#bta)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.84s" d="M625 240 H675.5" marker-end="url(#bta)"/>
 <g class="v-in" style="--d:1.32s"><rect class="dg-box" x="678" y="220" width="92" height="40" rx="4"/><text class="dg-sm" x="701.0" y="246.0" text-anchor="middle">70</text><path class="dg-line" d="M724 220 V260"/><text class="dg-sm" x="747.0" y="246.0" text-anchor="middle">77</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.92s" d="M773 240 H821" marker-end="url(#bta)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.92s" d="M773 240 H823.5" marker-end="url(#bta)"/>
 <g class="v-in" style="--d:1.40s"><rect class="dg-box" x="826" y="220" width="92" height="40" rx="4"/><text class="dg-sm" x="849.0" y="246.0" text-anchor="middle">85</text><path class="dg-line" d="M872 220 V260"/><text class="dg-sm" x="895.0" y="246.0" text-anchor="middle">92</text></g>
 <g class="v-in" style="--d:2.40s"><text class="dg-sm" x="12" y="296">search for 41: 41 &lt; 50, go left (1); 41 ≥ 35, take the right pointer (2); found in the leaf (3)</text><text class="dg-xs" x="12" y="322">leaves are linked in key order, so a range search follows the arrows</text></g>
 </svg>
@@ -443,20 +443,20 @@ Seq Scan on big_takes
 <svg style="--dg-k:1" viewBox="0 0 1000 330" role="img" aria-labelledby="slt sld">
 <title id="slt">Inserting 38 into a full leaf: the leaf splits and 41 is copied up</title>
 <desc id="sld">Before, on the left: a parent node holding 20 and 35, and below it the leaf 35, 41, 46, which is full at three keys. Key 38 belongs in that leaf. After, on the right: the leaf has split into two half-full leaves, 35 and 38, and 41 and 46, linked to each other. The first key of the new leaf, 41, is copied up into the parent, which now holds 20, 35 and 41. If the parent had been full it would split the same way, and a split of the root adds a new level at the top, so every leaf stays at the same depth.</desc>
-<defs><marker id="sla" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="sla" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker><marker id="sla-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <g class="v-in" style="--d:0.10s"><text class="dg-sm-b" x="10" y="24">before: insert 38</text></g>
 <g class="v-in" style="--d:0.20s"><rect class="dg-box" x="110" y="50" width="92" height="40" rx="4"/><text class="dg-sm" x="133.0" y="76.0" text-anchor="middle">20</text><path class="dg-line" d="M156 50 V90"/><text class="dg-sm" x="179.0" y="76.0" text-anchor="middle">35</text></g>
 <path class="dg-line v-in" style="--d:0.30s" d="M202 90 L215 150"/>
 <g class="v-in" style="--d:0.40s"><rect class="dg-warn" x="150" y="150" width="138" height="40" rx="4"/><text class="dg-sm" x="173.0" y="176.0" text-anchor="middle">35</text><path class="dg-line" d="M196 150 V190"/><text class="dg-sm" x="219.0" y="176.0" text-anchor="middle">41</text><path class="dg-line" d="M242 150 V190"/><text class="dg-sm" x="265.0" y="176.0" text-anchor="middle">46</text><text class="dg-xs" x="219" y="220" text-anchor="middle">full: 3 keys</text></g>
 <g class="v-in" style="--d:0.70s"><rect class="dg-box-t" x="40" y="150" width="56" height="40" rx="4"/><text class="dg-sm-b" x="68" y="176" text-anchor="middle">38</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:0.90s" d="M98 170 H144" marker-end="url(#sla)"/>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.40s" d="M400 170 H470" marker-end="url(#sla)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:0.90s" d="M98 170 H147.5" marker-end="url(#sla)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.40s" d="M400 170 H470" marker-end="url(#sla-161)"/>
 <g class="v-in" style="--d:1.60s"><text class="dg-sm-b" x="520" y="24">after: split, and copy 41 up</text></g>
 <g class="v-in" style="--d:1.80s"><rect class="dg-box" x="620" y="50" width="138" height="40" rx="4"/><text class="dg-sm" x="643.0" y="76.0" text-anchor="middle">20</text><path class="dg-line" d="M666 50 V90"/><text class="dg-sm" x="689.0" y="76.0" text-anchor="middle">35</text><path class="dg-line" d="M712 50 V90"/><text class="dg-sm-b dg-teal" x="735.0" y="76.0" text-anchor="middle">41</text><path class="dg-line-t" d="M722 83 H748"/></g>
 <path class="dg-line v-in" style="--d:2.00s" d="M712 90 L600 150"/><path class="dg-line v-in" style="--d:2.00s" d="M758 90 L840 150"/>
 <g class="v-in" style="--d:2.20s"><rect class="dg-ok" x="554" y="150" width="92" height="40" rx="4"/><text class="dg-sm" x="577.0" y="176.0" text-anchor="middle">35</text><path class="dg-line" d="M600 150 V190"/><text class="dg-sm-b dg-teal" x="623.0" y="176.0" text-anchor="middle">38</text><path class="dg-line-t" d="M610 183 H636"/></g>
 <g class="v-in" style="--d:2.40s"><rect class="dg-ok" x="794" y="150" width="92" height="40" rx="4"/><text class="dg-sm" x="817.0" y="176.0" text-anchor="middle">41</text><path class="dg-line" d="M840 150 V190"/><text class="dg-sm" x="863.0" y="176.0" text-anchor="middle">46</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:2.60s" d="M648 170 H788" marker-end="url(#sla)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.60s" d="M648 170 H791.5" marker-end="url(#sla)"/>
 <g class="v-in" style="--d:3.00s"><text class="dg-sm" x="10" y="270">A full leaf splits into two half-full leaves, and the first key of the new one goes up as a divider.</text><text class="dg-sm" x="10" y="298">A full parent splits the same way. When the root splits, the tree grows one level, at the top.</text></g>
 </svg>
       <figcaption><strong>Figure 10.5.</strong> A leaf that overflows splits in two, and a divider goes up to the parent. The tree only grows at the root, so every leaf stays at the same depth.</figcaption>
@@ -505,8 +505,8 @@ Seq Scan on big_takes
 <span class="c">-- helps: WHERE lower(name) = 'sage chen'</span></pre>
       <ul>
         <li>A two-column index is sorted like a phone book: by the first column, then by the second within it.</li>
-        <li>So it serves the first column alone, or both. For the second alone, the matches are scattered through it, and PostgreSQL can at best read the whole index.</li>
-        <li>An index stores values as they are. A condition on <code>lower(name)</code> needs an index on <code>lower(name)</code>.</li>
+        <li>So it serves the first column alone, or both. For the second alone, the matches are scattered: PostgreSQL up to 17 reads the whole index; 18 can skip from one course_id to the next.</li>
+        <li>Put the column tested with = first, the one with a range second. A condition on <code>lower(name)</code> needs an index on <code>lower(name)</code>; <code>LIKE '%47'</code> has no starting point in any order.</li>
       </ul>
     </div>
     <p><a class="try" href="playground.html#indexes">Playground examples 4.2 and 4.3</a></p>
@@ -542,20 +542,16 @@ Seq Scan on big_takes
   <div class="slide-main">
     <p>Week 15 teaches these in full, and Lab 9 uses them. Meet the terms now, next to the indexes they depend on.</p>
     <div class="cols-2">
-      <pre class="code"><span class="k">CREATE</span> <span class="k">TABLE</span> room (
-  name   text <span class="k">PRIMARY</span> <span class="k">KEY</span>,
-  extras jsonb          <span class="c">-- a different shape in each row</span>
-);
-
+      <pre class="code"><span class="c">-- extras is jsonb: a different shape in each row</span>
 <span class="k">SELECT</span> name, extras -&gt;&gt; <span class="s">'seats'</span> <span class="k">AS</span> seats   <span class="c">-- -&gt;&gt; gives text</span>
 <span class="k">FROM</span> room
 <span class="k">WHERE</span> extras @&gt; <span class="s">'{"equipment": ["projector"]}'</span>;  <span class="c">-- contains</span>
 
 <span class="k">CREATE</span> <span class="k">INDEX</span> <span class="k">ON</span> room <span class="k">USING</span> GIN (extras);</pre>
       <ul>
-        <li><strong>Fixed shape.</strong> Every row of a table has the same columns; documents need not. Inside a document the database checks no types, keys or NOT NULL: your program must.</li>
-        <li><strong>Embed or reference.</strong> Copy data into the document that reads it, or store it once and keep its key. Embedding saves a join, but an update must change every copy, and changing one field rewrites the whole document.</li>
-        <li><strong>Shard key.</strong> When data is split over several machines, the column that decides which machine holds a row. A query that names it goes to one machine; a join or a transaction across machines costs more.</li>
+        <li><strong>Document.</strong> Any shape in each row; the database checks no keys or types inside it.</li>
+        <li><strong>Embed or reference.</strong> Copy data into the document, or store it once and keep its key.</li>
+        <li><strong>Shard key.</strong> The column that decides which machine holds a row.</li>
       </ul>
     </div>
   </div>
@@ -633,7 +629,7 @@ Seq Scan on big_takes
         <h3>Read</h3>
         <ul>
           <li>Chapter 13 (data storage structures), sections 13.1 to 13.5.</li>
-          <li>Chapter 14 (indexing), sections 14.1 to 14.3, 14.6 and 14.7.</li>
+          <li>Chapter 14 (indexing), sections 14.1 to 14.3 and 14.5 to 14.7.</li>
         </ul>
       </div>
       <div>
@@ -677,6 +673,7 @@ Seq Scan on big_takes
 
 </main>
 </div>
+<script src="../../assets/motion.js"></script>
 <script src="../../assets/deck.js"></script>
 </body>
 </html>

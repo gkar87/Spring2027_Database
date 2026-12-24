@@ -82,24 +82,24 @@
 <svg style="--dg-k:1" viewBox="0 0 1000 300" role="img" aria-labelledby="qst qsd">
 <title id="qst">From SQL text to result rows: parse, optimize, evaluate</title>
 <desc id="qsd">Five boxes from left to right, joined by arrows. The SQL text goes to the parser, which checks the syntax and the names and translates the query into a relational algebra expression. The optimizer turns that expression into an execution plan, choosing among many equivalent plans with the help of statistics about the tables. The executor runs the plan, reading pages through the buffer pool, and returns the result rows. Under each step, what shows it: a syntax error comes from the parser, EXPLAIN shows the optimizer&#x27;s plan, and EXPLAIN ANALYZE shows what the executor did.</desc>
-<defs><marker id="qsa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="qsa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker><marker id="qsa-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <g class="v-in" style="--d:0.10s"><rect class="dg-box-m" x="10" y="60" width="150" height="60" rx="6"/><text class="dg-sm-b" x="85.0" y="97" text-anchor="middle">SQL text</text></g>
 <g class="v-in" style="--d:0.60s"><rect class="dg-box" x="210" y="60" width="150" height="60" rx="6"/><text class="dg-sm-b" x="285.0" y="97" text-anchor="middle">Parser</text></g>
 <g class="v-in" style="--d:1.10s"><rect class="dg-box-t" x="420" y="60" width="160" height="60" rx="6"/><text class="dg-sm-b" x="500.0" y="97" text-anchor="middle">Optimizer</text></g>
 <g class="v-in" style="--d:1.60s"><rect class="dg-box" x="640" y="60" width="150" height="60" rx="6"/><text class="dg-sm-b" x="715.0" y="97" text-anchor="middle">Executor</text></g>
 <g class="v-in" style="--d:2.10s"><rect class="dg-box-m" x="850" y="60" width="140" height="60" rx="6"/><text class="dg-sm-b" x="920.0" y="97" text-anchor="middle">Result rows</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:0.40s" d="M162 90 H206" marker-end="url(#qsa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:0.40s" d="M162 90 H207.5" marker-end="url(#qsa-161)"/>
 <g class="v-in" style="--d:0.50s"><text class="dg-xs" x="185.0" y="50" text-anchor="middle">query</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:0.90s" d="M362 90 H416" marker-end="url(#qsa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:0.90s" d="M362 90 H417.5" marker-end="url(#qsa-161)"/>
 <g class="v-in" style="--d:1.00s"><text class="dg-xs" x="390.0" y="50" text-anchor="middle">algebra</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.40s" d="M582 90 H636" marker-end="url(#qsa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.40s" d="M582 90 H637.5" marker-end="url(#qsa-161)"/>
 <g class="v-in" style="--d:1.50s"><text class="dg-xs" x="610.0" y="50" text-anchor="middle">plan</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.90s" d="M792 90 H846" marker-end="url(#qsa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.90s" d="M792 90 H847.5" marker-end="url(#qsa-161)"/>
 <g class="v-in" style="--d:2.00s"><text class="dg-xs" x="820.0" y="50" text-anchor="middle">rows</text></g>
 <g class="v-in" style="--d:2.40s"><rect class="dg-wash" x="420" y="170" width="160" height="46" rx="4"/><text class="dg-xs" x="500" y="198" text-anchor="middle">statistics</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:2.50s" d="M500 168 V124" marker-end="url(#qsa)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.50s" d="M500 168 V122.5" marker-end="url(#qsa)"/>
 <g class="v-in" style="--d:2.70s"><rect class="dg-wash" x="640" y="170" width="150" height="46" rx="4"/><text class="dg-xs" x="715" y="198" text-anchor="middle">pages, via buffers</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:2.80s" d="M715 168 V124" marker-end="url(#qsa)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.80s" d="M715 168 V122.5" marker-end="url(#qsa)"/>
 <g class="v-in" style="--d:3.20s"><text class="dg-xs" x="285" y="260" text-anchor="middle">syntax errors</text><text class="dg-xs dg-mono" x="500" y="260" text-anchor="middle">EXPLAIN</text><text class="dg-xs dg-mono" x="715" y="260" text-anchor="middle">EXPLAIN ANALYZE</text><text class="dg-xs" x="285" y="284" text-anchor="middle">come from here</text><text class="dg-xs" x="500" y="284" text-anchor="middle">shows this plan</text><text class="dg-xs" x="715" y="284" text-anchor="middle">shows what it did</text></g>
 </svg>
       <figcaption><strong>Figure 11.1.</strong> The parser checks and translates; the optimizer picks a plan from many equivalent ones; the executor runs it.</figcaption>
@@ -118,7 +118,7 @@
   <div class="slide-main">
     <div class="cols-2">
       <ul>
-        <li>The textbook counts <strong>block transfers</strong> (<em>b</em>) and <strong>seeks</strong> (<em>S</em>): cost = <em>b</em> × t<sub>T</sub> + <em>S</em> × t<sub>S</sub>.</li>
+        <li>The textbook counts <strong>block transfers</strong> (<em>b</em>) and <strong>seeks</strong> (<em>S</em>): cost = <em>b</em> × t<sub>T</sub> + <em>S</em> × t<sub>S</sub>, the time of one transfer and of one seek.</li>
         <li>On an SSD seeks are cheap, so today we count pages read and written, as EXPLAIN's <code>BUFFERS</code> does.</li>
         <li>CPU work matters too, but reading pages usually dominates.</li>
         <li>Worst case, memory holds only a few pages; best case, everything is already in the buffer pool.</li>
@@ -211,7 +211,7 @@ Bitmap Heap Scan on big_takes
 <svg style="--dg-k:1" viewBox="0 0 1000 360" role="img" aria-labelledby="est esd">
 <title id="est">External sort-merge of 12 pages with 3 pages of memory</title>
 <desc id="esd">Four columns, left to right. First, the input: 12 pages in no order. Second, run creation: the sort reads 3 pages at a time, as many as fit in memory, sorts them, and writes them out as one sorted run, giving 4 runs of 3 pages. Third, merge pass 1: with 3 pages of memory, 2 runs are merged at a time, one input page from each and one output page, giving 2 runs of 6 pages. Fourth, merge pass 2: the last 2 runs are merged into one sorted result of 12 pages. Each pass reads and writes every page once.</desc>
-<defs><marker id="esa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="esa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker><marker id="esa-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <g class="v-in" style="--d:0.20s"><text class="dg-sm-b" x="20" y="26">input, unsorted</text></g>
 <rect class="dg-box-m v-in" style="--d:0.30s" x="20" y="42" width="150" height="16" rx="2"/>
 <rect class="dg-box-m v-in" style="--d:0.38s" x="20" y="60" width="150" height="16" rx="2"/>
@@ -242,7 +242,7 @@ Bitmap Heap Scan on big_takes
 <rect class="dg-box-t v-in" style="--d:1.54s" x="270" y="240" width="150" height="16" rx="2"/>
 <rect class="dg-box-t v-in" style="--d:1.54s" x="270" y="258" width="150" height="16" rx="2"/>
 <g class="v-in" style="--d:1.64s"><text class="dg-xs" x="430" y="254.0">run 4</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.00s" d="M230 150 H262" marker-end="url(#esa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.00s" d="M230 150 H267.5" marker-end="url(#esa-161)"/>
 <g class="v-in" style="--d:2.20s"><text class="dg-sm-b" x="520" y="26">merge pass 1</text></g>
 <rect class="dg-box-t v-in" style="--d:2.30s" x="520" y="42" width="150" height="16" rx="2"/>
 <rect class="dg-box-t v-in" style="--d:2.30s" x="520" y="60" width="150" height="16" rx="2"/>
@@ -258,7 +258,7 @@ Bitmap Heap Scan on big_takes
 <rect class="dg-box-t v-in" style="--d:2.38s" x="520" y="228" width="150" height="16" rx="2"/>
 <rect class="dg-box-t v-in" style="--d:2.38s" x="520" y="246" width="150" height="16" rx="2"/>
 <g class="v-in" style="--d:2.48s"><text class="dg-xs" x="680" y="215.0">run 2</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:2.00s" d="M480 150 H512" marker-end="url(#esa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:2.00s" d="M480 150 H512" marker-end="url(#esa-161)"/>
 <g class="v-in" style="--d:3.20s"><text class="dg-sm-b" x="770" y="26">merge pass 2</text></g>
 <rect class="dg-ok v-in" style="--d:3.30s" x="770" y="42" width="150" height="16" rx="2"/>
 <rect class="dg-ok v-in" style="--d:3.30s" x="770" y="60" width="150" height="16" rx="2"/>
@@ -273,7 +273,7 @@ Bitmap Heap Scan on big_takes
 <rect class="dg-ok v-in" style="--d:3.30s" x="770" y="222" width="150" height="16" rx="2"/>
 <rect class="dg-ok v-in" style="--d:3.30s" x="770" y="240" width="150" height="16" rx="2"/>
 <g class="v-in" style="--d:3.40s"><text class="dg-xs" x="930" y="155.0">sorted</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:3.00s" d="M730 150 H762" marker-end="url(#esa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:3.00s" d="M730 150 H767.5" marker-end="url(#esa-161)"/>
 <g class="v-in" style="--d:3.60s"><text class="dg-sm" x="20" y="318">b = 12 pages, M = 3 pages: ⌈12 / 3⌉ = 4 runs, then ⌈log₂ 4⌉ = 2 merge passes, merging M − 1 = 2 runs at a time.</text><text class="dg-sm" x="20" y="346">Every pass reads and writes all 12 pages: 12 × (2 × 2 + 1) = 60 page transfers, not counting the final write.</text></g>
 </svg>
       <figcaption><strong>Figure 11.2.</strong> External sort-merge: sort memory-sized runs, then merge M − 1 runs at a time until one is left.</figcaption>
@@ -397,14 +397,14 @@ Sort Method: top-N heapsort</pre>
 <svg style="--dg-k:1" viewBox="0 0 1000 340" role="img" aria-labelledby="hjt hjd">
 <title id="hjt">A hash join: build a hash table on the smaller input, then probe it</title>
 <desc id="hjd">Left: the build input, four students, each hashed on student_no mod 3 into a bucket of an in-memory hash table: bucket 0 holds Quinn (9) and Kai (3); bucket 1 is empty; bucket 2 holds Avery (5) and Sage (8). Right: the probe input, the enrollments, read one at a time. The enrollment 3, CS-190 hashes to bucket 0 and is compared with only Quinn and Kai; it matches Kai and the pair is returned. The enrollment 7, MA-201 hashes to bucket 1, which is empty, so it is dropped with no comparison. Each input is read once.</desc>
-<defs><marker id="hja" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="hja" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker><marker id="hja-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <g class="v-in" style="--d:0.10s"><text class="dg-sm-b" x="20" y="26">1. build: the smaller input</text></g>
 <g class="v-in" style="--d:0.20s"><rect class="dg-box" x="20" y="42" width="150" height="32" rx="3"/><text class="dg-xs dg-mono" x="32" y="63">5  Avery</text></g>
 <g class="v-in" style="--d:0.32s"><rect class="dg-box" x="20" y="82" width="150" height="32" rx="3"/><text class="dg-xs dg-mono" x="32" y="103">9  Quinn</text></g>
 <g class="v-in" style="--d:0.44s"><rect class="dg-box" x="20" y="122" width="150" height="32" rx="3"/><text class="dg-xs dg-mono" x="32" y="143">3  Kai</text></g>
 <g class="v-in" style="--d:0.56s"><rect class="dg-box" x="20" y="162" width="150" height="32" rx="3"/><text class="dg-xs dg-mono" x="32" y="183">8  Sage</text></g>
 <g class="v-in" style="--d:0.90s"><text class="dg-xs" x="250" y="92" text-anchor="middle">hash on</text><text class="dg-xs" x="250" y="110" text-anchor="middle">student_no mod 3</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:0.90s" d="M176 124 H322" marker-end="url(#hja)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:0.90s" d="M176 124 H327.5" marker-end="url(#hja-161)"/>
 <g class="v-in" style="--d:1.20s"><text class="dg-sm-b" x="330" y="26">hash table, in memory</text></g>
 <g class="v-in" style="--d:1.30s"><rect class="dg-ok" x="330" y="42" width="260" height="42" rx="3"/><text class="dg-xs" x="342" y="68">bucket 0</text><text class="dg-xs dg-mono" x="430" y="68">Quinn 9, Kai 3</text></g>
 <g class="v-in" style="--d:1.45s"><rect class="dg-box-t" x="330" y="94" width="260" height="42" rx="3"/><text class="dg-xs" x="342" y="120">bucket 1</text><text class="dg-xs dg-mono" x="430" y="120">empty</text></g>
@@ -412,7 +412,7 @@ Sort Method: top-N heapsort</pre>
 <g class="v-in" style="--d:2.00s"><text class="dg-sm-b" x="680" y="26">2. probe: each enrollment, once</text></g>
 <g class="v-in" style="--d:2.20s"><rect class="dg-ok" x="680" y="42" width="140" height="32" rx="3"/><text class="dg-xs dg-mono" x="692" y="63">3  CS-190</text><text class="dg-xs dg-txt-ok" x="680" y="96">→ bucket 0: matches Kai ✓</text></g>
 <g class="v-in" style="--d:2.80s"><rect class="dg-box" x="680" y="112" width="140" height="32" rx="3"/><text class="dg-xs dg-mono" x="692" y="133">7  MA-201</text><text class="dg-xs" x="680" y="166">→ bucket 1: empty, dropped</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:2.40s" d="M676 58 C640 58, 630 62, 596 62" marker-end="url(#hja)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.40s" d="M676 58 C640 58, 630 62, 592.5 62" marker-end="url(#hja)"/>
 <g class="v-in" style="--d:3.40s"><text class="dg-sm" x="20" y="260">Each input is read once: 76 + 736 = 812 pages for the real tables. The build side is read whole before the first probe.</text><text class="dg-sm" x="20" y="290">If the hash table does not fit in work_mem, both inputs are first split into partitions on disk (batches),</text><text class="dg-sm" x="20" y="316">and each pair of partitions is joined in turn: about three times as many page reads and writes.</text></g>
 </svg>
       <figcaption><strong>Figure 11.3.</strong> A hash join reads each input once. Only rows in the same bucket are ever compared.</figcaption>
@@ -447,19 +447,19 @@ Sort Method: top-N heapsort</pre>
 <path class="dg-line-q" d="M810 34 V262"/>
 <text class="dg-xs" x="810.0" y="284" text-anchor="middle">10⁷</text>
 <text class="dg-xs" x="250" y="312">pages read (each line is ten times the last)</text>
-<g class="v-in" style="--d:0.20s"><text class="dg-sm-b" x="10" y="55">nested loop</text><text class="dg-xs" x="10" y="74">n(r) × b(s) + b(r)</text></g>
+<g class="v-in" style="--d:0.20s"><text class="dg-sm-b" x="10" y="55">nested loop</text><text class="dg-xs" x="10" y="74">nᵣ × bₛ + bᵣ</text></g>
 <rect class="dg-bar-a v-grow" style="--d:0.30s" x="250" y="42" width="549" height="26" rx="2"/>
 <g class="v-in" style="--d:0.60s"><text class="dg-xs" x="807.3505839101543" y="61" style="paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round">7,360,076 (formula)</text></g>
-<g class="v-in" style="--d:0.60s"><text class="dg-sm-b" x="10" y="100">indexed nested loop</text><text class="dg-xs" x="10" y="119">b(s) + n(s) × 3</text></g>
+<g class="v-in" style="--d:0.60s"><text class="dg-sm-b" x="10" y="100">indexed nested loop</text><text class="dg-xs" x="10" y="119">bₛ + nₛ × 3</text></g>
 <rect class="dg-bar v-grow" style="--d:0.70s" x="250" y="87" width="438" height="26" rx="2"/>
 <g class="v-in" style="--d:1.00s"><text class="dg-xs" x="696.2548335205471" y="106" style="paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round">300,736 (measured)</text></g>
-<g class="v-in" style="--d:1.00s"><text class="dg-sm-b" x="10" y="145">block nested loop</text><text class="dg-xs" x="10" y="164">b(r) × b(s) + b(r)</text></g>
+<g class="v-in" style="--d:1.00s"><text class="dg-sm-b" x="10" y="145">block nested loop</text><text class="dg-xs" x="10" y="164">bᵣ × bₛ + bᵣ</text></g>
 <rect class="dg-bar-a v-grow" style="--d:1.10s" x="250" y="132" width="380" height="26" rx="2"/>
 <g class="v-in" style="--d:1.40s"><text class="dg-xs" x="637.8624864111874" y="151" style="paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round">56,012 (formula)</text></g>
-<g class="v-in" style="--d:1.40s"><text class="dg-sm-b" x="10" y="190">merge join</text><text class="dg-xs" x="10" y="209">b(r) + b(s), plus two sorts</text></g>
+<g class="v-in" style="--d:1.40s"><text class="dg-sm-b" x="10" y="190">merge join</text><text class="dg-xs" x="10" y="209">bᵣ + bₛ, plus two sorts</text></g>
 <rect class="dg-bar v-grow" style="--d:1.50s" x="250" y="177" width="233" height="26" rx="2"/>
 <g class="v-in" style="--d:1.80s"><text class="dg-xs" x="490.764482339294" y="196" style="paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round">812 (measured)</text></g>
-<g class="v-in" style="--d:1.80s"><text class="dg-sm-b" x="10" y="235">hash join</text><text class="dg-xs" x="10" y="254">b(r) + b(s)</text></g>
+<g class="v-in" style="--d:1.80s"><text class="dg-sm-b" x="10" y="235">hash join</text><text class="dg-xs" x="10" y="254">bᵣ + bₛ</text></g>
 <rect class="dg-bar v-grow" style="--d:1.90s" x="250" y="222" width="233" height="26" rx="2"/>
 <g class="v-in" style="--d:2.20s"><text class="dg-xs" x="490.764482339294" y="241" style="paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round">812 (measured)</text></g>
 </svg>
@@ -489,14 +489,14 @@ Sort Method: top-N heapsort</pre>
       <thead><tr><th scope="col">SQL</th><th scope="col">By hashing</th><th scope="col">By sorting</th></tr></thead>
       <tbody>
         <tr><td><code>GROUP BY</code>, aggregates</td><td><code>HashAggregate</code></td><td><code>GroupAggregate</code> over a <code>Sort</code></td></tr>
-        <tr><td><code>DISTINCT</code>, <code>UNION</code></td><td><code>HashAggregate</code>, <code>HashSetOp</code></td><td><code>Unique</code> over a <code>Sort</code></td></tr>
-        <tr><td><code>NOT EXISTS</code>, <code>EXCEPT</code></td><td><code>Hash Anti Join</code></td><td><code>Merge Anti Join</code></td></tr>
+        <tr><td><code>DISTINCT</code>, <code>UNION</code></td><td><code>HashAggregate</code></td><td><code>Unique</code> over a <code>Sort</code></td></tr>
+        <tr><td><code>NOT EXISTS</code></td><td><code>Hash Anti Join</code></td><td><code>Merge Anti Join</code></td></tr>
         <tr><td><code>LEFT JOIN</code></td><td><code>Hash Left Join</code></td><td><code>Merge Left Join</code></td></tr>
       </tbody>
     </table>
     </div>
     <ul>
-      <li>Grouping is a join of a table with itself on the group key: bring equal values together, by hash or by order.</li>
+      <li>Grouping needs what a join needs: equal values brought together, by hash or by order.</li>
       <li><code>SELECT course_id, count(*) FROM big_takes GROUP BY course_id</code>: 10 groups, so a hash table of 10 entries.</li>
     </ul>
     <p><a class="try" href="playground.html#other">Playground examples 4.1 and 4.2</a></p>
@@ -541,20 +541,20 @@ Sort Method: top-N heapsort</pre>
 <svg style="--dg-k:1" viewBox="0 0 1000 360" role="img" aria-labelledby="plt pld">
 <title id="plt">Rows on demand: a LIMIT over a scan, and over a sort</title>
 <desc id="pld">Two plan trees side by side, read from the top. Left: Limit 5 over Seq Scan on big_takes. The limit asks the scan for the next row five times, then stops asking; the scan returns 5 rows and reads 2 pages. Right: Limit 5 over Sort over Seq Scan. The limit asks the sort for its first row, but the sort cannot answer until it has seen every row, so it asks the scan 100,000 times and the scan reads all 736 pages. The scan is pipelined in both trees; the sort is a blocking step.</desc>
-<defs><marker id="pla" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="pla" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker><marker id="pla-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <g class="v-in" style="--d:0.10s"><rect class="dg-box-t" x="40" y="50" width="200" height="44" rx="4"/><text class="dg-sm-b" x="140" y="78" text-anchor="middle">Limit 5</text></g>
 <g class="v-in" style="--d:0.40s"><rect class="dg-box" x="40" y="140" width="200" height="44" rx="4"/><text class="dg-sm-b" x="140" y="168" text-anchor="middle">Seq Scan</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.40s" d="M110 94 V136" marker-end="url(#pla)"/>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.60s" d="M170 136 V96" marker-end="url(#pla)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.40s" d="M110 94 V137.5" marker-end="url(#pla)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.60s" d="M170 136 V96.5" marker-end="url(#pla-161)"/>
 <g class="v-in" style="--d:1.70s"><text class="dg-xs" x="252" y="116">asked 5 times; 2 pages read</text></g>
 <g class="v-in" style="--d:1.30s"><rect class="dg-box-t" x="530" y="50" width="200" height="44" rx="4"/><text class="dg-sm-b" x="630" y="78" text-anchor="middle">Limit 5</text></g>
 <g class="v-in" style="--d:1.60s"><rect class="dg-warn" x="530" y="140" width="200" height="44" rx="4"/><text class="dg-sm-b" x="630" y="168" text-anchor="middle">Sort</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:2.60s" d="M600 94 V136" marker-end="url(#pla)"/>
-<path class="dg-line v-draw" pathLength="1" style="--d:2.80s" d="M660 136 V96" marker-end="url(#pla)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.60s" d="M600 94 V137.5" marker-end="url(#pla)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:2.80s" d="M660 136 V96.5" marker-end="url(#pla-161)"/>
 <g class="v-in" style="--d:2.90s"><text class="dg-xs" x="742" y="116">first row only after all are in</text></g>
 <g class="v-in" style="--d:1.90s"><rect class="dg-box" x="530" y="230" width="200" height="44" rx="4"/><text class="dg-sm-b" x="630" y="258" text-anchor="middle">Seq Scan</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:3.00s" d="M600 184 V226" marker-end="url(#pla)"/>
-<path class="dg-line v-draw" pathLength="1" style="--d:3.20s" d="M660 226 V186" marker-end="url(#pla)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:3.00s" d="M600 184 V227.5" marker-end="url(#pla)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:3.20s" d="M660 226 V186.5" marker-end="url(#pla-161)"/>
 <g class="v-in" style="--d:3.30s"><text class="dg-xs" x="742" y="206">asked 100,000 times; 736 pages</text></g>
 <g class="v-in" style="--d:3.60s"><text class="dg-xs" x="40" y="316">teal arrow: next() asks for a row; black arrow: a row comes back</text><text class="dg-sm" x="40" y="344">A sort, and the build side of a hash join, must take in every row first: they block the pipeline.</text></g>
 </svg>
@@ -692,6 +692,7 @@ Hash Join (actual rows=10000 loops=1)
 
 </main>
 </div>
+<script src="../../assets/motion.js"></script>
 <script src="../../assets/deck.js"></script>
 </body>
 </html>

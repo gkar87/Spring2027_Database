@@ -49,7 +49,7 @@
    - Schema map: [data-schema-map] SVG whose tables are buttons; hovering or
      focusing one lights up its foreign keys, pressing it peeks at its rows.
    - Animated figures: <figure class="fig-anim"> plays when scrolled into
-     view and gets a Replay button.
+     view and gets motion.js's player (play, step, speed).
 
    Accessibility
    -------------
@@ -1613,8 +1613,20 @@ export function phoneScroll(fig, scale) {
 function animFigures() {
   const figs = document.querySelectorAll("figure.fig-anim");
   figs.forEach(f => phoneScroll(f, f.matches("[data-schema-map]") ? 0.8 : 0.75));
-  const play = f => { f.classList.remove("is-playing"); void f.offsetWidth; f.classList.add("is-playing"); };
+  const players = new Map();
+  const play = f => {
+    f.classList.remove("is-playing"); void f.offsetWidth; f.classList.add("is-playing");
+    if (players.has(f)) players.get(f).start(f);
+  };
   figs.forEach(f => {
+    if (window.FigureMotion && !reduced) {
+      // motion.js: play or pause, one step at a time, speed
+      const p = window.FigureMotion.createPlayer();
+      p.bar.classList.add("mp--page");
+      players.set(f, p);
+      f.appendChild(p.bar);
+      return;
+    }
     const b = el("button", { type: "button", class: "btn btn--small fig-replay" }, "Replay animation");
     b.addEventListener("click", () => play(f));
     f.appendChild(b);

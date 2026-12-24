@@ -198,7 +198,7 @@
 <svg style="--dg-k:1" viewBox="0 0 1000 290" role="img" aria-labelledby="lot lod">
 <title id="lot">Splitting inst_dept on building loses information</title>
 <desc id="lod">Left, the part ib with columns name and building: Avery Chen, Hale; Maria Lopez, Hale. Middle, the part bd with columns building and dept_name: Hale, Comp. Sci.; Hale, Mathematics. Right, their natural join on building has four rows: Avery Chen, Comp. Sci., marked true; Avery Chen, Mathematics, marked not a fact; Maria Lopez, Comp. Sci., marked not a fact; Maria Lopez, Mathematics, marked true. Building is not a key of either part, so the join pairs every Hale instructor with every Hale department. The extra rows are wrong facts, and the join can no longer tell which department each instructor is in.</desc>
-<defs><marker id="loa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d232b"/></marker></defs>
+<defs><marker id="loa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#1d232b"/></marker><marker id="loa-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <text class="dg-sm-b" x="10" y="40">ib</text>
 <rect class="dg-box" x="10" y="50" width="220" height="90"/>
 <rect class="dg-box-m" x="10" y="50" width="220" height="30"/>
@@ -228,7 +228,7 @@
 <text class="dg-xs" x="358" y="130">Mathematics</text>
 </g>
 <g class="v-in" style="--d:0.90s"><text class="dg-sm-b" x="240" y="98" text-anchor="middle">⋈</text><text class="dg-xs" x="240" y="168" text-anchor="middle">join on building</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.00s" d="M490 95 H540" marker-end="url(#loa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.00s" d="M490 95 H540" marker-end="url(#loa-161)"/>
 <text class="dg-sm-b" x="560" y="40">ib ⋈ bd</text>
 <rect class="dg-box" x="560" y="50" width="420" height="150"/>
 <rect class="dg-box-m" x="560" y="50" width="420" height="30"/>
@@ -586,7 +586,7 @@ return result        -- this is α+</pre>
         <p>In <code>instructor(id, name, salary, dept_name)</code> the only left side is <code>id</code>, a key. In <code>department(dept_name, building, budget)</code> it is <code>dept_name</code>, its key.</p>
       </div>
     </div>
-    <p>In practice: check the dependencies in <var>F</var>. If each one's left side is a superkey of the table, the table is in BCNF.</p>
+    <p>In practice: check the dependencies in <var>F</var>. If each one's left side is a superkey of the table, the table is in BCNF. After a split, also test the dependencies F <em>implies</em> in each part, using closures.</p>
   </div>
   
 </section>
@@ -599,15 +599,15 @@ return result        -- this is α+</pre>
 <svg style="--dg-k:1" viewBox="0 0 1000 380" role="img" aria-labelledby="btt btd">
 <title id="btt">Decomposing takes_flat into BCNF in two splits</title>
 <desc id="btd">At the top, takes_flat with id, name, dept_name, course_id, title, credits, semester, year and grade. It breaks BCNF on id determines name, dept_name, because id is not a superkey. First split: the student part (id, name, dept_name), key id, which is in BCNF, and the rest (id, course_id, title, credits, semester, year, grade). The rest breaks BCNF on course_id determines title, credits. Second split: the course part (course_id, title, credits), key course_id, and the enrollment part (id, course_id, semester, year, grade), key id, course_id, semester, year. The three leaves, outlined in teal and marked BCNF, are the result.</desc>
-<defs><marker id="bta" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d232b"/></marker></defs>
+<defs><marker id="bta" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#1d232b"/></marker><marker id="bta-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <g class="v-in" style="--d:0.10s"><rect class="dg-box" x="120" y="10" width="760" height="58" rx="6"/><text class="dg-xs dg-mono" x="132" y="34">takes_flat(id, name, dept_name, course_id, title, credits, semester, year, grade)</text><text class="dg-xs dg-card" x="132" y="57">✗ id → name, dept_name breaks BCNF: id is not a superkey</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:0.70s" d="M330 70 L190 132" marker-end="url(#bta)"/>
-<path class="dg-line v-draw" pathLength="1" style="--d:0.70s" d="M640 70 L700 132" marker-end="url(#bta)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:0.70s" d="M330 70 L183.25 134.99" marker-end="url(#bta-161)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:0.70s" d="M640 70 L702.13 134.2" marker-end="url(#bta-161)"/>
 <g class="v-in" style="--d:0.90s"><text class="dg-xs" x="200" y="100" text-anchor="end">split on id</text></g>
 <g class="v-in" style="--d:1.10s"><rect class="dg-box-t" x="10" y="136" width="330" height="58" rx="6"/><text class="dg-xs dg-mono" x="22" y="160">(id, name, dept_name)</text><text class="dg-xs dg-teal" x="22" y="183">✓ BCNF, key id</text></g>
 <g class="v-in" style="--d:1.40s"><rect class="dg-box" x="400" y="136" width="590" height="58" rx="6"/><text class="dg-xs dg-mono" x="412" y="160">(id, course_id, title, credits, semester, year, grade)</text><text class="dg-xs dg-card" x="412" y="183">✗ course_id → title, credits breaks BCNF</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:2.00s" d="M600 196 L480 258" marker-end="url(#bta)"/>
-<path class="dg-line v-draw" pathLength="1" style="--d:2.00s" d="M800 196 L840 258" marker-end="url(#bta)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:2.00s" d="M600 196 L474.48 260.85" marker-end="url(#bta-161)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:2.00s" d="M800 196 L841.23 259.9" marker-end="url(#bta-161)"/>
 <g class="v-in" style="--d:2.20s"><text class="dg-xs" x="515" y="222" text-anchor="end">split on course_id</text></g>
 <g class="v-in" style="--d:2.40s"><rect class="dg-box-t" x="300" y="262" width="330" height="58" rx="6"/><text class="dg-xs dg-mono" x="312" y="286">(course_id, title, credits)</text><text class="dg-xs dg-teal" x="312" y="309">✓ BCNF, key course_id</text></g>
 <g class="v-in" style="--d:2.70s"><rect class="dg-box-t" x="650" y="262" width="340" height="58" rx="6"/><text class="dg-xs dg-mono" x="662" y="286">(id, course_id, semester, year, grade)</text><text class="dg-xs dg-teal" x="662" y="309">✓ BCNF, key id, course_id, semester, year</text></g>
@@ -697,7 +697,7 @@ return result        -- this is α+</pre>
   <div class="slide-main">
     <div class="panel panel--definition">
       <span class="term">3NF</span>
-      <p>For every <var>α</var> → <var>β</var> in <var>F</var><sup>+</sup>: it is trivial, or <var>α</var> is a superkey, or each attribute of <var>β</var> − <var>α</var> is part of some candidate key. The third case is the only difference from BCNF.</p>
+      <p>For every <var>α</var> → <var>β</var> in <var>F</var><sup>+</sup>: it is trivial, or <var>α</var> is a superkey, or each attribute of <var>β</var> − <var>α</var> is <strong>prime</strong>: part of some candidate key. The third case is the only difference from BCNF.</p>
     </div>
     <div class="cols-2">
       <ol>
@@ -767,7 +767,7 @@ return result        -- this is α+</pre>
 <title id="nft">Each normal form is stricter than the one around it</title>
 <desc id="nfd">Five nested boxes. The outermost is 1NF: every value is atomic. Inside it, 2NF: no non-key attribute depends on part of a candidate key. Inside that, 3NF: for every dependency X determines A, X is a superkey or A is part of a candidate key. Inside that, BCNF: for every non-trivial dependency X determines Y, X is a superkey. Innermost, 4NF: the BCNF rule applied to multivalued dependencies too. A schema in an inner box is also in every box around it.</desc>
 <g class="v-in" style="--d:0.20s"><rect class="dg-box" x="10" y="10" width="980" height="380" rx="10"/><text class="dg-sm-b" x="26" y="37">1NF</text><text class="dg-sm" x="86" y="37">every value is atomic: no lists, no parts to parse</text></g>
-<g class="v-in" style="--d:0.70s"><rect class="dg-box" x="44" y="50" width="912" height="300" rx="10"/><text class="dg-sm-b" x="60" y="77">2NF</text><text class="dg-sm" x="120" y="77">no attribute depends on only part of a key</text></g>
+<g class="v-in" style="--d:0.70s"><rect class="dg-box" x="44" y="50" width="912" height="300" rx="10"/><text class="dg-sm-b" x="60" y="77">2NF</text><text class="dg-sm" x="120" y="77">no non-key attribute depends on part of a key</text></g>
 <g class="v-in" style="--d:1.20s"><rect class="dg-box-t" x="78" y="90" width="844" height="220" rx="10"/><text class="dg-sm-b" x="94" y="117">3NF</text><text class="dg-sm" x="154" y="117">X → A: X is a superkey, or A is part of a key</text></g>
 <g class="v-in" style="--d:1.70s"><rect class="dg-box-t" x="112" y="130" width="776" height="140" rx="10"/><text class="dg-sm-b" x="128" y="157">BCNF</text><text class="dg-sm" x="188" y="157">X → Y non-trivial: X is a superkey</text></g>
 <g class="v-in" style="--d:2.20s"><rect class="dg-box" x="146" y="170" width="708" height="60" rx="10"/><text class="dg-sm-b" x="162" y="197">4NF</text><text class="dg-sm" x="222" y="197">BCNF&#x27;s rule, for multivalued dependencies too</text></g>
@@ -777,7 +777,7 @@ return result        -- this is α+</pre>
     </figure>
     <div class="cols-2">
       <p><strong>2NF</strong> is mostly history: 3NF implies it, so we skip it.</p>
-      <p><strong>4NF</strong> handles independent lists in one table, like an instructor's children and phone numbers: every child is paired with every phone. Split them into two tables.</p>
+      <p><strong>4NF.</strong> An instructor's children and phones are independent lists: ID →→ child and ID →→ phone (<strong>multivalued dependencies</strong>). In one table every child pairs with every phone, so split it in two.</p>
     </div>
   </div>
   
@@ -881,6 +881,7 @@ return result        -- this is α+</pre>
 
 </main>
 </div>
+<script src="../../assets/motion.js"></script>
 <script src="../../assets/deck.js"></script>
 </body>
 </html>

@@ -119,7 +119,7 @@
       <div class="panel">
         <h3>Algebra to English</h3>
         <p>π<sub>id</sub>(student) − π<sub>s_id</sub>(advisor)</p>
-        <p>The ids of students with no advisor. Careful: the two sides have different attribute names, so strictly the right side needs ρ to rename s_id to id first.</p>
+        <p>The ids of students with no advisor. The two attribute names differ, which is fine: only the number of attributes and their types must match (week 2).</p>
       </div>
     </div>
   </div>
@@ -141,18 +141,18 @@
 <svg style="--dg-k:1" viewBox="0 0 1000 210" role="img" aria-labelledby="eot eod">
 <title id="eot">The order in which a SELECT query is evaluated</title>
 <desc id="eod">Six boxes from left to right, joined by arrows: FROM and JOIN build the rows; WHERE keeps rows whose condition is true; GROUP BY forms groups; HAVING keeps groups whose condition is true; SELECT computes the output columns, including window functions; ORDER BY sorts, and LIMIT cuts. Under the boxes: a column alias made in SELECT cannot be used in WHERE, GROUP BY or HAVING, because they run before it; ORDER BY can use it.</desc>
-<defs><marker id="eoa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="eoa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker><marker id="eoa-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <g class="v-in" style="--d:0.20s"><rect class="dg-box" x="10" y="20" width="146" height="80" rx="6"/><text class="dg-sm-b" x="22" y="52">FROM, JOIN</text><text class="dg-xs" x="22" y="80">build the rows</text></g>
 <g class="v-in" style="--d:0.60s"><rect class="dg-box-t" x="178" y="20" width="146" height="80" rx="6"/><text class="dg-sm-b" x="190" y="52">WHERE</text><text class="dg-xs" x="190" y="80">keep true rows</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:0.45s" d="M158 60 H174" marker-end="url(#eoa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:0.45s" d="M158 60 H175.5" marker-end="url(#eoa-161)"/>
 <g class="v-in" style="--d:1.00s"><rect class="dg-box" x="346" y="20" width="146" height="80" rx="6"/><text class="dg-sm-b" x="358" y="52">GROUP BY</text><text class="dg-xs" x="358" y="80">form groups</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:0.85s" d="M326 60 H342" marker-end="url(#eoa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:0.85s" d="M326 60 H343.5" marker-end="url(#eoa-161)"/>
 <g class="v-in" style="--d:1.40s"><rect class="dg-box-t" x="514" y="20" width="146" height="80" rx="6"/><text class="dg-sm-b" x="526" y="52">HAVING</text><text class="dg-xs" x="526" y="80">keep true groups</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.25s" d="M494 60 H510" marker-end="url(#eoa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.25s" d="M494 60 H511.5" marker-end="url(#eoa-161)"/>
 <g class="v-in" style="--d:1.80s"><rect class="dg-box-a" x="682" y="20" width="146" height="80" rx="6"/><text class="dg-sm-b" x="694" y="52">SELECT</text><text class="dg-xs" x="694" y="80">compute columns</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.65s" d="M662 60 H678" marker-end="url(#eoa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.65s" d="M662 60 H679.5" marker-end="url(#eoa-161)"/>
 <g class="v-in" style="--d:2.20s"><rect class="dg-box" x="850" y="20" width="146" height="80" rx="6"/><text class="dg-sm-b" x="862" y="52">ORDER BY</text><text class="dg-xs" x="862" y="80">sort, then LIMIT</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:2.05s" d="M830 60 H846" marker-end="url(#eoa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:2.05s" d="M830 60 H847.5" marker-end="url(#eoa-161)"/>
 <g class="v-in" style="--d:2.80s"><text class="dg-sm" x="10" y="150">Aliases made in SELECT do not exist yet in WHERE or HAVING. ORDER BY can use them, and in PostgreSQL GROUP BY too.</text><text class="dg-sm" x="10" y="180">Window functions run in SELECT, after WHERE: to filter on one, wrap the query in a subquery.</text></g>
 </svg>
       <figcaption><strong>Figure 8.1.</strong> The logical order of a SELECT. Most "column does not exist" and "must appear in the GROUP BY clause" errors come from forgetting it.</figcaption>
@@ -280,7 +280,7 @@
         <tr><td>Composite attribute</td><td>One column per part</td></tr>
         <tr><td>Multivalued attribute</td><td>Its own table: owner's key plus the value, both in the key</td></tr>
         <tr><td>Many-to-one relationship</td><td>A foreign key column on the "many" side; NOT NULL if participation is total</td></tr>
-        <tr><td>Many-to-many relationship</td><td>Its own table: both keys, together the primary key, plus its attributes</td></tr>
+        <tr><td>Many-to-many relationship</td><td>Its own table: both keys form the primary key (plus, say, semester if a pair can repeat), and its attributes</td></tr>
         <tr><td>Weak entity set</td><td>Owner's key plus discriminator as the key; foreign key ON DELETE CASCADE</td></tr>
       </tbody>
     </table>
@@ -296,7 +296,7 @@
     <ol class="steps">
       <li><span class="n" aria-hidden="true">1</span><div><strong>Closure.</strong><p>Start with α; add the right side of any dependency whose left side is inside; repeat until nothing changes.</p></div></li>
       <li><span class="n" aria-hidden="true">2</span><div><strong>Keys.</strong><p>Attributes on no right side are in every key. Grow from them; a key's closure is everything, and no smaller set's is.</p></div></li>
-      <li><span class="n" aria-hidden="true">3</span><div><strong>BCNF test.</strong><p>Every non-trivial α → β has α a superkey. 3NF also allows β inside some candidate key.</p></div></li>
+      <li><span class="n" aria-hidden="true">3</span><div><strong>BCNF test.</strong><p>Every non-trivial α → β has α a superkey. After a split, test the implied dependencies too. 3NF also allows it if each attribute of β is in some candidate key.</p></div></li>
       <li><span class="n" aria-hidden="true">4</span><div><strong>Decompose.</strong><p>Split on a violating α → β into (α ∪ β) and the rest without β. Lossless, because α is a key of the first part.</p></div></li>
       <li><span class="n" aria-hidden="true">5</span><div><strong>Check preservation.</strong><p>A rule whose attributes no longer sit in one table is lost, unless the rules that remain imply it. If it matters, choose 3NF.</p></div></li>
     </ol>
@@ -404,6 +404,7 @@
 
 </main>
 </div>
+<script src="../../assets/motion.js"></script>
 <script src="../../assets/deck.js"></script>
 </body>
 </html>

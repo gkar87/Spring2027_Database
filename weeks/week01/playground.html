@@ -42,12 +42,12 @@
   <p>A small university with five tables. <span class="pk">Underlined</span> attributes form the primary key; attributes marked <span class="fk">→</span> are foreign keys that point at another table.</p>
   <figure class="fig-anim schema-fig" data-schema-map data-peek="#peek">
 <svg style="--dg-k:1" viewBox="0 0 720 444" role="group" aria-label="Map of the five tables. Each table is a button that shows its rows in the box below; its foreign keys light up when it has focus.">
-<defs><marker id="pm" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
-<path class="fk-link" data-from="instructor" data-to="department" d="M268 98 H236 V188 H205" fill="none" stroke="#0e5a6b" stroke-width="1.8" marker-end="url(#pm)"><title>instructor references department</title></path>
-<path class="fk-link" data-from="student" data-to="department" d="M268 248 H236 V188 H205" fill="none" stroke="#0e5a6b" stroke-width="1.8" marker-end="url(#pm)"><title>student references department</title></path>
-<path class="fk-link" data-from="course" data-to="department" d="M268 398 H236 V188 H205" fill="none" stroke="#0e5a6b" stroke-width="1.8" marker-end="url(#pm)"><title>course references department</title></path>
-<path class="fk-link" data-from="takes" data-to="student" d="M538 192 H498 V202 H465" fill="none" stroke="#0e5a6b" stroke-width="1.8" marker-end="url(#pm)"><title>takes references student</title></path>
-<path class="fk-link" data-from="takes" data-to="course" d="M538 215 H514 V352 H465" fill="none" stroke="#0e5a6b" stroke-width="1.8" marker-end="url(#pm)"><title>takes references course</title></path>
+<defs><marker id="pm" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker></defs>
+<path class="fk-link" data-from="instructor" data-to="department" d="M268 98 H236 V188 H202.5" fill="none" stroke="#0e5a6b" stroke-width="1.8" marker-end="url(#pm)"><title>instructor references department</title></path>
+<path class="fk-link" data-from="student" data-to="department" d="M268 248 H236 V188 H202.5" fill="none" stroke="#0e5a6b" stroke-width="1.8" marker-end="url(#pm)"><title>student references department</title></path>
+<path class="fk-link" data-from="course" data-to="department" d="M268 398 H236 V188 H202.5" fill="none" stroke="#0e5a6b" stroke-width="1.8" marker-end="url(#pm)"><title>course references department</title></path>
+<path class="fk-link" data-from="takes" data-to="student" d="M538 192 H498 V202 H462.5" fill="none" stroke="#0e5a6b" stroke-width="1.8" marker-end="url(#pm)"><title>takes references student</title></path>
+<path class="fk-link" data-from="takes" data-to="course" d="M538 215 H514 V352 H462.5" fill="none" stroke="#0e5a6b" stroke-width="1.8" marker-end="url(#pm)"><title>takes references course</title></path>
 <g class="tbl-node" data-table="department" tabindex="0" role="button" aria-label="department: show its rows">
 <rect class="dg-box node-frame" x="10" y="140" width="190" height="118" rx="4"/>
 <rect class="dg-box-a" x="10" y="140" width="190" height="30" rx="4"/>
@@ -277,7 +277,7 @@ WHERE id = '45678' AND course_id = 'CS-101';</textarea>
 <svg style="--dg-k:1" viewBox="0 0 1136 432" role="img" aria-labelledby="pfkt pfkd">
 <title id="pfkt">How PostgreSQL checks a foreign key on insert</title>
 <desc id="pfkd">Two inserts into student arrive. The first names the department Astrology. PostgreSQL looks for Astrology among the six dept_name values in department: Comp. Sci., Mathematics, Physics, Biology, History and Music. None matches, so the insert is rejected and nothing is stored. The second insert names Physics. Physics is found, so the row is stored.</desc>
-<defs><marker id="kb" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#a1261b"/></marker><marker id="kg" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d6b3a"/></marker><marker id="kk" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#16181d"/></marker></defs>
+<defs><marker id="kb" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#a1261b"/></marker><marker id="kb-9e1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#9e1b32"/></marker><marker id="kg-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker><marker id="kg" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#1d6b3a"/></marker><marker id="kk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <g class="v-in" style="--d:0s"><text class="dg-sm-b dg-mono" x="470" y="44">department.dept_name</text>
 <rect class="dg-box" x="470" y="60" width="200" height="42" rx="4"/><text class="dg-sm" x="484" y="87">Comp. Sci.</text>
 <rect class="dg-box" x="470" y="110" width="200" height="42" rx="4"/><text class="dg-sm" x="484" y="137">Mathematics</text>
@@ -287,7 +287,7 @@ WHERE id = '45678' AND course_id = 'CS-101';</textarea>
 <rect class="dg-box" x="470" y="310" width="200" height="42" rx="4"/><text class="dg-sm" x="484" y="337">Music</text>
 </g>
 <g class="v-move" style="--d:0.2s;--dx:-60px"><rect class="dg-box-m" x="0" y="70" width="380" height="74" rx="4"/><text class="dg-xs dg-mono" x="14" y="98">INSERT INTO student VALUES</text><text class="dg-xs dg-mono" x="14" y="124">('00777', 'Lee Grant', <tspan font-weight="700" style="fill:var(--cardinal-deep)">'Astrology'</tspan>, 0)</text></g>
-<path style="--d:0.8s;stroke:#a1261b" class="dg-line-a v-draw" pathLength="1" d="M380 107 C 420 107, 430 85, 464 81" marker-end="url(#kb)"/>
+<path style="--d:0.8s;stroke:#a1261b" class="dg-line-a v-draw" pathLength="1" d="M380 107 C 420 107, 430 85, 467.52 80.59" marker-end="url(#kb-9e1)"/>
 <text class="dg-sm dg-txt-bad v-in" style="--d:1.1s" x="684" y="87" font-weight="700">≠ Astrology</text>
 <text class="dg-sm dg-txt-bad v-in" style="--d:1.28s" x="684" y="137" font-weight="700">≠ Astrology</text>
 <text class="dg-sm dg-txt-bad v-in" style="--d:1.46s" x="684" y="187" font-weight="700">≠ Astrology</text>
@@ -296,7 +296,7 @@ WHERE id = '45678' AND course_id = 'CS-101';</textarea>
 <text class="dg-sm dg-txt-bad v-in" style="--d:2.0s" x="684" y="337" font-weight="700">≠ Astrology</text>
 <g class="v-in" style="--d:2.3s"><rect class="dg-bad" x="836" y="70" width="300" height="74" rx="4"/><text class="dg-sm-b dg-txt-bad" x="852" y="100">✗ No match: rejected</text><text class="dg-xs" x="852" y="124">foreign-key violation, nothing stored</text></g>
 <g class="v-move" style="--d:2.7s;--dx:-60px"><rect class="dg-box-m" x="0" y="300" width="380" height="74" rx="4"/><text class="dg-xs dg-mono" x="14" y="328">INSERT INTO student VALUES</text><text class="dg-xs dg-mono" x="14" y="354">('00999', 'Pat Morgan', <tspan font-weight="700" style="fill:var(--teal)">'Physics'</tspan>, 12)</text></g>
-<path style="--d:3.2s;stroke:#1d6b3a;stroke-width:1.8" class="dg-line v-draw" pathLength="1" d="M380 337 C 430 337, 420 181, 464 181" marker-end="url(#kg)"/>
+<path style="--d:3.2s;stroke:#1d6b3a;stroke-width:1.8" class="dg-line v-draw" pathLength="1" d="M380 337 C 430 337, 420 181, 467.5 181" marker-end="url(#kg-161)"/>
 <rect style="--d:3.6s;fill:none;stroke-width:3" class="dg-ok v-in" x="470" y="160" width="200" height="42" rx="4"/>
 <g class="v-in" style="--d:4.0s"><rect class="dg-ok" x="836" y="300" width="300" height="74" rx="4"/><text class="dg-sm-b dg-txt-ok" x="852" y="330">✓ Physics found: stored</text><text class="dg-xs" x="852" y="354">student now has 13 tuples</text></g>
 </svg>
@@ -564,6 +564,7 @@ INSERT INTO takes VALUES
   ('54321', 'MA-201',  'Spring', 2027, NULL);
 
 </script>
+<script src="../../assets/motion.js"></script>
 <script type="module" src="../../assets/playground.js"></script>
 </body>
 </html>

@@ -54,7 +54,7 @@
 
 <section id="a" aria-labelledby="a-h">
   <h2 id="a-h">Part A: warm up in the playground (10 minutes)</h2>
-  <p>Open the <a href="playground.html">week 1 playground</a>. It runs PostgreSQL inside your browser, so it works before you install anything.</p>
+  <p>Open the <a href="playground.html">week 1 playground</a>. It runs PostgreSQL inside your browser, so it works before you install PostgreSQL. Open it from the course website: a downloaded copy needs the small web server that START_HERE describes.</p>
   <ol>
     <li>Run examples 1.1 to 2.2 and read each result.</li>
     <li>Run example 4.1 and read the error. Errors in this course are information, not failure.</li>
@@ -75,7 +75,8 @@
     <li>Open PowerShell in your lab folder (in File Explorer, type <code>powershell</code> in the address bar and press Enter). Tell PowerShell where psql is, putting the version number you installed in place of <code>&lt;version&gt;</code> (it is the name of the folder under <code>C:\Program Files\PostgreSQL</code>):
 <pre>$pg = "C:\Program Files\PostgreSQL\&lt;version&gt;\bin"
 &amp; "$pg\psql.exe" -U postgres -c "SELECT version();"</pre>
-      Type your password when asked. If you see a version line, Path 1a is done. In Parts C and D, write <code>&amp; "$pg\psql.exe" -U postgres</code> wherever the commands say <code>psql</code>, and <code>&amp; "$pg\createdb.exe" -U postgres</code> for <code>createdb</code>.</li>
+      Type your password when asked. You should see a version line.</li>
+    <li>Now make <code>psql</code> work in every new window. Open Start, type <strong>environment variables</strong>, and choose <strong>Edit environment variables for your account</strong>. Select <strong>Path</strong>, then <strong>Edit</strong>, then <strong>New</strong>, and add <code>C:\Program Files\PostgreSQL\&lt;version&gt;\bin</code>. Open a new PowerShell window and check that <code>psql -U postgres -c "SELECT version();"</code> works. From now on, add <code>-U postgres</code> after <code>psql</code> and <code>createdb</code>, in this lab and every later one.</li>
   </ol>
 
   <h3>Path 1b: macOS</h3>
@@ -142,7 +143,7 @@ psql -d university -f lab0_check.sql</pre>
   </ol>
   <p>Then run the whole file and save everything it prints:</p>
 <pre>psql -d university -e -f lab0.sql &gt; lab0_output.txt 2&gt;&amp;1</pre>
-  <p><code>-e</code> prints each query above its result, and <code>2&gt;&amp;1</code> keeps the error messages in the file too. Open <code>lab0_output.txt</code> and check that Q6's error is in it.</p>
+  <p><code>-e</code> prints each query above its result, and <code>2&gt;&amp;1</code> keeps the error messages in the file too. In Windows PowerShell, run the same command inside <code>cmd /c '...'</code>, so the file is plain text: <code>cmd /c 'psql -U postgres -d university -e -f lab0.sql &gt; lab0_output.txt 2&gt;&amp;1'</code>. Open <code>lab0_output.txt</code> and check that Q6's error is in it.</p>
   <p class="note">Running the file twice makes Q5 fail the second time, because your student already exists. That is a primary-key violation, and it shows exactly what keys are for. To start clean, reload <code>university.sql</code> and run the file again.</p>
 </section>
 
@@ -178,7 +179,7 @@ psql -d university -f lab0_check.sql</pre>
 <section id="help" aria-labelledby="help-h">
   <h2 id="help-h">If something goes wrong</h2>
   <ul>
-    <li><strong>"psql is not recognized" or "command not found"</strong>: the tools are not on your path. On Windows, use the <code>$pg</code> line from Path 1a; on a Mac, open a new Terminal after step 2 of Path 1b.</li>
+    <li><strong>"psql is not recognized" or "command not found"</strong>: the tools are not on your path. On Windows, repeat the last step of Path 1a and open a new window; on a Mac, open a new Terminal after step 2 of Path 1b.</li>
     <li><strong>"password authentication failed"</strong>: on Windows, use the password you chose during install, with <code>-U postgres</code>.</li>
     <li><strong>"database "university" does not exist"</strong>: run <code>createdb university</code> first.</li>
     <li><strong>"database "university" already exists"</strong>: fine. Skip <code>createdb</code> and just reload <code>university.sql</code>.</li>

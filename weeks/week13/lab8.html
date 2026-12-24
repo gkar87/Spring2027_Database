@@ -61,7 +61,7 @@
   <h2 id="how-h">How to run a task</h2>
   <ul>
     <li>Each task is a numbered list of steps. Type each step in the session it names, <strong>A</strong> or <strong>B</strong>, in exactly that order, and press Enter after each one.</li>
-    <li>Sometimes a statement doesn't answer: the cursor just sits there. That session is <strong>waiting</strong> for a lock. That is part of the lab: go on with the next step in the other session, and watch the waiting one finish when it is released.</li>
+    <li>Sometimes a statement doesn't answer: the cursor just sits there. That session is <strong>waiting</strong> for a lock. That is part of the lab: go on with the next step in the other session, and watch the waiting one finish when it is released. If the next step belongs to the waiting session, give it after the wait ends.</li>
     <li>Start every task with <code>\i lab8_setup.sql</code> in A, so each one starts from the same data. If a task goes wrong, run <code>ROLLBACK;</code> in both sessions, then the setup, and start the task again.</li>
     <li>Keep everything each window shows, as <code>lab8_A.txt</code> and <code>lab8_B.txt</code>, so you can compare it with the answers. Milestone 4 asks for the same kind of record. On macOS or Linux, start each window with <code>script lab8_A.txt</code> (or <code>lab8_B.txt</code>) before psql, and type <code>exit</code> after quitting psql at the end. On Windows, select all the text in each window and paste it into the file. pgAdmin users copy each tab's statements and messages.</li>
     <li>After each task, fill in its row in the answers file while the results are on screen.</li>
@@ -161,7 +161,7 @@
   <li class="tx-sb"><span class="tx-l">B:</span> <code>ROLLBACK;</code></li>
 </ol>
   <p>Step 6 ends in an error after about a second. Record which session got it, the first line of the message, and what happened to A's waiting UPDATE. Leave out the <code>DETAIL</code> lines' process numbers.</p></li>
-  <li id="t8"><p><strong>T8. Fix the deadlock.</strong> Setup again. Write T7 again so that both sessions update the two sections in the same order, <code>BIO-101-1</code> first, and run it, keeping the same turns: A, B, A, B and so on. Write your steps in the answers file, then run them.</p>
+  <li id="t8"><p><strong>T8. Fix the deadlock.</strong> Setup again. Write T7 again so that both sessions update the two sections in the same order, <code>BIO-101-1</code> first, and run it, keeping the same turns where you can: while B waits, go on with A. End both sessions with COMMIT. Write your steps in the answers file, then run them.</p>
   <p>One session will wait, but no deadlock can happen. Record which step waited and the final <code>taken</code> of both sections.</p></li>
   <li id="t9"><p><strong>T9. Write skew.</strong> Setup again. The rule: at least one teaching assistant is on duty. Ari and Bea each check that the other is still on duty, then go off duty. Repeatable Read.</p>
 <ol class="tx-steps">

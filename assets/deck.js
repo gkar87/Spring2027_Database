@@ -9,6 +9,8 @@
      live region, so a keyboard or screen-reader user always knows where
      they are ("Slide 4 of 22: A* Search").
    - Speaker notes stay out of the reading order until you ask for them.
+   - A figure that moves has a small player: K plays or pauses it, S goes one
+     step forward, Shift+S one step back, R replays it (motion.js).
    - O (or the Slides button) opens an overview of every slide as a grid of
      thumbnails; Enter or a click jumps there, Escape or O closes it.
    - The 1280×720 canvas is scaled to fit the window without changing
@@ -108,7 +110,7 @@
 
   var hint = document.createElement("p");
   hint.className = "ui ui-hint";
-  hint.innerHTML = 'Use <kbd>←</kbd> <kbd>→</kbd> to move · <kbd>O</kbd> overview · ' + (hasNotes ? '<kbd>N</kbd> notes · ' : '') + '<kbd>R</kbd> replay · <kbd>P</kbd> print';
+  hint.innerHTML = '<kbd>K</kbd> play or pause · <kbd>S</kbd> step · <kbd>R</kbd> replay · <kbd>O</kbd> overview' + (hasNotes ? ' · <kbd>N</kbd> notes' : '') + ' · <kbd>P</kbd> print';
 
   // A blank strip behind the controls: the slide canvas stops above it, so no
   // button or hint can ever land on a slide's footer line.
@@ -123,6 +125,13 @@
   document.body.appendChild(home);
   document.body.appendChild(rotate);
   document.body.appendChild(hint);
+
+  // Play, step and speed controls for the slide's figure (motion.js).
+  var player = window.FigureMotion ? window.FigureMotion.createPlayer() : null;
+  if (player) {
+    player.bar.classList.add("ui", "ui-player");
+    document.body.appendChild(player.bar);
+  }
 
   /* ---------------------------------------------------------------- notes */
 
@@ -317,6 +326,7 @@
   function openOverview() {
     if (ovOpen) return;
     if (notesOpen) toggleNotes(false);
+    if (player) player.stop();       // the thumbnails copy finished figures
     buildOverview();
     ovCards.forEach(function (b, i) {
       if (i === current) b.setAttribute("aria-current", "true");
@@ -352,7 +362,9 @@
 
   function titleOf(slide) {
     var h = slide.querySelector("h1, h2");
-    return h ? h.textContent.trim() : "Slide";
+    if (h) return h.textContent.trim();
+    var q = slide.querySelector("blockquote");   // a quotation slide is named by its first words
+    return q ? q.textContent.trim().split(/\s+/).slice(0, 6).join(" ") + " …”" : "Slide";
   }
 
   function show(i, opts) {
@@ -362,6 +374,7 @@
     }
     slides[current].classList.remove("is-active");
     current = next;
+    void slides[current].offsetWidth; // so the same slide's animation can restart
     slides[current].classList.add("is-active");
 
     prevBtn.disabled = current === 0;
@@ -376,6 +389,7 @@
     }
 
     renderNotes();
+    if (player) player.start(slides[current]);
     if (opts && opts.focus) slides[current].focus({ preventScroll: true });
   }
 
@@ -390,6 +404,7 @@
     slide.classList.remove("is-active");
     void slide.offsetWidth; // force reflow so the animation restarts
     slide.classList.add("is-active");
+    if (player) player.start(slide);
   }
 
   prevBtn.addEventListener("click", prev);
@@ -433,6 +448,13 @@
       case "r":
       case "R":
         e.preventDefault(); replay(); break;
+      case "k":
+      case "K":
+        if (player) { e.preventDefault(); player.toggle(); } break;
+      case "s":
+        if (player) { e.preventDefault(); player.forward(); } break;
+      case "S":
+        if (player) { e.preventDefault(); player.back(); } break;
       case "Escape":
         if (notesOpen) { e.preventDefault(); toggleNotes(false); }
         break;

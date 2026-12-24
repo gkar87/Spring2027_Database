@@ -98,15 +98,15 @@
 <svg style="--dg-k:1" viewBox="0 0 1000 210" role="img" aria-labelledby="prt prd">
 <title id="prt">Database design moves from requirements to a physical design</title>
 <desc id="prd">Four boxes from left to right, joined by arrows. One: requirements, what the users need to store and ask, written in plain language. Two: conceptual design, an E-R diagram, this week. Three: logical design, tables, keys and constraints, made by mapping the diagram and then normalizing, weeks 6 and 7. Four: physical design, indexes and storage, weeks 10 to 12. An arrow underneath runs back from the later steps to the earlier ones: designers go back when a later step shows a mistake.</desc>
-<defs><marker id="pra" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="pra" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker><marker id="pra-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker><marker id="pra-8b9" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#8b929c"/></marker></defs>
 <g class="v-in" style="--d:0.20s"><rect class="dg-box" x="10" y="20" width="214" height="110" rx="6"/><text class="dg-sm-b" x="24" y="50">Requirements</text><text class="dg-sm" x="24" y="80">what users store and ask</text><text class="dg-xs dg-teal" x="24" y="108">plain language</text></g>
 <g class="v-in" style="--d:0.80s"><rect class="dg-box-a" x="260" y="20" width="214" height="110" rx="6"/><text class="dg-sm-b" x="274" y="50">Conceptual design</text><text class="dg-sm" x="274" y="80">entities and relationships</text><text class="dg-xs dg-teal" x="274" y="108">E-R diagram, week 6</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:0.60s" d="M228 75 H254" marker-end="url(#pra)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:0.60s" d="M228 75 H257.5" marker-end="url(#pra-161)"/>
 <g class="v-in" style="--d:1.40s"><rect class="dg-box-t" x="510" y="20" width="214" height="110" rx="6"/><text class="dg-sm-b" x="524" y="50">Logical design</text><text class="dg-sm" x="524" y="80">tables, keys, constraints</text><text class="dg-xs dg-teal" x="524" y="108">mapping, normal forms, 6–7</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.20s" d="M478 75 H504" marker-end="url(#pra)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.20s" d="M478 75 H507.5" marker-end="url(#pra-161)"/>
 <g class="v-in" style="--d:2.00s"><rect class="dg-box" x="760" y="20" width="214" height="110" rx="6"/><text class="dg-sm-b" x="774" y="50">Physical design</text><text class="dg-sm" x="774" y="80">indexes, files, storage</text><text class="dg-xs dg-teal" x="774" y="108">weeks 10–12</text></g>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.80s" d="M728 75 H754" marker-end="url(#pra)"/>
-<path class="dg-line-q v-draw" pathLength="1" style="--d:2.60s" stroke-dasharray="6 5" d="M867.0 132 V170 H117.0 V140" marker-end="url(#pra)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.80s" d="M728 75 H757.5" marker-end="url(#pra-161)"/>
+<path class="dg-line-q v-draw" pathLength="1" style="--d:2.60s" stroke-dasharray="6 5" d="M867.0 132 V170 H117.0 V132.5" marker-end="url(#pra-8b9)"/>
 <g class="v-in" style="--d:3.00s"><text class="dg-xs" x="500" y="194" text-anchor="middle">go back when a later step finds a mistake</text></g>
 </svg>
       <figcaption><strong>Figure 6.1.</strong> From what users need to how it is stored. Today is the second box, and the start of the third.</figcaption>
@@ -194,7 +194,7 @@
 <svg style="--dg-k:1" viewBox="0 0 960 470" role="img" aria-labelledby="att atd">
 <title id="att">Kinds of attributes in one entity set</title>
 <desc id="atd">The entity set instructor, drawn as a rectangle. Its attributes, top to bottom: ID, underlined because it is the primary key; name, a composite attribute with indented parts first_name, middle_initial and last_name; address, composite, with street (itself made of street_number, street_name and apt_number), city, state and zip; phone_number in braces, a multivalued attribute, so an instructor may have several; date_of_birth, a simple attribute; and age with empty parentheses, a derived attribute, computed from date_of_birth rather than stored. Labels on the right point to each kind.</desc>
-<defs><marker id="ata" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="ata" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker></defs>
 <g class="v-in" style="--d:0.10s">
 <rect class="dg-box" x="40" y="20" width="250" height="428"/>
 <rect class="dg-box-m" x="40" y="20" width="250" height="34"/>
@@ -217,11 +217,11 @@
 <text class="dg-sm" x="50" y="413">date_of_birth</text>
 <text class="dg-sm" x="50" y="437">age ( )</text>
 </g>
-<g class="v-in" style="--d:0.40s"><path class="dg-line-t" d="M560 72 H330" marker-end="url(#ata)"/><text class="dg-sm" x="572" y="77">key: underlined; identifies one instructor</text></g>
-<g class="v-in" style="--d:0.90s"><path class="dg-line-t" d="M560 96 H330" marker-end="url(#ata)"/><text class="dg-sm" x="572" y="101">composite: made of parts, indented below it</text></g>
-<g class="v-in" style="--d:1.40s"><path class="dg-line-t" d="M560 216 H330" marker-end="url(#ata)"/><text class="dg-sm" x="572" y="221">parts can be composite too</text></g>
-<g class="v-in" style="--d:1.90s"><path class="dg-line-t" d="M560 384 H330" marker-end="url(#ata)"/><text class="dg-sm" x="572" y="389">multivalued: braces; any number of phone numbers</text></g>
-<g class="v-in" style="--d:2.40s"><path class="dg-line-t" d="M560 432 H330" marker-end="url(#ata)"/><text class="dg-sm" x="572" y="437">derived: parentheses; computed from date_of_birth</text></g>
+<g class="v-in" style="--d:0.40s"><path class="dg-line-t v-draw" pathLength="1" style="--d:0.40s" d="M560 72 H292.5" marker-end="url(#ata)"/><text class="dg-sm" x="572" y="77">key: underlined; identifies one instructor</text></g>
+<g class="v-in" style="--d:0.90s"><path class="dg-line-t v-draw" pathLength="1" style="--d:0.90s" d="M560 96 H292.5" marker-end="url(#ata)"/><text class="dg-sm" x="572" y="101">composite: made of parts, indented below it</text></g>
+<g class="v-in" style="--d:1.40s"><path class="dg-line-t v-draw" pathLength="1" style="--d:1.40s" d="M560 216 H292.5" marker-end="url(#ata)"/><text class="dg-sm" x="572" y="221">parts can be composite too</text></g>
+<g class="v-in" style="--d:1.90s"><path class="dg-line-t v-draw" pathLength="1" style="--d:1.90s" d="M560 384 H292.5" marker-end="url(#ata)"/><text class="dg-sm" x="572" y="389">multivalued: braces; any number of phone numbers</text></g>
+<g class="v-in" style="--d:2.40s"><path class="dg-line-t v-draw" pathLength="1" style="--d:2.40s" d="M560 432 H292.5" marker-end="url(#ata)"/><text class="dg-sm" x="572" y="437">derived: parentheses; computed from date_of_birth</text></g>
 </svg>
       <figcaption><strong>Figure 6.2.</strong> One entity set showing a key, composite, multivalued and derived attributes, in the textbook's notation. <a class="try" href="playground.html#entities">See each one as tables, playground section 1</a></figcaption>
     </figure>
@@ -349,7 +349,7 @@
 <svg style="--dg-k:1" viewBox="0 0 1000 316" role="img" aria-labelledby="ntt ntd">
 <title id="ntt">Three versions of advisor in E-R notation</title>
 <desc id="ntd">Three rows, each with instructor on the left, the advisor diamond in the middle and student on the right. Row one, many-to-many: plain lines on both sides, so a student may have several advisors and an instructor several students. Row two, one-to-many from instructor to student: the line from advisor to instructor ends in an arrow, which means one: each student has at most one advisor. Row three adds total participation and cardinality limits: a double line joins student to advisor, so every student must have an advisor, and the limits read 0..* next to instructor, an instructor advises zero or more students, and 1..1 next to student, each student has exactly one advisor.</desc>
-<defs><marker id="nta" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d232b"/></marker></defs>
+<defs><marker id="nta" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#1d232b"/></marker><marker id="nta-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <g class="v-in" style="--d:0.20s"><text class="dg-sm-b" x="10" y="36">many-to-many</text></g>
 <g class="v-in" style="--d:0.20s"><rect class="dg-box" x="10" y="52" width="170" height="56"/><text class="dg-sm-b" x="95" y="86" text-anchor="middle">instructor</text><rect class="dg-box" x="820" y="52" width="170" height="56"/><text class="dg-sm-b" x="905" y="86" text-anchor="middle">student</text></g>
 <g class="v-in" style="--d:0.40s">
@@ -364,7 +364,7 @@
 <polygon class="dg-box-t" points="500,147.0 562.0,180 500,213.0 438.0,180"/>
 <text class="dg-sm" x="500" y="185" text-anchor="middle">advisor</text>
 </g>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.70s" d="M438 180 L182 180" marker-end="url(#nta)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.70s" d="M438 180 L182.5 180" marker-end="url(#nta-161)"/>
 <path class="dg-line v-draw" pathLength="1" style="--d:1.80s" d="M562 180 L820 180"/>
 <g class="v-in" style="--d:2.40s"><text class="dg-sm-b" x="10" y="236">total participation and limits</text></g>
 <g class="v-in" style="--d:2.40s"><rect class="dg-box" x="10" y="252" width="170" height="56"/><text class="dg-sm-b" x="95" y="286" text-anchor="middle">instructor</text><rect class="dg-box" x="820" y="252" width="170" height="56"/><text class="dg-sm-b" x="905" y="286" text-anchor="middle">student</text></g>
@@ -372,7 +372,7 @@
 <polygon class="dg-box-t" points="500,247.0 562.0,280 500,313.0 438.0,280"/>
 <text class="dg-sm" x="500" y="285" text-anchor="middle">advisor</text>
 </g>
-<path class="dg-line v-draw" pathLength="1" style="--d:2.80s" d="M438 280 L182 280" marker-end="url(#nta)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:2.80s" d="M438 280 L182.5 280" marker-end="url(#nta-161)"/>
 <path class="dg-line v-draw" pathLength="1" style="--d:2.90s" d="M562.0 283.5 L820.0 283.5"/>
 <path class="dg-line v-draw" pathLength="1" style="--d:2.90s" d="M562.0 276.5 L820.0 276.5"/>
 <g class="v-in" style="--d:3.20s"><text class="dg-sm dg-mono" x="250" y="270">0..*</text><text class="dg-sm dg-mono" x="720" y="270">1..1</text></g>
@@ -461,7 +461,7 @@
 <svg style="--dg-k:1" viewBox="0 0 880 360" role="img" aria-labelledby="tnt tnd">
 <title id="tnt">A ternary relationship: proj_guide</title>
 <desc id="tnd">Three entity sets, instructor, student and project, all joined to one diamond named proj_guide. Each relationship instance is a triple: this instructor guides this student on this project. The arrow to instructor means that for a given student and project there is at most one guiding instructor.</desc>
-<defs><marker id="tna" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d232b"/></marker></defs>
+<defs><marker id="tna" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#1d232b"/></marker><marker id="tna-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <g class="v-in" style="--d:0.10s">
 <rect class="dg-box" x="10" y="30" width="150" height="92"/>
 <rect class="dg-box-m" x="10" y="30" width="150" height="34"/>
@@ -490,7 +490,7 @@
 <polygon class="dg-box-t" points="440,55.0 515.0,90 440,125.0 365.0,90"/>
 <text class="dg-sm" x="440" y="95" text-anchor="middle">proj_guide</text>
 </g>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.00s" d="M365 90 L162 80" marker-end="url(#tna)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.00s" d="M365 90 L162.5 80.02" marker-end="url(#tna-161)"/>
 <path class="dg-line v-draw" pathLength="1" style="--d:1.10s" d="M515 90 L700 80"/>
 <path class="dg-line v-draw" pathLength="1" style="--d:1.20s" d="M440 125 L440 230"/>
 <g class="v-in" style="--d:1.80s"><text class="dg-xs dg-teal" x="440" y="20" text-anchor="middle">one instance: (Avery Chen, Riley Adams, robot arm)</text></g>
@@ -516,7 +516,7 @@
 <svg style="--dg-k:1" viewBox="0 0 1000 300" role="img" aria-labelledby="wkt wkd">
 <title id="wkt">A weak entity set: section depends on course</title>
 <desc id="wkd">course, a strong entity set, with course_id underlined and title. section, a weak entity set drawn as a double rectangle, with sec_id, semester and year underlined with dashes: together they are the discriminator, which tells apart the sections of one course. The identifying relationship sec_course is a double diamond. A double line joins section to it, because every section belongs to a course, and an arrow points to course, because it belongs to exactly one. The primary key of section is course_id, borrowed from course, plus its discriminator.</desc>
-<defs><marker id="wka" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d232b"/></marker></defs>
+<defs><marker id="wka" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#1d232b"/></marker><marker id="wka-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <g class="v-in" style="--d:0.10s">
 <rect class="dg-box" x="20" y="40" width="170" height="116"/>
 <rect class="dg-box-m" x="20" y="40" width="170" height="34"/>
@@ -543,7 +543,7 @@
 <text class="dg-sm" x="730" y="145">year</text>
 <path class="dg-line" stroke-width="1.3" stroke-dasharray="5 4" d="M730 149 h30"/>
 </g>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.30s" d="M355 100 L192 100" marker-end="url(#wka)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.30s" d="M355 100 L192.5 100" marker-end="url(#wka-161)"/>
 <path class="dg-line v-draw" pathLength="1" style="--d:1.40s" d="M505.0 103.5 L714.0 103.5"/>
 <path class="dg-line v-draw" pathLength="1" style="--d:1.40s" d="M505.0 96.5 L714.0 96.5"/>
 <g class="v-in" style="--d:2.00s"><text class="dg-sm dg-mono" x="20" y="250">primary key of section = (course_id, sec_id, semester, year)</text><text class="dg-xs" x="20" y="282">the owner’s key, plus the discriminator (dashed underline)</text></g>
@@ -572,7 +572,7 @@
 <svg style="--dg-k:1" viewBox="0 0 1000 330" role="img" aria-labelledby="cft cfd">
 <title id="cft">The same relationship in two notations</title>
 <desc id="cfd">Top: the textbook&#x27;s notation. instructor, advisor diamond, student; an arrow from advisor to instructor and a double line from student, with limits 0..* and 1..1: each student has exactly one advisor, an instructor any number of students. Bottom: crow&#x27;s foot notation, used by most drawing tools. There is no diamond; one line joins instructor to student. At the instructor end two bars mean exactly one. At the student end a circle and a three-pronged crow&#x27;s foot mean zero or many. The relationship&#x27;s name is written on the line.</desc>
-<defs><marker id="cfa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d232b"/></marker></defs>
+<defs><marker id="cfa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#1d232b"/></marker><marker id="cfa-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <text class="dg-sm-b" x="10" y="24">textbook (Silberschatz)</text>
 <rect class="dg-box" x="10" y="44" width="170" height="56"/><text class="dg-sm-b" x="95" y="78" text-anchor="middle">instructor</text>
 <rect class="dg-box" x="820" y="44" width="170" height="56"/><text class="dg-sm-b" x="905" y="78" text-anchor="middle">student</text>
@@ -580,7 +580,7 @@
 <polygon class="dg-box-t" points="500,39.0 562.0,72 500,105.0 438.0,72"/>
 <text class="dg-sm" x="500" y="77" text-anchor="middle">advisor</text>
 </g>
-<path class="dg-line" d="M438 72 L182 72" marker-end="url(#cfa)"/>
+<path class="dg-line" d="M438 72 L182.5 72" marker-end="url(#cfa-161)"/>
 <path class="dg-line" d="M562.0 75.5 L820.0 75.5"/>
 <path class="dg-line" d="M562.0 68.5 L820.0 68.5"/>
 <text class="dg-sm dg-mono" x="250" y="62">0..*</text><text class="dg-sm dg-mono" x="720" y="62">1..1</text>
@@ -591,7 +591,7 @@
     <div class="cols-2">
       <ul>
         <li>No diamonds: a relationship is a line; many-to-many is drawn as a table in the middle.</li>
-        <li>Each end has two marks: inner is the minimum (o zero, | one), outer the maximum (| one, crow's foot many).</li>
+        <li>The mark touching the box is the maximum (| or crow's foot), the other the minimum (o or |). They count that box's entities for one entity at the other end: the opposite side from l..h.</li>
       </ul>
       <div class="panel" style="margin:0">
         <h3>For your project</h3>
@@ -604,7 +604,7 @@
 
 <!-- 17 ────────────────────────────────────────────── section -->
 <section class="slide slide--section" id="s17">
-  <h2>Extended E-R: specialization and aggregation</h2>
+  <h2>Extended <span style="white-space:nowrap">E-R</span>: specialization and aggregation</h2>
   <p>Kinds of entity inside an entity set, and relationships about relationships.</p>
   
 </section>
@@ -785,7 +785,7 @@
       <caption class="visually-hidden">How a binary relationship maps to tables, by cardinality and participation</caption>
       <thead><tr><th scope="col">In the diagram</th><th scope="col">In the tables</th><th scope="col">Example</th></tr></thead>
       <tbody>
-        <tr><td>Many-to-many</td><td>A table with both keys; primary key = both</td><td><code>takes (id, course_id, …)</code></td></tr>
+        <tr><td>Many-to-many</td><td>A table with both keys; primary key = both, plus whatever lets a pair repeat</td><td><code>takes (id, course_id, …)</code></td></tr>
         <tr><td>Many-to-one, partial</td><td>A table keyed on the "many" side, or a nullable foreign key column on that side</td><td><code>advisor (s_id PRIMARY KEY, i_id)</code></td></tr>
         <tr><td>Many-to-one, total</td><td>A NOT NULL foreign key column on the "many" side</td><td><code>dept_name … NOT NULL</code> in instructor, if every instructor needed a department</td></tr>
         <tr><td>One-to-one</td><td>A foreign key that is also UNIQUE, on either side</td><td><code>dept_head (dept_name PK, i_id UNIQUE)</code></td></tr>
@@ -946,7 +946,7 @@
 <svg style="--dg-k:1" viewBox="0 0 1000 416" role="img" aria-labelledby="cxt cxd">
 <title id="cxt">The library design, revised</title>
 <desc id="cxd">patron with patron_id (underlined), name and phone_number in braces, multivalued. book with isbn (underlined) and title. author with author_id (underlined) and name, joined to book by a many-to-many diamond writes. copy, a weak entity set (double rectangle) with discriminator copy_no, joined to book by the double diamond has_copy, with a double line from copy and an arrow to book. A diamond loan joins patron and copy, with attributes loan_date and due_date in a dashed box; an arrow points to patron because a copy is lent to at most one patron at a time.</desc>
-<defs><marker id="cxa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1d232b"/></marker></defs>
+<defs><marker id="cxa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#1d232b"/></marker><marker id="cxa-161" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#16181d"/></marker></defs>
 <g class="v-in" style="--d:0.10s">
 <rect class="dg-box" x="10" y="30" width="190" height="116"/>
 <rect class="dg-box-m" x="10" y="30" width="190" height="34"/>
@@ -960,7 +960,7 @@
 <polygon class="dg-box-t" points="330,60.0 385.0,90 330,120.0 275.0,90"/>
 <text class="dg-sm" x="330" y="95" text-anchor="middle">loan</text>
 </g>
-<path class="dg-line v-draw" pathLength="1" style="--d:0.60s" d="M275 90 L202 90" marker-end="url(#cxa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:0.60s" d="M275 90 L202.5 90" marker-end="url(#cxa-161)"/>
 <path class="dg-line v-draw" pathLength="1" style="--d:0.70s" stroke-dasharray="6 4" d="M330 120 V170"/>
 <g class="v-in" style="--d:0.80s"><rect class="dg-box" x="270" y="170" width="130" height="58"/><text class="dg-sm" x="282" y="194">loan_date</text><text class="dg-sm" x="282" y="218">due_date</text></g>
 <g class="v-in" style="--d:1.00s">
@@ -988,7 +988,7 @@
 <path class="dg-line" stroke-width="1.3" d="M480 371 h30"/>
 <text class="dg-sm" x="480" y="391">title</text>
 </g>
-<path class="dg-line v-draw" pathLength="1" style="--d:1.70s" d="M545 262 L545 306" marker-end="url(#cxa)"/>
+<path class="dg-line v-draw" pathLength="1" style="--d:1.70s" d="M545 262 L545 307.5" marker-end="url(#cxa-161)"/>
 <g class="v-in" style="--d:2.00s">
 <polygon class="dg-box-t" points="760,332.0 815.0,360 760,388.0 705.0,360"/>
 <text class="dg-sm" x="760" y="365" text-anchor="middle">writes</text>
@@ -1081,6 +1081,7 @@
 
 </main>
 </div>
+<script src="../../assets/motion.js"></script>
 <script src="../../assets/deck.js"></script>
 </body>
 </html>

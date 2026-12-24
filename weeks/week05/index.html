@@ -93,18 +93,18 @@
 <svg style="--dg-k:1" viewBox="0 0 1040 200" role="img" aria-labelledby="txt txd">
 <title id="txt">A transaction that is rolled back changes nothing</title>
 <desc id="txd">Five steps from left to right. BEGIN starts a transaction; takes has 22 rows. DELETE FROM takes removes all 22 rows. SELECT count(*) inside the transaction sees 0. ROLLBACK undoes the transaction. A SELECT afterwards sees 22 rows again, as if the DELETE never happened. With COMMIT instead of ROLLBACK, the 0 would have been permanent.</desc>
-<defs><marker id="txa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="txa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker></defs>
 <rect class="dg-wash v-in" style="--d:0.20s" x="8" y="26" width="604" height="120" rx="8"/>
 <text class="dg-lbl v-in" style="--d:0.20s" x="14" y="18">inside the transaction</text>
 <g class="v-in" style="--d:0.40s"><rect class="dg-box-t" x="14" y="44" width="180" height="40" rx="5"/><text class="dg-xs dg-mono" x="104.0" y="70" text-anchor="middle">BEGIN;</text><text class="dg-sm" x="104.0" y="114" text-anchor="middle">takes: 22 rows</text></g>
 <g class="v-in" style="--d:0.95s"><rect class="dg-box-a" x="220" y="44" width="180" height="40" rx="5"/><text class="dg-xs dg-mono" x="310.0" y="70" text-anchor="middle">DELETE FROM takes;</text><text class="dg-sm" x="310.0" y="114" text-anchor="middle">22 rows deleted</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:0.80s" d="M196 64 H216" marker-end="url(#txa)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:0.80s" d="M196 64 H217.5" marker-end="url(#txa)"/>
 <g class="v-in" style="--d:1.50s"><rect class="dg-box-a" x="426" y="44" width="180" height="40" rx="5"/><text class="dg-xs dg-mono" x="516.0" y="70" text-anchor="middle">SELECT count(*) …</text><text class="dg-sm" x="516.0" y="114" text-anchor="middle">sees 0</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.35s" d="M402 64 H422" marker-end="url(#txa)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.35s" d="M402 64 H423.5" marker-end="url(#txa)"/>
 <g class="v-in" style="--d:2.05s"><rect class="dg-box-t" x="632" y="44" width="180" height="40" rx="5"/><text class="dg-xs dg-mono" x="722.0" y="70" text-anchor="middle">ROLLBACK;</text><text class="dg-sm" x="722.0" y="114" text-anchor="middle">undo it all</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.90s" d="M608 64 H628" marker-end="url(#txa)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.90s" d="M608 64 H629.5" marker-end="url(#txa)"/>
 <g class="v-in" style="--d:2.60s"><rect class="dg-box-t" x="838" y="44" width="180" height="40" rx="5"/><text class="dg-xs dg-mono" x="928.0" y="70" text-anchor="middle">SELECT count(*) …</text><text class="dg-sm" x="928.0" y="114" text-anchor="middle">sees 22 again</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:2.45s" d="M814 64 H834" marker-end="url(#txa)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.45s" d="M814 64 H835.5" marker-end="url(#txa)"/>
 <text class="dg-txt-s v-in" style="--d:3.40s" x="14" y="186">ROLLBACK undoes every change since BEGIN. COMMIT would make them permanent.</text>
 </svg>
       <figcaption><strong>Figure 5.1.</strong> A transaction groups statements into one unit. <code>ROLLBACK</code> undoes all of them; <code>COMMIT</code> keeps all of them. <a class="try" href="playground.html#dml">Run it, playground example 1.1</a></figcaption>
@@ -269,8 +269,8 @@
           <caption class="visually-hidden">Three ways to remove data</caption>
           <thead><tr><th scope="col">Statement</th><th scope="col">What goes</th></tr></thead>
           <tbody>
-            <tr><td><code>DELETE FROM t WHERE …</code></td><td>The rows WHERE picks. Constraints are checked row by row.</td></tr>
-            <tr><td><code>TRUNCATE t</code></td><td>Every row, fast. The table stays.</td></tr>
+            <tr><td><code>DELETE FROM t WHERE …</code></td><td>The rows WHERE picks. Constraints are checked.</td></tr>
+            <tr><td><code>TRUNCATE t</code></td><td>Every row, fast. The table stays. Refused if a foreign key points at it.</td></tr>
             <tr><td><code>DROP TABLE t</code></td><td>The rows and the table itself.</td></tr>
           </tbody>
         </table>
@@ -466,7 +466,7 @@
 <g class="v-in" style="--d:3.00s"><rect class="dg-ok" x="652" y="236" width="290" height="34" rx="4"/><text class="dg-xs" x="664" y="258">department has 6 rows</text></g>
 <text class="dg-txt-s v-in" style="--d:3.60s" x="20" y="318">The action belongs to the foreign key: REFERENCES department ON DELETE CASCADE.</text>
 </svg>
-      <figcaption><strong>Figure 5.3.</strong> The same DELETE under three foreign key actions. Our tables use the default, so slide 8's DELETE was refused. <a class="try" href="playground.html#constraints">Try all three, playground section 3</a></figcaption>
+      <figcaption><strong>Figure 5.3.</strong> The same DELETE under three foreign key actions, on a copy with only these two tables (in the full database, student and course refer to History too). Our tables use the default, so slide 8's DELETE was refused. <a class="try" href="playground.html#constraints">Try all three, playground section 3</a></figcaption>
     </figure>
     <pre class="code">dept_name varchar(20) <span class="k">REFERENCES</span> department <span class="k">ON</span> <span class="k">DELETE</span> <span class="k">SET</span> <span class="k">NULL</span> <span class="k">ON</span> <span class="k">UPDATE</span> <span class="k">CASCADE</span></pre>
   </div>
@@ -522,7 +522,7 @@
 <svg style="--dg-k:1" viewBox="0 0 992 330" role="img" aria-labelledby="vwt vwd">
 <title id="vwt">A view stores a query, not rows</title>
 <desc id="vwd">Left, the instructor table with four columns: id, name, dept_name and salary. Middle, the view faculty, defined as SELECT id, name, dept_name FROM instructor; it is stored as that query only. Right, the result of SELECT * FROM faculty: the same rows with three columns, salary left out. Each time the view is read, PostgreSQL runs the stored query again on the current rows, so a new instructor appears in the view at once.</desc>
-<defs><marker id="vwa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="vwa" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker></defs>
 <text class="dg-sm-b" x="20" y="50">instructor (a table: rows on disk)</text>
 <rect class="dg-box" x="20" y="60" width="362" height="160"/>
 <rect class="dg-box-m" x="20" y="60" width="362" height="32"/>
@@ -557,9 +557,9 @@
 <text class="dg-xs" x="206" y="210">Physics</text>
 <text class="dg-xs dg-txt-s" x="314" y="210">95,000</text>
 </g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:0.80s" d="M390 140 H434" marker-end="url(#vwa)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:0.80s" d="M390 140 H437.5" marker-end="url(#vwa)"/>
 <g class="v-in" style="--d:1.00s"><rect class="dg-box-t" x="440" y="76" width="210" height="130" rx="6"/><text class="dg-sm-b" x="454" y="102">view faculty</text><text class="dg-xs dg-mono" x="454" y="130">SELECT id, name,</text><text class="dg-xs dg-mono" x="454" y="150">       dept_name</text><text class="dg-xs dg-mono" x="454" y="170">FROM instructor</text><text class="dg-xs dg-teal" x="454" y="194">stored: the query only</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.60s" d="M656 140 H694" marker-end="url(#vwa)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.60s" d="M656 140 H697.5" marker-end="url(#vwa)"/>
 <text class="dg-sm-b" x="700" y="50">SELECT * FROM faculty</text>
 <rect class="dg-box" x="700" y="60" width="286" height="160"/>
 <rect class="dg-box-m" x="700" y="60" width="286" height="32"/>
@@ -691,14 +691,14 @@
 <svg style="--dg-k:1" viewBox="0 0 960 400" role="img" aria-labelledby="rct rcd">
 <title id="rct">WITH RECURSIVE finds every prerequisite of CS-319, round by round</title>
 <desc id="rcd">Left, the prerequisite graph: an arrow from a course points to a course it requires. CS-319 requires CS-315 and MA-201; CS-315 requires CS-190; CS-190 requires CS-101; CS-347 requires CS-101 and MA-201. Right, the rounds of the recursive query for CS-319. Round 1, the base query, finds CS-315 and MA-201. Round 2 joins those to prereq and finds CS-190; MA-201 has no prerequisites. Round 3 finds CS-101. Round 4 finds nothing new, so the recursion stops with four courses.</desc>
-<defs><marker id="rca" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="rca" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker></defs>
 <text class="dg-lbl" x="40" y="26">prereq as a graph: an arrow means requires</text>
-<path class="dg-line-t" d="M100 100 V154" marker-end="url(#rca)"/>
-<path class="dg-line-t" d="M160 80 H280 V154" marker-end="url(#rca)"/>
-<path class="dg-line-t" d="M100 200 V254" marker-end="url(#rca)"/>
-<path class="dg-line-t" d="M100 300 V344" marker-end="url(#rca)"/>
-<path class="dg-line-t" d="M280 300 V370 H166" marker-end="url(#rca)"/>
-<path class="dg-line-t" d="M280 260 V206" marker-end="url(#rca)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.15s" d="M100 100 V157.5" marker-end="url(#rca)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.15s" d="M160 80 H280 V157.5" marker-end="url(#rca)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.05s" d="M100 200 V257.5" marker-end="url(#rca)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.95s" d="M100 300 V347.5" marker-end="url(#rca)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.95s" d="M280 300 V370 H162.5" marker-end="url(#rca)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.15s" d="M280 260 V202.5" marker-end="url(#rca)"/>
 <rect class="dg-box" x="40" y="60" width="120" height="40" rx="5"/><text class="dg-sm dg-mono" x="100.0" y="86" text-anchor="middle">CS-319</text>
 <g class="v-in" style="--d:0.20s"><rect class="dg-box-a" x="40" y="60" width="120" height="40" rx="5"/><text class="dg-sm dg-mono" x="100.0" y="86" text-anchor="middle">CS-319</text></g>
 <rect class="dg-box" x="40" y="160" width="120" height="40" rx="5"/><text class="dg-sm dg-mono" x="100.0" y="186" text-anchor="middle">CS-315</text>
@@ -744,7 +744,7 @@
 </g>
 <text class="dg-txt-s v-in" style="--d:3.90s" x="420" y="300">Result: CS-315, MA-201, CS-190, CS-101.</text>
 <text class="dg-txt-s v-in" style="--d:4.10s" x="420" y="328">Each round uses only the rows the round before it added.</text>
-<text class="dg-txt-s v-in" style="--d:4.30s" x="420" y="356">UNION drops repeats, so a cycle cannot run forever.</text>
+<text class="dg-txt-s v-in" style="--d:4.30s" x="420" y="356">UNION drops repeats: without a depth column, a cycle stops.</text>
 </svg>
       <figcaption><strong>Figure 5.5.</strong> One join finds the direct prerequisites. The chain can be any length, so a fixed number of joins cannot follow it; recursion repeats the step until nothing new appears. <a class="try" href="playground.html#recursive">Step through it, playground section 5</a></figcaption>
     </figure>
@@ -848,14 +848,14 @@ FOR <span class="k">EACH</span> <span class="k">ROW</span>
 <svg style="--dg-k:1" viewBox="0 0 960 270" role="img" aria-labelledby="tgt tgd">
 <title id="tgt">A trigger turns one UPDATE into two</title>
 <desc id="tgd">Step 1: the application runs UPDATE takes SET grade = &#x27;B&#x27; for Quinn Davis in CS-347, Spring 2027. Step 2: the change matches the trigger credits_earned, which fires after an update of grade when the old grade was NULL or F and the new grade is a pass. Step 3: the trigger&#x27;s function runs UPDATE student SET tot_cred = tot_cred + 3, the credits of CS-347. Step 4: Quinn Davis&#x27;s tot_cred goes from 0 to 3. Both updates belong to the same transaction: if either fails, neither happens.</desc>
-<defs><marker id="tga" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e5a6b"/></marker></defs>
+<defs><marker id="tga" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9.5" refX="11" refY="4.75" orient="auto"><path d="M0,0 L12,4.75 L0,9.5 L3.12,4.75 z" fill="#0e5a6b"/></marker></defs>
 <g class="v-in" style="--d:0.30s"><text class="dg-lbl" x="14" y="34">1. your statement</text><rect class="dg-box-t" x="14" y="50" width="210" height="120" rx="6"/><text class="dg-xs dg-mono" x="28" y="84">UPDATE takes</text><text class="dg-xs dg-mono" x="28" y="112">SET grade = &#x27;B&#x27;</text><text class="dg-xs dg-mono" x="28" y="140">WHERE id = &#x27;70557&#x27; …</text></g>
 <g class="v-in" style="--d:1.10s"><text class="dg-lbl" x="260" y="34">2. trigger fires</text><rect class="dg-box-a" x="260" y="50" width="210" height="120" rx="6"/><text class="dg-xs dg-mono" x="274" y="84">credits_earned</text><text class="dg-xs dg-mono" x="274" y="112">AFTER UPDATE OF grade</text><text class="dg-xs dg-mono" x="274" y="140">WHEN NULL/F → a pass</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:0.90s" d="M228 110 H254" marker-end="url(#tga)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:0.90s" d="M228 110 H257.5" marker-end="url(#tga)"/>
 <g class="v-in" style="--d:1.90s"><text class="dg-lbl" x="506" y="34">3. its function runs</text><rect class="dg-box-t" x="506" y="50" width="210" height="120" rx="6"/><text class="dg-xs dg-mono" x="520" y="84">UPDATE student</text><text class="dg-xs dg-mono" x="520" y="112">SET tot_cred =</text><text class="dg-xs dg-mono" x="520" y="140">  tot_cred + 3</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:1.70s" d="M474 110 H500" marker-end="url(#tga)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:1.70s" d="M474 110 H503.5" marker-end="url(#tga)"/>
 <g class="v-in" style="--d:2.70s"><text class="dg-lbl" x="752" y="34">4. the result</text><rect class="dg-box-t" x="752" y="50" width="210" height="120" rx="6"/><text class="dg-xs dg-mono" x="766" y="84">Quinn Davis</text><text class="dg-xs dg-mono" x="766" y="112">tot_cred: 0 → 3</text></g>
-<path class="dg-line-t v-draw" pathLength="1" style="--d:2.50s" d="M720 110 H746" marker-end="url(#tga)"/>
+<path class="dg-line-t v-draw" pathLength="1" style="--d:2.50s" d="M720 110 H749.5" marker-end="url(#tga)"/>
 <text class="dg-txt-s v-in" style="--d:3.40s" x="14" y="214">You wrote one UPDATE; PostgreSQL ran two, in one transaction.</text>
 <text class="dg-txt-s v-in" style="--d:3.60s" x="14" y="244">If the second fails, the first is undone too.</text>
 </svg>
@@ -976,6 +976,7 @@ RESET <span class="k">ROLE</span>;                 <span class="c">-- back to th
 
 </main>
 </div>
+<script src="../../assets/motion.js"></script>
 <script src="../../assets/deck.js"></script>
 </body>
 </html>

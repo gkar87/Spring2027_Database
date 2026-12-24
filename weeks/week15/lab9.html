@@ -20,7 +20,7 @@
 
 <dl class="facts">
   <div><dt>Due</dt><dd>Sunday, May 2, 11:59 p.m. CT</dd></div>
-  <div><dt>Time</dt><dd>About 2 hours</dd></div>
+  <div><dt>Time</dt><dd>About 3 to 4 hours, none of it in class</dd></div>
   <div><dt>Submit</dt><dd>One zip file, uploaded to Brightspace</dd></div>
   <div><dt>Worth</dt><dd>10 points, 5% of the course grade</dd></div>
 </dl>
@@ -91,7 +91,7 @@
     <li><p><strong>Q5.</strong> The five events with the most <code>going</code> RSVPs: id, title and the number going, ties by id. <code>jsonb_array_elements</code> turns the RSVP array into rows.</p></li>
     <li><p><strong>Q6.</strong> An event is <strong>overbooked</strong> when more students are going than its capacity. First, how many events are overbooked? Then the five most overbooked: id, kind, capacity and going, ordered by how far over they are, ties by id.</p></li>
     <li><p><strong>Q7.</strong> Some documents are not quite right. Find those with no <code>title</code>, or whose <code>capacity</code> is not a JSON number (<code>jsonb_typeof</code> tells you). Show the id and, in words, what is wrong, ordered by id.</p></li>
-    <li><p><strong>Q8.</strong> With one JSON path and the <code>@?</code> operator, count the events that start in April 2027 and have a capacity over 100. JSON paths have a <code>starts with</code> test for strings and <code>&amp;&amp;</code> for "and".</p></li>
+    <li><p><strong>Q8.</strong> With one JSON path and the <code>@?</code> operator, count the events that start in April 2027 and have a capacity over 100. JSON paths have a <code>starts with</code> test for strings and <code>&amp;&amp;</code> for "and". The answers file asks two short questions about this query; answer them there.</p></li>
   </ol>
 </section>
 
@@ -128,8 +128,8 @@ SELECT …;</pre>
   <p>In <code>lab9_answers.txt</code>, in your own words, a few sentences each. Slides 10 and 14 to 17 cover the ideas.</p>
   <ol class="qs">
     <li><p><strong>W1.</strong> The app shows each event with its RSVPs, and each student's page lists the events they are going to. Should RSVPs stay embedded in the event documents, or be documents of their own that reference the event? Use what Q9 and Part C showed you.</p></li>
-    <li><p><strong>W2.</strong> The events are to be split over four machines. Would you shard by event id, by host or by start date? Name one query from this lab that would go to a single shard under your choice, and one that would go to all four.</p></li>
-    <li><p><strong>W3.</strong> Each event's RSVPs are kept on three replicas, and saying "going" must never overbook an event. Which R and W would you choose for the RSVP list, and what happens to RSVPs when one replica is down? When two are?</p></li>
+    <li><p><strong>W2.</strong> The events are to be split over four machines. Would you shard by event id, by host or by start date? Name one query, from this lab or one the app would run, that would go to a single shard under your choice, and one that would go to all four.</p></li>
+    <li><p><strong>W3.</strong> Each event's RSVPs are kept on three replicas, and every read of the list must see the latest RSVP. Which R and W would you choose for the RSVP list, and what happens to RSVPs when one replica is down? When two are?</p></li>
   </ol>
 </section>
 

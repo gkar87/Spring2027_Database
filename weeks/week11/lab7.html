@@ -96,7 +96,7 @@ SELECT …;</pre>
   <h2 id="c-h">Part C: three short answers</h2>
   <p>In <code>lab7_answers.txt</code>, in your own words, a short paragraph each:</p>
   <ol class="qs">
-    <li><p><strong>W1.</strong> Compare P1 to P4 with what Q2 to Q4 measured. Which matched, which did not, and why? Then explain why PostgreSQL chose its plan for Q2 but a nested loop for Q9, in terms of the number of outer rows.</p></li>
+    <li><p><strong>W1.</strong> Compare P1 with Q2, P2 with Q3 and P3 with Q4 (PostgreSQL has no plain block nested loop, so nothing measures P4). Which matched, which did not, and why? Then explain why PostgreSQL chose its plan for Q2 but a nested loop for Q9, in terms of the number of outer rows.</p></li>
     <li><p><strong>W2.</strong> Compute the textbook's cost for Q5's sort, b × (2⌈log<sub>M−1</sub>(b / M)⌉ + 1), with b = 736 and M = 8 pages (64 kB). Compare it with Q5's temp read plus temp written, and give one reason they differ.</p></li>
     <li><p><strong>W3.</strong> In Q7, which query read the most pages, though all three return five rows? Which step blocks the pipeline there, and what index would let it stop early?</p></li>
   </ol>

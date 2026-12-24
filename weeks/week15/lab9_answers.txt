@@ -28,7 +28,7 @@ Q8  count:
 Part B: indexes
 ---------------
 
-                 plan step (top line)        buffers
+                 step that reads event        buffers (top line)
 Q9  before:
 Q9  after:
 Q10 before:
