@@ -40,7 +40,7 @@
 <g class="v-in" style="--d:1.25s"><rect class="dg-warn" x="225" y="190" width="120" height="26" rx="4"/></g>
 <g class="v-in" style="--d:1.50s"><rect class="dg-box-t" x="35" y="228" width="120" height="26" rx="4"/></g>
 <g class="v-in" style="--d:1.75s"><rect class="dg-box-a" x="225" y="266" width="120" height="26" rx="4"/></g>
-<path class="dg-dash v-draw" pathLength="1" style="--d:2.20s" d="M225 203 C190 210, 170 230, 155 240"/>
+<path class="dg-dash v-draw" pathLength="1" style="stroke-dasharray:0.0625 0.0625 0.0625 0.0625 0.0625 0.0625 0.0625 0.0625 0.0625 0.0625 0.0625 0.0625 0.0625 0.0625 0.0625 1.0722;--d:2.20s" d="M225 203 C190 210, 170 230, 155 240"/>
 </svg>
   </div>
   
@@ -603,8 +603,8 @@ SAVEPOINT after_physics;
 <g class="v-in" style="--d:2.00s"><text class="dg-xs" x="250" y="320" text-anchor="middle">Nothing is overwritten.</text></g>
 <g class="v-in" style="--d:2.40s"><rect class="dg-box" x="540" y="64" width="420" height="100" rx="6"/><text class="dg-sm-b" x="560" y="96">Any other session</text><text class="dg-sm" x="560" y="124">sees 60,000: 755 is not committed</text><text class="dg-xs" x="560" y="148">in its snapshot, so (0,6) is still alive</text></g>
 <g class="v-in" style="--d:3.00s"><rect class="dg-box-t" x="540" y="194" width="420" height="100" rx="6"/><text class="dg-sm-b" x="560" y="226">Transaction 755 (not committed yet)</text><text class="dg-sm" x="560" y="254">sees its own change: 61,000</text><text class="dg-xs" x="560" y="278">the version it created, (0,9)</text></g>
-<path class="dg-dash v-draw" pathLength="1" style="--d:2.60s" d="M440 114 H536"/>
-<path class="dg-dash v-draw" pathLength="1" style="--d:3.20s" d="M440 244 H536"/>
+<path class="dg-dash v-draw" pathLength="1" style="stroke-dasharray:0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 1.0204;--d:2.60s" d="M440 114 H536"/>
+<path class="dg-dash v-draw" pathLength="1" style="stroke-dasharray:0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 0.0521 1.0204;--d:3.20s" d="M440 244 H536"/>
 </svg>
       <figcaption><strong>Figure 13.6.</strong> An UPDATE writes a new version of the row. <code>xmin</code> is the transaction that created a version and <code>xmax</code> the one that replaced it.</figcaption>
     </figure>
